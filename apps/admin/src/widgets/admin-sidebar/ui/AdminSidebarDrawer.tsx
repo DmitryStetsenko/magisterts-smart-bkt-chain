@@ -4,6 +4,7 @@ import React from 'react';
 import {
   Activity,
   ArrowLeft,
+  BarChart2,
   Binary,
   BookOpen,
   CheckCircle2,
@@ -46,8 +47,8 @@ export interface AdminSidebarDrawerProps {
   onOpenTheory: (course: CourseDto, module: CourseModuleDto) => void;
   onOpenStudio: (course: CourseDto) => void;
   onLoadCourses: () => void;
-  studioSubTab: 'CURRICULUM' | 'SETTINGS';
-  onSetStudioSubTab: (tab: 'CURRICULUM' | 'SETTINGS') => void;
+  studioSubTab: 'CURRICULUM' | 'SETTINGS' | 'COHORT_AUDIT';
+  onSetStudioSubTab: (tab: 'CURRICULUM' | 'SETTINGS' | 'COHORT_AUDIT') => void;
   authorStep: number;
   maxUnlockedStep: number;
   onStepClick: (step: number) => void;
@@ -494,6 +495,24 @@ export const AdminSidebarDrawer: React.FC<AdminSidebarDrawerProps> = ({
                     </div>
                     <span className="text-[10px] font-mono text-emerald-400">
                       P(L) ≥ {selectedStudioCourse.defaultMasteryThreshold ?? 0.85}
+                    </span>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => onSetStudioSubTab('COHORT_AUDIT')}
+                    className={`w-full py-1.5 px-2.5 rounded-lg text-left transition-colors flex items-center justify-between cursor-pointer ${
+                      studioSubTab === 'COHORT_AUDIT'
+                        ? 'bg-slate-800 text-white font-medium'
+                        : 'text-slate-400 hover:text-white hover:bg-slate-900/40'
+                    }`}
+                  >
+                    <div className="flex items-center gap-2">
+                      <BarChart2 className="w-3.5 h-3.5 text-amber-400" />
+                      <span>Аудит контенту</span>
+                    </div>
+                    <span className="text-[10px] font-mono text-slate-500">
+                      D-index
                     </span>
                   </button>
 

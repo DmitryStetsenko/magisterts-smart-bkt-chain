@@ -28,15 +28,19 @@ export const StudentMentalModelTabContent: React.FC<
       setIsLoading(true);
       setError(null);
       try {
-        const params = new URLSearchParams({ scope: targetScope });
+        const params = new URLSearchParams();
+        if (targetScope !== 'CROSS_COURSE') params.set('scope', targetScope);
         if (studentId) params.set('userId', studentId);
         if (refresh) params.set('refresh', 'true');
+        const qs = params.toString() ? `?${params.toString()}` : '';
 
         const cleanBase = apiUrl.replace(/\/+$/, '');
         const basePrefix = cleanBase.endsWith('/api/v1') ? cleanBase : `${cleanBase}/api/v1`;
-        const res = await fetch(
-          `${basePrefix}/diagnosis/students/me/courses/${encodeURIComponent(courseSlug)}/mental-model?${params.toString()}`,
-        );
+        const url =
+          targetScope === 'CROSS_COURSE'
+            ? `${basePrefix}/diagnosis/students/me/portfolio${qs}`
+            : `${basePrefix}/diagnosis/students/me/courses/${encodeURIComponent(courseSlug)}/mental-model${qs}`;
+        const res = await fetch(url);
         if (!res.ok) {
           throw new Error(`Помилка завантаження (${res.status})`);
         }

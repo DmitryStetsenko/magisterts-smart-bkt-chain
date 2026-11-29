@@ -42,7 +42,7 @@ export default function AdminCMSDashboard() {
   const [courseViewMode, setCourseViewMode] = useState<CourseViewMode>('LIST');
   const [selectedStudioCourse, setSelectedStudioCourse] = useState<CourseDto | null>(null);
   const [selectedTheoryModule, setSelectedTheoryModule] = useState<CourseModuleDto | null>(null);
-  const [studioSubTab, setStudioSubTab] = useState<'CURRICULUM' | 'SETTINGS'>('CURRICULUM');
+  const [studioSubTab, setStudioSubTab] = useState<'CURRICULUM' | 'SETTINGS' | 'COHORT_AUDIT'>('CURRICULUM');
 
   const [isDrawerOpen, setIsDrawerOpen] = useState<boolean>(true);
   const [isProfileDrawerOpen, setIsProfileDrawerOpen] = useState<boolean>(false);
@@ -282,7 +282,7 @@ export default function AdminCMSDashboard() {
 
   const handleOpenStudio = (
     course: CourseDto,
-    initialTab: 'CURRICULUM' | 'SETTINGS' = 'CURRICULUM',
+    initialTab: 'CURRICULUM' | 'SETTINGS' | 'COHORT_AUDIT' = 'CURRICULUM',
     initialStep?: number,
     targetTab?: 'courses' | 'create_course'
   ) => {

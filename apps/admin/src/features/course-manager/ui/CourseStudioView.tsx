@@ -26,10 +26,18 @@ import {
   Download,
   FileSpreadsheet,
   Upload,
+  BarChart2,
 } from 'lucide-react';
-import type { CourseDto, CourseModuleDto, SkillNodeDto, CourseCategoryDto, UpdateCourseDto } from '@sbc/types';
-import { Tooltip } from '@sbc/ui';
-import { slugify, validateSlug } from '@sbc/routes';
+import type {
+  CohortCourseAuditReportDto,
+  CourseDto,
+  CourseModuleDto,
+  SkillNodeDto,
+  CourseCategoryDto,
+  UpdateCourseDto,
+} from '@sbc/types';
+import { CohortCourseAuditPanel, Tooltip } from '@sbc/ui';
+import { resolveStudyUrl, slugify, validateSlug } from '@sbc/routes';
 import { CreateSkillModal } from './CreateSkillModal';
 import { CreateTaskModal } from './CreateTaskModal';
 import { ModuleTestSandboxModal } from './ModuleTestSandboxModal';
@@ -45,8 +53,8 @@ export { formatCleanSkillTitle, getCleanSkillDescription };
 interface CourseStudioViewProps {
   course: CourseDto;
   categories?: CourseCategoryDto[];
-  activeSubTab?: 'CURRICULUM' | 'SETTINGS';
-  onSubTabChange?: (tab: 'CURRICULUM' | 'SETTINGS') => void;
+  activeSubTab?: 'CURRICULUM' | 'SETTINGS' | 'COHORT_AUDIT';
+  onSubTabChange?: (tab: 'CURRICULUM' | 'SETTINGS' | 'COHORT_AUDIT') => void;
   authorStep?: number;
   maxUnlockedStep?: number;
   onStepChange?: (step: number) => void;
@@ -74,9 +82,9 @@ export const CourseStudioView: React.FC<CourseStudioViewProps> = ({
   onOpenTheoryBuilder,
 }) => {
   const [course, setCourse] = useState<CourseDto>(initialCourse);
-  const [localSubTab, setLocalSubTab] = useState<'CURRICULUM' | 'SETTINGS'>('CURRICULUM');
+  const [localSubTab, setLocalSubTab] = useState<'CURRICULUM' | 'SETTINGS' | 'COHORT_AUDIT'>('CURRICULUM');
   const activeSubTab = externalSubTab ?? localSubTab;
-  const setActiveSubTab = (tab: 'CURRICULUM' | 'SETTINGS') => {
+  const setActiveSubTab = (tab: 'CURRICULUM' | 'SETTINGS' | 'COHORT_AUDIT') => {
     setLocalSubTab(tab);
     onSubTabChange?.(tab);
   };
@@ -199,7 +207,34 @@ export const CourseStudioView: React.FC<CourseStudioViewProps> = ({
   const [settingsPublished, setSettingsPublished] = useState<boolean>(course.isPublished ?? true);
   const [isSavingSettings, setIsSavingSettings] = useState(false);
 
+  const [cohortAudit, setCohortAudit] = useState<CohortCourseAuditReportDto | null>(null);
+  const [isLoadingCohortAudit, setIsLoadingCohortAudit] = useState(false);
+
   const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3000';
+
+  const fetchCohortAudit = async () => {
+    const key = course.slug || course.id;
+    if (!key) return;
+    setIsLoadingCohortAudit(true);
+    try {
+      const cleanBase = API_URL.replace(/\/+$/, '');
+      const basePrefix = cleanBase.endsWith('/api/v1') ? cleanBase : `${cleanBase}/api/v1`;
+      const res = await fetch(`${basePrefix}/diagnosis/courses/${encodeURIComponent(key)}/cohort-audit`);
+      if (res.ok) {
+        setCohortAudit(await res.json());
+      }
+    } catch (err) {
+      console.error('Failed to load cohort audit:', err);
+    } finally {
+      setIsLoadingCohortAudit(false);
+    }
+  };
+
+  useEffect(() => {
+    if (activeSubTab === 'COHORT_AUDIT') {
+      void fetchCohortAudit();
+    }
+  }, [activeSubTab, course.slug, course.id]);
 
   const fetchFullCourseData = async () => {
     setIsLoading(true);
@@ -637,6 +672,20 @@ export const CourseStudioView: React.FC<CourseStudioViewProps> = ({
           >
             <Edit2 className="w-3.5 h-3.5" />
             <span>Загальні параметри курсу</span>
+          </button>
+
+          <button
+            type="button"
+            data-testid="admin-tab-cohort-audit"
+            onClick={() => setActiveSubTab('COHORT_AUDIT')}
+            className={`px-3 py-2 text-xs font-semibold flex items-center gap-1.5 border-b-2 transition-colors cursor-pointer ${
+              activeSubTab === 'COHORT_AUDIT'
+                ? 'border-amber-400 text-amber-300'
+                : 'border-transparent text-slate-400 hover:text-white'
+            }`}
+          >
+            <BarChart2 className="w-3.5 h-3.5" />
+            <span>Аудит контенту (Когорта)</span>
           </button>
         </div>
       </div>
@@ -1672,6 +1721,20 @@ export const CourseStudioView: React.FC<CourseStudioViewProps> = ({
           onAdvanceToModules={() => {
             if (onAdvanceStep) onAdvanceStep(2);
             else handleStepSelect(2);
+          }}
+        />
+      )}
+
+      {/* ========================================================================= */}
+      {/* SUB-TAB 3: COHORT CONTENT AUDIT (CohortItemAnalyzer + D-index)           */}
+      {/* ========================================================================= */}
+      {activeSubTab === 'COHORT_AUDIT' && (
+        <CohortCourseAuditPanel
+          report={cohortAudit}
+          isLoading={isLoadingCohortAudit}
+          onRefresh={() => void fetchCohortAudit()}
+          onOpenStudyLink={(url) => {
+            window.open(resolveStudyUrl(url), '_blank', 'noopener,noreferrer');
           }}
         />
       )}

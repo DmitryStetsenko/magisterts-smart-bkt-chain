@@ -33,9 +33,11 @@ export const StudentMentalModelWidget: React.FC<StudentMentalModelWidgetProps> =
       try {
         const cleanBase = apiUrl.replace(/\/+$/, '');
         const basePrefix = cleanBase.endsWith('/api/v1') ? cleanBase : `${cleanBase}/api/v1`;
-        const res = await fetch(
-          `${basePrefix}/diagnosis/students/${encodeURIComponent(studentId)}/courses/${encodeURIComponent(courseId)}/mental-model?scope=${targetScope}${refresh ? '&refresh=true' : ''}`,
-        );
+        const url =
+          targetScope === 'CROSS_COURSE'
+            ? `${basePrefix}/diagnosis/students/${encodeURIComponent(studentId)}/portfolio${refresh ? '?refresh=true' : ''}`
+            : `${basePrefix}/diagnosis/students/${encodeURIComponent(studentId)}/courses/${encodeURIComponent(courseId)}/mental-model?scope=${targetScope}${refresh ? '&refresh=true' : ''}`;
+        const res = await fetch(url);
         if (!res.ok) {
           throw new Error(`Помилка завантаження (${res.status})`);
         }
