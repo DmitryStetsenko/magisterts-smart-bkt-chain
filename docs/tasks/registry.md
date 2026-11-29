@@ -237,6 +237,7 @@
 | **SBC-249** | `Task` | `BKT` | document brainstorm session 07 on breaking adaptive deadlock, remediation looping and scaffolding | 2026-10-22 | `pending` |
 | **SBC-278** | `Story` | `BKT` | reinforce TaskSequencer Fallback Modality Guard preventing cross-modality jumps during remediation | 2026-10-26 | `pending` |
 | **SBC-372** | `Story` | `BKT` | implement bkt math audit trace, flight data event stream logger, safe rotation and python verifier | 2026-11-10 | `922a1cb` |
+| **SBC-439** | `Task` | `BKT` | conceptualize non-blocking cognitive diagnosis post-processing, competency passport and cohort content audit | 2026-11-29 | `pending` |
 
 ---
 

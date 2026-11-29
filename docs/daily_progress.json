@@ -2,6 +2,48 @@
   "project_title": "📅 Журнал розробки та прогресу проєкту (Daily Progress Log)",
   "sections": [
     {
+      "title": "📅 29 листопада 2026 року",
+      "level": 2,
+      "paragraphs": [],
+      "code_blocks": [],
+      "items": [],
+      "subsections": [
+        {
+          "title": "✅ Що зроблено за день:",
+          "level": 3,
+          "paragraphs": [],
+          "code_blocks": [],
+          "items": [
+            {
+              "type": "text",
+              "raw_text": "**Концепція Когнітивної Діагностики Пост-Фактум (CDM/MMLA) & «Цифрового паспорта компетентностей» (`SBC-439`, `[BACKLOG-12]`):**",
+              "subitems": []
+            },
+            {
+              "type": "text",
+              "raw_text": "Проведено критичний інженерний аудит чинного синхронного контуру (`BehavioralAdjuster`, `BktEngine`, `MisconceptionMatcher`, `OpenAnswerEvaluatorService`, `TaskSequencer`) та сформовано комплексну концепцію у [`docs/brainstorm/24_cognitive_diagnosis_post_processing_and_competency_passport.md`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/docs/brainstorm/24_cognitive_diagnosis_post_processing_and_competency_passport.md).",
+              "subitems": []
+            },
+            {
+              "type": "text",
+              "raw_text": "Спроєктовано неблокуючий асинхронний пайплайн через `BullMQ`: матриця «Знаю vs Вмію» ($P_{\\text{decl}}$ vs $P_{\\text{proc}}$), розклад за таксономією Блума, крос-задачний Root Cause Analysis кластерів `Misconception` із глибокими посиланнями в `apps/study`, 3-шаровий «Цифровий паспорт компетентностей», `FatigueProfiler`, `Code Execution Diff Evolution`, точкові `Post-Submit Micro-Probes` (для `Test-Out` `SBC-311` та аномалій `GRADED`) і когортний аудит контенту в синергії з `SBC-313`.",
+              "subitems": []
+            },
+            {
+              "type": "text",
+              "raw_text": "Оновлено індекс брейнштормів [`docs/brainstorm/README.md`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/docs/brainstorm/README.md), реєстр задач [`docs/tasks/registry.md`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/docs/tasks/registry.md) та продукт-беклог [`docs/backlog/README.md`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/docs/backlog/README.md).",
+              "subitems": []
+            },
+            {
+              "type": "text",
+              "raw_text": "---",
+              "subitems": []
+            }
+          ]
+        }
+      ]
+    },
+    {
       "title": "📅 27 листопада 2026 року",
       "level": 2,
       "paragraphs": [],

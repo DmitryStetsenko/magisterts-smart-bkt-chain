@@ -2,6 +2,16 @@
 
 Цей документ фіксує щоденний прогрес розробки, архітектурні рішення та планування наступних кроків для системи «Smart-BKT-Chain».
 
+## 📅 29 листопада 2026 року
+
+### ✅ Що зроблено за день:
+- **Концепція Когнітивної Діагностики Пост-Фактум (CDM/MMLA) & «Цифрового паспорта компетентностей» (`SBC-439`, `[BACKLOG-12]`):**
+  - Проведено критичний інженерний аудит чинного синхронного контуру (`BehavioralAdjuster`, `BktEngine`, `MisconceptionMatcher`, `OpenAnswerEvaluatorService`, `TaskSequencer`) та сформовано комплексну концепцію у [`docs/brainstorm/24_cognitive_diagnosis_post_processing_and_competency_passport.md`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/docs/brainstorm/24_cognitive_diagnosis_post_processing_and_competency_passport.md).
+  - Спроєктовано неблокуючий асинхронний пайплайн через `BullMQ`: матриця «Знаю vs Вмію» ($P_{\text{decl}}$ vs $P_{\text{proc}}$), розклад за таксономією Блума, крос-задачний Root Cause Analysis кластерів `Misconception` із глибокими посиланнями в `apps/study`, 3-шаровий «Цифровий паспорт компетентностей», `FatigueProfiler`, `Code Execution Diff Evolution`, точкові `Post-Submit Micro-Probes` (для `Test-Out` `SBC-311` та аномалій `GRADED`) і когортний аудит контенту в синергії з `SBC-313`.
+  - Оновлено індекс брейнштормів [`docs/brainstorm/README.md`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/docs/brainstorm/README.md), реєстр задач [`docs/tasks/registry.md`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/docs/tasks/registry.md) та продукт-беклог [`docs/backlog/README.md`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/docs/backlog/README.md).
+
+---
+
 ## 📅 27 листопада 2026 року
 
 ### ✅ Що зроблено за день:

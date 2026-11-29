@@ -9,6 +9,7 @@
 
 | ID | Jira Key | Пріоритет | Статус | Цільовий компонент / модуль | Короткий опис задачі |
 | :--- | :--- | :--- | :--- | :--- | :--- |
+| **`[BACKLOG-12]`** | `SBC-439` | 🟠 **P2 (High)** | `PROPOSED` | `apps/api`, `packages/types`, `packages/ui`, `apps/*` | **Асинхронний контур Когнітивної Діагностики Пост-Фактум (CDM/MMLA): Матриця «Знаю vs Вмію», Профіль Блума, Root Cause Misconception Graph, 3-шаровий «Цифровий паспорт компетентностей», Профіль втоми та Когортний аудит контенту (див. `docs/brainstorm/24`)** |
 | **`[BACKLOG-11]`** | `SBC-434` | ⚪ **P1 (Critical)** | `DONE` | `packages/ui`, `apps/study`, `apps/student`, `apps/teacher`, `apps/admin` | **Повний аудит і адаптація контрастності Світлої Теми (WCAG AA/AAA): усунення нечитабельних `text-white`, світлих акцентів `text-*-200/300/400/500`, темних `bg-*-950/*` та перемикання Monaco** |
 | **`[BACKLOG-10]`** | `SBC-315` | ⚪ **P1 (Critical)** | `DONE` | `packages/ui`, `apps/*` | **Канонічний `M-FSD` Shared UI-Kit (`Button`, `Modal`, `ConfirmModal`, `Badge`, `Tooltip`, `DropdownSelect`) у `@sbc/ui`, міграція всіх порталів та повна декомпозиція view-монолітів у `views/` і `widgets/`** |
 | **`[BACKLOG-9]`** | `SBC-311` | 🟠 **P2 (High)** | `ACCEPTED` | `apps/student` | **Режим експрес-підтвердження знань екстерном (Test-Out Fast-Track) у тренажері без проходження всієї теорії** |
@@ -212,3 +213,20 @@
   1. Розробка слайсу packages/ui/src/shared/ui за FSD з 100% типізацією TypeScript.
   2. Публікація та оновлення публічного API @sbc/ui.
   3. Поетапний рефакторинг застосунків із заміною ручних модалок та кнопок на імпорти з @sbc/ui.
+
+---
+
+## 🧠 10. Когнітивна Діагностика Пост-Фактум (CDM) та Когортна Валідація Контенту
+
+### 🧩 [BACKLOG-12] (SBC-439) Неблокуючий CDM/MMLA Пост-Процесинг, «Цифровий Паспорт Компетентностей» та Когортний Аудит
+- **Пріоритет:** 🟠 **Пріоритет №2 (High)**
+- **Статус:** `PROPOSED` (архітектурна специфікація зафіксована у [`docs/brainstorm/24_cognitive_diagnosis_post_processing_and_competency_passport.md`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/docs/brainstorm/24_cognitive_diagnosis_post_processing_and_competency_passport.md))
+- **Цільові пакети та застосунки:** `packages/types`, `packages/ui`, `apps/api` (`domain/diagnosis`, `BullMQ`), `apps/student`, `apps/teacher`, `apps/admin`, `apps/study`.
+- **Ключовий задум:**
+  Доповнити синхронне ядро `BehavioralAdjuster -> BktEngine -> TaskSequencer` асинхронним шаром когнітивної діагностики пост-фактум (`Cognitive Diagnosis Modeling`):
+  1. **Матриця «Знаю vs Вмію» ($P_{\text{decl}}$ vs $P_{\text{proc}}$) та Профіль Блума:** розділення декларативної і процедурної майстерності + оцінка когнітивної глибини (`Remember/Understand`, `Apply`, `Analyze/Evaluate`).
+  2. **Root Cause Misconception Graph:** крос-задачна агрегація `detectedMisconception` і `subConcept` із прямими deep links у параграфи `apps/study`.
+  3. **3-шаровий «Цифровий паспорт компетентностей»:** кількісні показники + детермінований/NLG-висновок + 2–3 точні кроки ремедіації («діагноз для викладача за 15 секунд»).
+  4. **Профіль втоми (`FatigueProfiler`) та Когортний аудит контенту:** відстеження динаміки $P(S)$ у межах сесії, «Детектор параграфів підручника» та індекс дискримінації $D$ завдань у синергії з `SBC-313` (`[BACKLOG-1]`).
+  5. **Верифікація авторства без стилометрії:** аналіз послідовності прогонів коду (`Code Execution Diff Evolution`) та точкові 10-сек `Post-Submit Micro-Probes` виключно для `Test-Out` (`SBC-311`) або аномалій у `GRADED`.
+

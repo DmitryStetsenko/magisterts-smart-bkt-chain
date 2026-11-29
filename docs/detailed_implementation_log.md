@@ -30,6 +30,18 @@
   5. *Build Next.js Documentation Site* (`npm run build:docs`) — збірка статичного експорту (`output: "export"`, `trailingSlash: true`, `basePath: "/magisterts-smart-bkt-chain"`).
   6. *Upload Artifact & Deploy Pages* (`actions/upload-pages-artifact@v3` + `actions/deploy-pages@v4`).
 
+### 0.1.7.122 Концепція Когнітивної Діагностики Пост-Фактум (CDM/MMLA), Цифрового Паспорта Компетентностей та Когортного Аудиту Контенту (`SBC-439`)
+- **Задача:** [`SBC-439`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/docs/tasks/registry.md) (`[BACKLOG-12]`).
+- **Архітектурний документ:** [`docs/brainstorm/24_cognitive_diagnosis_post_processing_and_competency_passport.md`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/docs/brainstorm/24_cognitive_diagnosis_post_processing_and_competency_passport.md).
+- **Ключові проєктні рішення:**
+  1. **Збереження швидкого синхронного ядра (`< 50 ms`):** `submit -> BehavioralAdjuster -> BktEngine -> TaskSequencer` лишається реактивним контуром реального часу, тоді як агрегована когнітивна діагностика виноситься у фоновий worker `BullMQ` (`diagnosis-post-process`).
+  2. **Крос-модальна матриця *Knowing vs. Doing* та профіль Блума:** розділення ймовірності майстерності на декларативну вісь $P_{\text{decl}}$ (`SINGLE_CHOICE`, `MULTIPLE_CHOICE`, `TEXT_ESSAY`) і процедурну вісь $P_{\text{proc}}$ (`CODE`), 4 конструктивні квадранти профілю, вектор когнітивної глибини (`Remember/Understand`, `Apply`, `Analyze/Evaluate`) та індикатор узгодженості режимів `TRAINING` vs `GRADED`.
+  3. **Крос-задачний Root Cause Analysis та 3-шаровий «Цифровий паспорт компетентностей»:** групування повторюваних `detectedMisconception` та `subConcept` у кластери першопричин з глибокими посиланнями на параграфи `apps/study`; поєднання кількісного, якісного (детерміновані патерни + асинхронний NLG-висновок) та рекомендаційного шарів («діагноз викладача за 15 секунд»).
+  4. **Профіль втоми та Когортний аудит контенту:** детектування зростання неуважності $P(S)$ у часовій динаміці сесій (`FatigueProfiler`), виявлення проблемних юнітів підручника (`Textbook Paragraph Detector`) та психометричний індекс дискримінації $D$ завдань у зв'язці з `SBC-313` (`[BACKLOG-1]`).
+  5. **Фільтрація ризикових гіпотез (Guardrails):** свідомо відхилено стилометрію короткого коду/тексту та трактування відкритого конспекту в режимі `TRAINING` як порушення; `Post-Submit Micro-Probes` обмежено сценаріями `Test-Out` (`SBC-311`) та тригерними аномаліями режиму `GRADED` на додачу до `Code Execution Diff Evolution`.
+
+---
+
 ### 0.1.7.121 Фаза 3.2 `SBC-315` (`M-FSD`): Декомпозиція великих `views/` та фіч у `widgets/`, уніфікація `DropdownSelect` / `Badge` / `Tooltip` та закриття `[BACKLOG-10]`
 - **Декомпозиція монолітних екранів (`M-FSD Layers: views → widgets → features → entities`):**
   - `apps/study` (`1163 → 842` рядки в `StudyLessonView.tsx`): виділено віджети [`StudySidebarDrawer.tsx`](file:///apps/study/src/widgets/study-sidebar/ui/StudySidebarDrawer.tsx) (4 вкладки бічної панелі) та [`LessonContentCanvas.tsx`](file:///apps/study/src/widgets/lesson-reader/ui/LessonContentCanvas.tsx) (полотно уроку з секціями, картками оман, `CodePlayground` і шлюзом у тренажер).
