@@ -120,6 +120,54 @@
           ]
         },
         {
+          "title": "0.1.7.133 Фаза 1.4 `[BACKLOG-13]`: Канонічні `M-FSD` UI-компоненти карти студента в `@sbc/ui` (`SBC-450`)",
+          "level": 3,
+          "paragraphs": [],
+          "code_blocks": [],
+          "items": [
+            {
+              "type": "text",
+              "raw_text": "**Задача:** [`SBC-450`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/docs/tasks/registry.md) (`[BACKLOG-13]` Фаза 1.4, `EP-SH`).",
+              "subitems": []
+            },
+            {
+              "type": "text",
+              "raw_text": "**Реалізовані компоненти (`packages/ui/src/shared/ui/diagnosis/`):**",
+              "subitems": []
+            },
+            {
+              "type": "text",
+              "raw_text": "[`ThinkingProfileMatrix.tsx`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/packages/ui/src/shared/ui/diagnosis/ThinkingProfileMatrix.tsx): двовісна шкала *Знаю vs Вмію*, рівні Блума (`Easy`/`Medium`/`Hard`), 3-стовпчикова крива концентрації (**Старт / Середина / Фініш**), $K_{\\text{cons}}$, `ErrorRecovery`, `adaptiveStyleHint`, дельта `TRAINING/GRADED` (лише для `teacher`) та банер `Sample Size Confidence Guard`.",
+              "subitems": []
+            },
+            {
+              "type": "text",
+              "raw_text": "[`MentalModelDagMap.tsx`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/packages/ui/src/shared/ui/diagnosis/MentalModelDagMap.tsx): інтерактивна сітка вузлів за станами `CONSOLIDATED` / `FRAGILE` / `DISTORTED` / `UNFORMED` з деталізацією кластерів оман і лінками в підручник.",
+              "subitems": []
+            },
+            {
+              "type": "text",
+              "raw_text": "[`DominoChainAlert.tsx`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/packages/ui/src/shared/ui/diagnosis/DominoChainAlert.tsx) та [`ModuleEvolutionChart.tsx`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/packages/ui/src/shared/ui/diagnosis/ModuleEvolutionChart.tsx): підсвітка `Origin Gap` і покрокова динаміка модулів.",
+              "subitems": []
+            },
+            {
+              "type": "text",
+              "raw_text": "[`StudentMentalModelPanel.tsx`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/packages/ui/src/shared/ui/diagnosis/StudentMentalModelPanel.tsx): єдиний безрамковий композитний віджет з перемикачем масштабу (`COURSE` / `SESSION`), кнопкою оновлення та підтримкою `variant: 'teacher' | 'student'`.",
+              "subitems": []
+            },
+            {
+              "type": "text",
+              "raw_text": "**Верифікація:** `npx tsc --noEmit -p packages/ui/tsconfig.json` — 0 помилок.",
+              "subitems": []
+            },
+            {
+              "type": "text",
+              "raw_text": "---",
+              "subitems": []
+            }
+          ]
+        },
+        {
           "title": "0.1.7.132 Фаза 1.3 `[BACKLOG-13]`: Черга BullMQ `diagnosis-post-process`, `DiagnosisService`, `DiagnosisController` та Rule 6 скидання (`SBC-449`)",
           "level": 3,
           "paragraphs": [],

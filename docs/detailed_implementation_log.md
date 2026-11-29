@@ -30,6 +30,17 @@
   5. *Build Next.js Documentation Site* (`npm run build:docs`) — збірка статичного експорту (`output: "export"`, `trailingSlash: true`, `basePath: "/magisterts-smart-bkt-chain"`).
   6. *Upload Artifact & Deploy Pages* (`actions/upload-pages-artifact@v3` + `actions/deploy-pages@v4`).
 
+### 0.1.7.133 Фаза 1.4 `[BACKLOG-13]`: Канонічні `M-FSD` UI-компоненти карти студента в `@sbc/ui` (`SBC-450`)
+- **Задача:** [`SBC-450`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/docs/tasks/registry.md) (`[BACKLOG-13]` Фаза 1.4, `EP-SH`).
+- **Реалізовані компоненти (`packages/ui/src/shared/ui/diagnosis/`):**
+  1. [`ThinkingProfileMatrix.tsx`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/packages/ui/src/shared/ui/diagnosis/ThinkingProfileMatrix.tsx): двовісна шкала *Знаю vs Вмію*, рівні Блума (`Easy`/`Medium`/`Hard`), 3-стовпчикова крива концентрації (**Старт / Середина / Фініш**), $K_{\text{cons}}$, `ErrorRecovery`, `adaptiveStyleHint`, дельта `TRAINING/GRADED` (лише для `teacher`) та банер `Sample Size Confidence Guard`.
+  2. [`MentalModelDagMap.tsx`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/packages/ui/src/shared/ui/diagnosis/MentalModelDagMap.tsx): інтерактивна сітка вузлів за станами `CONSOLIDATED` / `FRAGILE` / `DISTORTED` / `UNFORMED` з деталізацією кластерів оман і лінками в підручник.
+  3. [`DominoChainAlert.tsx`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/packages/ui/src/shared/ui/diagnosis/DominoChainAlert.tsx) та [`ModuleEvolutionChart.tsx`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/packages/ui/src/shared/ui/diagnosis/ModuleEvolutionChart.tsx): підсвітка `Origin Gap` і покрокова динаміка модулів.
+  4. [`StudentMentalModelPanel.tsx`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/packages/ui/src/shared/ui/diagnosis/StudentMentalModelPanel.tsx): єдиний безрамковий композитний віджет з перемикачем масштабу (`COURSE` / `SESSION`), кнопкою оновлення та підтримкою `variant: 'teacher' | 'student'`.
+- **Верифікація:** `npx tsc --noEmit -p packages/ui/tsconfig.json` — 0 помилок.
+
+---
+
 ### 0.1.7.132 Фаза 1.3 `[BACKLOG-13]`: Черга BullMQ `diagnosis-post-process`, `DiagnosisService`, `DiagnosisController` та Rule 6 скидання (`SBC-449`)
 - **Задача:** [`SBC-449`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/docs/tasks/registry.md) (`[BACKLOG-13]` Фаза 1.3, `EP-BK`).
 - **Реалізовані зміни:**

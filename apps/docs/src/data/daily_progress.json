@@ -16,6 +16,21 @@
           "items": [
             {
               "type": "text",
+              "raw_text": "**Реалізація Фази 1.4 `[BACKLOG-13]` (`CONCEPT-05`): `M-FSD` UI-компоненти карти студента у `@sbc/ui` (`SBC-450`, `EP-SH`):**",
+              "subitems": []
+            },
+            {
+              "type": "text",
+              "raw_text": "Створено безрамкові адаптивні до світлої і темної тем (`--sbc-*`) компоненти у [`packages/ui/src/shared/ui/diagnosis/`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/packages/ui/src/shared/ui/diagnosis/index.ts): `ThinkingProfileMatrix` (баланс Знаю/Вмію, Блум, гістограма Старт/Середина/Фініш, $K_{\\text{cons}}$, `ErrorRecovery`, `Δ TRAINING/GRADED`), `MentalModelDagMap` (4 стани вузлів і кластери дистракторів), `DominoChainAlert`, `ModuleEvolutionChart` та єдиний композит `StudentMentalModelPanel` (`variant='teacher'|'student'`).",
+              "subitems": []
+            },
+            {
+              "type": "text",
+              "raw_text": "Додано `@sbc/types` у залежності `@sbc/ui` і підтверджено чисту типізацію (`tsc --noEmit`).",
+              "subitems": []
+            },
+            {
+              "type": "text",
               "raw_text": "**Реалізація Фази 1.3 `[BACKLOG-13]` (`CONCEPT-05`): BullMQ-пайплайн, `DiagnosisController` та Rule 6 скидання (`SBC-449`, `EP-BK`):**",
               "subitems": []
             },
