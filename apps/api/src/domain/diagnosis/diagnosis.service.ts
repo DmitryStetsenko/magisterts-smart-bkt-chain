@@ -3,13 +3,21 @@ import { InjectQueue } from '@nestjs/bullmq';
 import { Queue } from 'bullmq';
 import type {
   ArchiveBeforeResetDto,
+  CohortCourseAuditReportDto,
   DiagnosisScope,
   StudentMentalModelReportDto,
 } from '@sbc/types';
 import { PrismaService } from '../../adapters/outbound/persistence/prisma.service';
 import { DIAGNOSIS_QUEUE_NAME } from '../../adapters/outbound/queue/evaluation-queue.module';
+import { CohortItemAnalyzer } from './cohort-item.analyzer';
+import { CrossCourseSignatureAnalyzer } from './cross-course-signature.analyzer';
+import { DiagnosisNlgService } from './diagnosis-nlg.service';
 import { DiagnosisReportBuilder } from './diagnosis-report.builder';
 import type {
+  CohortAttemptRecordInput,
+  CohortSkillMetaInput,
+  CohortTaskMetaInput,
+  CrossCourseInputItem,
   DiagnosisArchiveRoundInput,
   DiagnosisAttemptInput,
   DiagnosisEdgeInput,
@@ -46,6 +54,8 @@ export class DiagnosisService {
     @Optional()
     @InjectQueue(DIAGNOSIS_QUEUE_NAME)
     private readonly diagnosisQueue?: Queue,
+    @Optional()
+    private readonly nlgService?: DiagnosisNlgService,
   ) {}
 
   /**
@@ -330,6 +340,12 @@ export class DiagnosisService {
       archiveRounds,
     });
 
+    if (this.nlgService && scope === 'COURSE') {
+      report.rootCauseSummary = await this.nlgService
+        .enhanceSummary(report, 'TEACHER')
+        .catch(() => report.rootCauseSummary);
+    }
+
     await this.prisma.studentDiagnosisSnapshot.upsert({
       where: {
         userId_scope_scopeTargetId: {
@@ -450,6 +466,15 @@ export class DiagnosisService {
       });
     }
 
+    // Правило 10.1 CONCEPT-05: при будь-якому скиданні інвалідуємо й ставимо перерахунок міжкурсового портрета
+    await this.prisma.studentDiagnosisSnapshot.deleteMany({
+      where: {
+        userId: params.studentId,
+        scope: 'CROSS_COURSE' as any,
+      },
+    });
+    void this.enqueuePortfolioRecompute(params.studentId);
+
     // При жорсткому скиданні (?mode=hard) очищуємо ще й архівні події скидання для стерильного E2E/Demo
     if (params.mode === 'hard') {
       await this.prisma.studentActivityLog.deleteMany({
@@ -468,6 +493,285 @@ export class DiagnosisService {
         },
       });
     }
+  }
+
+  /**
+   * Постановка фонової задачі перерахунку міжкурсового портрета студента (`CROSS_COURSE`, Етап 2).
+   */
+  async enqueuePortfolioRecompute(studentId: string): Promise<void> {
+    if (!this.diagnosisQueue) return;
+    const jobId = `diagnosis-portfolio-${studentId}`;
+    try {
+      await this.diagnosisQueue.add(
+        'recompute-cross-course-portfolio',
+        { studentId },
+        {
+          jobId,
+          delay: 6000,
+          removeOnComplete: true,
+          removeOnFail: true,
+        },
+      );
+    } catch (err) {
+      this.logger.warn(
+        `Unable to enqueue portfolio recompute (${jobId}): ${(err as Error).message}`,
+      );
+    }
+  }
+
+  /**
+   * Міжкурсовий портрет студента (`CROSS_COURSE` з Time Decay, Етап 2 `CONCEPT-05`).
+   */
+  async getCrossCoursePortfolioReport(params: {
+    studentId?: string;
+    refresh?: boolean;
+    viewRole?: 'STUDENT' | 'TEACHER';
+  }): Promise<StudentMentalModelReportDto> {
+    const user = await this.resolveStudent(params.studentId);
+
+    if (!params.refresh) {
+      const cached = await this.prisma.studentDiagnosisSnapshot.findUnique({
+        where: {
+          userId_scope_scopeTargetId: {
+            userId: user.id,
+            scope: 'CROSS_COURSE' as any,
+            scopeTargetId: 'PORTFOLIO',
+          },
+        },
+      });
+      if (cached?.payloadJson) {
+        const report = cached.payloadJson as unknown as StudentMentalModelReportDto;
+        return params.viewRole === 'STUDENT'
+          ? DiagnosisReportBuilder.projectForStudent(report)
+          : report;
+      }
+    }
+
+    const report = await this.recomputeAndPersistPortfolio(user.id);
+    return params.viewRole === 'STUDENT'
+      ? DiagnosisReportBuilder.projectForStudent(report)
+      : report;
+  }
+
+  /**
+   * Детермінований перерахунок міжкурсового портрета поверх курсів студента.
+   */
+  async recomputeAndPersistPortfolio(
+    studentId: string,
+  ): Promise<StudentMentalModelReportDto> {
+    const histories = await this.prisma.bktHistory.findMany({
+      where: { userId: studentId },
+      select: {
+        createdAt: true,
+        skill: {
+          select: {
+            courseId: true,
+            course: {
+              select: { id: true, slug: true, title: true },
+            },
+          },
+        },
+      },
+      orderBy: { createdAt: 'asc' },
+    });
+
+    const courseMetaMap = new Map<
+      string,
+      {
+        courseId: string;
+        courseSlug: string;
+        courseTitle: string;
+        firstActivityAt: Date;
+        lastActivityAt: Date;
+      }
+    >();
+
+    for (const h of histories) {
+      const c = h.skill?.course;
+      if (!c) continue;
+      const existing = courseMetaMap.get(c.id);
+      if (!existing) {
+        courseMetaMap.set(c.id, {
+          courseId: c.id,
+          courseSlug: c.slug,
+          courseTitle: c.title,
+          firstActivityAt: h.createdAt,
+          lastActivityAt: h.createdAt,
+        });
+      } else {
+        if (h.createdAt < existing.firstActivityAt) existing.firstActivityAt = h.createdAt;
+        if (h.createdAt > existing.lastActivityAt) existing.lastActivityAt = h.createdAt;
+      }
+    }
+
+    const courseInputs: CrossCourseInputItem[] = [];
+    for (const meta of courseMetaMap.values()) {
+      const cachedCourse = await this.prisma.studentDiagnosisSnapshot.findUnique({
+        where: {
+          userId_scope_scopeTargetId: {
+            userId: studentId,
+            scope: 'COURSE' as any,
+            scopeTargetId: meta.courseId,
+          },
+        },
+      });
+
+      const courseReport = cachedCourse?.payloadJson
+        ? (cachedCourse.payloadJson as unknown as StudentMentalModelReportDto)
+        : await this.recomputeAndPersistReport({
+            studentId,
+            courseId: meta.courseId,
+            scope: 'COURSE',
+          });
+
+      courseInputs.push({
+        courseId: meta.courseId,
+        courseSlug: meta.courseSlug,
+        courseTitle: meta.courseTitle,
+        firstActivityAt: meta.firstActivityAt,
+        lastActivityAt: meta.lastActivityAt,
+        report: courseReport,
+      });
+    }
+
+    const report = CrossCourseSignatureAnalyzer.buildPortfolioReport({
+      studentId,
+      courses: courseInputs,
+    });
+
+    if (this.nlgService && courseInputs.length >= 2) {
+      report.rootCauseSummary = await this.nlgService
+        .enhanceSummary(report, 'TEACHER')
+        .catch(() => report.rootCauseSummary);
+    }
+
+    await this.prisma.studentDiagnosisSnapshot.upsert({
+      where: {
+        userId_scope_scopeTargetId: {
+          userId: studentId,
+          scope: 'CROSS_COURSE' as any,
+          scopeTargetId: 'PORTFOLIO',
+        },
+      },
+      update: {
+        courseId: null,
+        confidenceLevel: report.thinkingProfile.confidence as any,
+        sampleSize: report.thinkingProfile.sampleSize,
+        payloadJson: report as any,
+        generatedAt: new Date(report.generatedAt),
+      },
+      create: {
+        userId: studentId,
+        courseId: null,
+        scope: 'CROSS_COURSE' as any,
+        scopeTargetId: 'PORTFOLIO',
+        confidenceLevel: report.thinkingProfile.confidence as any,
+        sampleSize: report.thinkingProfile.sampleSize,
+        payloadJson: report as any,
+        generatedAt: new Date(report.generatedAt),
+      },
+    });
+
+    return report;
+  }
+
+  /**
+   * Когортний аудит контенту курсу (`CohortItemAnalyzer`: Детектор параграфів + Індекс дискримінації D).
+   */
+  async getCohortCourseAudit(
+    courseIdOrSlug: string,
+  ): Promise<CohortCourseAuditReportDto> {
+    const course = await this.prisma.course.findFirst({
+      where: { OR: [{ id: courseIdOrSlug }, { slug: courseIdOrSlug }] },
+      include: {
+        modules: { orderBy: { orderIndex: 'asc' } },
+        skills: {
+          include: {
+            bktStates: { select: { pMastery: true } },
+            tasks: {
+              select: {
+                id: true,
+                title: true,
+                taskType: true,
+                difficulty: true,
+              },
+            },
+          },
+        },
+      },
+    });
+
+    if (!course) {
+      throw new NotFoundException(`Course ${courseIdOrSlug} not found`);
+    }
+
+    const skillIds = course.skills.map((s) => s.id);
+    const moduleById = new Map(course.modules.map((m) => [m.id, m]));
+
+    const histories =
+      skillIds.length > 0
+        ? await this.prisma.bktHistory.findMany({
+            where: {
+              skillId: { in: skillIds },
+              taskId: { not: null },
+            },
+            select: {
+              userId: true,
+              taskId: true,
+              skillId: true,
+              isCorrect: true,
+              teacherReviewStatus: true,
+              detectedMisconceptionTags: true,
+              createdAt: true,
+            },
+            orderBy: { createdAt: 'asc' },
+          })
+        : [];
+
+    const skills: CohortSkillMetaInput[] = course.skills.map((s) => {
+      const mod = s.moduleId ? moduleById.get(s.moduleId) : undefined;
+      return {
+        id: s.id,
+        slug: s.slug,
+        title: s.title,
+        moduleId: s.moduleId,
+        moduleTitle: mod?.title ?? null,
+        studyUnitUrl: mod?.theoryUrl ?? null,
+        bktMasteries: s.bktStates.map((b) => b.pMastery),
+      };
+    });
+
+    const tasks: CohortTaskMetaInput[] = course.skills.flatMap((s) =>
+      s.tasks.map((t) => ({
+        id: t.id,
+        title: t.title,
+        taskType: t.taskType,
+        difficulty: t.difficulty,
+        skillId: s.id,
+        skillSlug: s.slug,
+      })),
+    );
+
+    const attempts: CohortAttemptRecordInput[] = histories
+      .filter((h) => Boolean(h.taskId))
+      .map((h) => ({
+        userId: h.userId,
+        taskId: h.taskId!,
+        skillId: h.skillId,
+        isCorrect: h.isCorrect,
+        teacherReviewStatus: h.teacherReviewStatus,
+        detectedMisconceptionTags: (h as any).detectedMisconceptionTags ?? [],
+        createdAt: h.createdAt,
+      }));
+
+    return CohortItemAnalyzer.analyzeCourse({
+      courseId: course.id,
+      courseSlug: course.slug,
+      courseTitle: course.title,
+      skills,
+      tasks,
+      attempts,
+    });
   }
 
   private async resolveStudent(studentIdOrEmail?: string) {

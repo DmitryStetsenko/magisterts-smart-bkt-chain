@@ -88,3 +88,53 @@ export interface DiagnosisArchiveRoundInput {
   createdAt: Date;
   archive?: ArchiveBeforeResetDto | null;
 }
+
+/**
+ * Вхідний знімок курсу для міжкурсової агрегації (`CROSS_COURSE`, Етап 2)
+ */
+export interface CrossCourseInputItem {
+  courseId: string;
+  courseSlug: string;
+  courseTitle: string;
+  firstActivityAt: Date;
+  lastActivityAt: Date;
+  report: import('@sbc/types').StudentMentalModelReportDto;
+}
+
+/**
+ * Вхідні дані завдання для когортного психометричного аудиту (`CohortItemAnalyzer`)
+ */
+export interface CohortTaskMetaInput {
+  id: string;
+  title: string;
+  taskType: string;
+  difficulty: string;
+  skillId: string;
+  skillSlug: string;
+}
+
+/**
+ * Вхідний запис спроби когорти студентів для розрахунку D-індексу та Детектора параграфів
+ */
+export interface CohortAttemptRecordInput {
+  userId: string;
+  taskId: string;
+  skillId: string;
+  isCorrect: boolean;
+  teacherReviewStatus?: string;
+  detectedMisconceptionTags?: string[];
+  createdAt: Date;
+}
+
+/**
+ * Вхідний вузол знань для когортного аудиту
+ */
+export interface CohortSkillMetaInput {
+  id: string;
+  slug: string;
+  title: string;
+  moduleId?: string | null;
+  moduleTitle?: string | null;
+  studyUnitUrl?: string | null;
+  bktMasteries: number[];
+}

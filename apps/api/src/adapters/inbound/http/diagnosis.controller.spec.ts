@@ -33,6 +33,8 @@ describe('DiagnosisController', () => {
   const mockDiagnosisService = {
     getMentalModelReport: jest.fn().mockResolvedValue(mockReport),
     recordExecutionSnapshot: jest.fn().mockResolvedValue({ id: 'snap-1', runIndex: 1 }),
+    getCrossCoursePortfolioReport: jest.fn().mockResolvedValue({ ...mockReport, scope: 'CROSS_COURSE' }),
+    getCohortCourseAudit: jest.fn().mockResolvedValue({ courseId: 'c1', summaryHealthScore: 90 }),
   };
 
   let controller: DiagnosisController;
@@ -78,5 +80,28 @@ describe('DiagnosisController', () => {
       expect.objectContaining({ taskId: 't1', passedTests: 3, totalTests: 5 }),
     );
     expect(res).toEqual({ id: 'snap-1', runIndex: 1 });
+  });
+
+  it('requests STUDENT projection on getMyCrossCoursePortfolio', async () => {
+    const res = await controller.getMyCrossCoursePortfolio('u1', 'true');
+    expect(mockDiagnosisService.getCrossCoursePortfolioReport).toHaveBeenCalledWith({
+      studentId: 'u1',
+      refresh: true,
+      viewRole: 'STUDENT',
+    });
+    expect(res.scope).toBe('CROSS_COURSE');
+  });
+
+  it('requests TEACHER projection on getStudentCrossCoursePortfolio and cohort audit', async () => {
+    await controller.getStudentCrossCoursePortfolio('u1', 'false');
+    expect(mockDiagnosisService.getCrossCoursePortfolioReport).toHaveBeenCalledWith({
+      studentId: 'u1',
+      refresh: false,
+      viewRole: 'TEACHER',
+    });
+
+    const audit = await controller.getCourseCohortAudit('js-dev');
+    expect(mockDiagnosisService.getCohortCourseAudit).toHaveBeenCalledWith('js-dev');
+    expect(audit.summaryHealthScore).toBe(90);
   });
 });

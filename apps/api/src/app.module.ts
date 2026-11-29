@@ -24,6 +24,7 @@ import { ClassroomService } from './domain/classroom/classroom.service';
 import { UserService } from './domain/user/user.service';
 import { AiCourseScaffolderService } from './domain/course/ai-course-scaffolder.service';
 import { DiagnosisService } from './domain/diagnosis/diagnosis.service';
+import { DiagnosisNlgService } from './domain/diagnosis/diagnosis-nlg.service';
 
 @Module({
   imports: [
@@ -58,6 +59,7 @@ import { DiagnosisService } from './domain/diagnosis/diagnosis.service';
     UserService,
     AiCourseScaffolderService,
     DiagnosisService,
+    DiagnosisNlgService,
   ],
 })
 export class AppModule {}

@@ -6,7 +6,7 @@ import { DiagnosisService } from '../../../domain/diagnosis/diagnosis.service';
 
 export interface DiagnosisJobPayload {
   studentId: string;
-  courseId: string;
+  courseId?: string;
 }
 
 @Processor(DIAGNOSIS_QUEUE_NAME)
@@ -20,14 +20,22 @@ export class DiagnosisProcessor extends WorkerHost {
   async process(job: Job<DiagnosisJobPayload>): Promise<void> {
     const { studentId, courseId } = job.data;
     this.logger.log(
-      `Recomputing student diagnosis snapshot (${job.id}) for user=${studentId}, course=${courseId}`,
+      `Recomputing student diagnosis snapshot (${job.name}/${job.id}) for user=${studentId}, course=${courseId ?? 'PORTFOLIO'}`,
     );
     try {
-      await this.diagnosisService.recomputeAndPersistReport({
-        studentId,
-        courseId,
-        scope: 'COURSE',
-      });
+      if (job.name === 'recompute-cross-course-portfolio') {
+        await this.diagnosisService.recomputeAndPersistPortfolio(studentId);
+        return;
+      }
+
+      if (courseId) {
+        await this.diagnosisService.recomputeAndPersistReport({
+          studentId,
+          courseId,
+          scope: 'COURSE',
+        });
+      }
+      await this.diagnosisService.recomputeAndPersistPortfolio(studentId);
     } catch (err) {
       this.logger.warn(
         `Diagnosis recompute skipped or failed for user=${studentId}: ${(err as Error).message}`,
