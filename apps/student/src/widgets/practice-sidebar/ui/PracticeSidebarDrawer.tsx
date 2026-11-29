@@ -31,7 +31,7 @@ import type {
 } from '@sbc/types';
 import { SkillDagMap } from '@/features/skill-graph/ui/SkillDagMap';
 
-export type StudentTab = 'task' | 'bkt' | 'tree' | 'settings';
+export type StudentTab = 'task' | 'bkt' | 'tree' | 'mental-model' | 'settings';
 
 export interface PracticeSidebarDrawerProps {
   activeTab: StudentTab;

@@ -535,6 +535,30 @@ export class BktController {
     });
 
     // Неблокуюча постановка перерахунку Профілю мислення та Ментальної моделі (CONCEPT-05)
+    if (task.taskType === 'CODE') {
+      const failedOutputs = testDetails.filter((td) => !td.passed).map((td) => td.actual || '');
+      const joinedErrors = failedOutputs.join('\n');
+      const errorType = !isPassed
+        ? joinedErrors.includes('SyntaxError')
+          ? 'SyntaxError'
+          : joinedErrors.includes('ReferenceError')
+            ? 'ReferenceError'
+            : joinedErrors.includes('TypeError')
+              ? 'TypeError'
+              : 'AssertionError'
+        : undefined;
+      void this.diagnosisService
+        ?.recordExecutionSnapshot({
+          userId: user.id,
+          taskId: task.id,
+          passedTests: testDetails.filter((td) => td.passed).length,
+          totalTests: testDetails.length,
+          errorType,
+          codeLength: (dto.code || '').length,
+        })
+        .catch(() => {});
+    }
+
     void this.diagnosisService?.enqueuePostProcess(
       user.id,
       task.skill?.courseId ?? null,

@@ -30,6 +30,17 @@
   5. *Build Next.js Documentation Site* (`npm run build:docs`) — збірка статичного експорту (`output: "export"`, `trailingSlash: true`, `basePath: "/magisterts-smart-bkt-chain"`).
   6. *Upload Artifact & Deploy Pages* (`actions/upload-pages-artifact@v3` + `actions/deploy-pages@v4`).
 
+### 0.1.7.134 Фаза 1.5 `[BACKLOG-13]`: Повна інтеграція карти студента в `apps/teacher` і `apps/student`, `TaskExecutionSnapshot` та E2E верифікація (`SBC-451`)
+- **Задача:** [`SBC-451`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/docs/tasks/registry.md) (`[BACKLOG-13]` Етап 1 завершено, `EP-ST` / `EP-TC`).
+- **Реалізовані зміни:**
+  1. **`apps/teacher`:** створено [`StudentMentalModelWidget.tsx`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/apps/teacher/src/widgets/student-mental-model/ui/StudentMentalModelWidget.tsx), додано вкладку `'mental-model'` (*«Ментальна модель»*, `data-testid="teacher-tab-mental-model"`) у [`StudentAnalyticsWorkspace.tsx`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/apps/teacher/src/widgets/student-analytics/ui/StudentAnalyticsWorkspace.tsx) та [`TeacherDashboardView.tsx`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/apps/teacher/src/views/teacher-dashboard/ui/TeacherDashboardView.tsx).
+  2. **`apps/student`:** створено [`StudentMentalModelTabContent.tsx`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/apps/student/src/widgets/student-mental-model/ui/StudentMentalModelTabContent.tsx), додано вкладку `'mental-model'` у [`PracticeSidebarDrawer.tsx`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/apps/student/src/widgets/practice-sidebar/ui/PracticeSidebarDrawer.tsx) та [`StudentPracticeView.tsx`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/apps/student/src/views/student-practice/ui/StudentPracticeView.tsx) із міжпортальними переходами через `resolveStudyUrl`.
+  3. **`apps/api` (`bkt.controller.ts`):** додано автоматичний запис `TaskExecutionSnapshot` при оцінюванні `CODE`-завдань (`passedTests`, `totalTests`, `errorType`, `codeLength`).
+  4. **E2E тест ([`e2e/mental-model-map.spec.ts`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/e2e/mental-model-map.spec.ts)):** наскрізно перевірено цикл: `reset (?mode=hard)` $\rightarrow$ `INSUFFICIENT_DATA` $\rightarrow$ змішані відповіді (`CHOICE` + `CODE`) $\rightarrow$ відображення 4-блокової карти у `apps/student` (без `Δ TRAINING/GRADED`) і у `apps/teacher` (з повною аналітикою) $\rightarrow$ очищення кешу після `reset`.
+- **Верифікація:** `nest build`, `next build` (`teacher` і `student`), Jest (`18/18 suites`, `94/94 tests`) та Playwright E2E (`mental-model-map.spec.ts`, `practice-integrity-modes.spec.ts`, `student-course-reload-dag.spec.ts` — **3/3 passed**).
+
+---
+
 ### 0.1.7.133 Фаза 1.4 `[BACKLOG-13]`: Канонічні `M-FSD` UI-компоненти карти студента в `@sbc/ui` (`SBC-450`)
 - **Задача:** [`SBC-450`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/docs/tasks/registry.md) (`[BACKLOG-13]` Фаза 1.4, `EP-SH`).
 - **Реалізовані компоненти (`packages/ui/src/shared/ui/diagnosis/`):**

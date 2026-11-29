@@ -5,6 +5,7 @@ import {
   Activity,
   AlertTriangle,
   BarChart3,
+  Brain,
   Clock,
   Copy,
   GitBranch,
@@ -17,14 +18,15 @@ import {
 import { AnomalyTreeWidget, GameSkillTreeWidget, type SkillGraphNode } from '@sbc/ui';
 import type { StudentAnalyticsItem } from '@/features/analytics/model/analytics.types';
 import { StudentActivityTimelineWidget } from '@/features/analytics/ui/StudentActivityTimelineWidget';
+import { StudentMentalModelWidget } from '@/widgets/student-mental-model';
 import type { CourseItem } from '@/entities/course';
 
 export interface StudentAnalyticsWorkspaceProps {
   selectedStudent: StudentAnalyticsItem;
   activeCourse: CourseItem;
   studentGraphNodes: SkillGraphNode[];
-  activeStudentView: 'metrics' | 'tree' | 'timeline';
-  onChangeStudentView: (view: 'metrics' | 'tree' | 'timeline') => void;
+  activeStudentView: 'metrics' | 'tree' | 'timeline' | 'mental-model';
+  onChangeStudentView: (view: 'metrics' | 'tree' | 'timeline' | 'mental-model') => void;
   studentIntegrityPolicy: 'STUDENT_CHOICE' | 'FORCED_TRAINING' | 'FORCED_GRADED';
   isUpdatingStudentPolicy: boolean;
   onSetStudentIntegrityPolicy: (policy: 'STUDENT_CHOICE' | 'FORCED_TRAINING' | 'FORCED_GRADED') => void;
@@ -106,6 +108,19 @@ export const StudentAnalyticsWorkspace: React.FC<StudentAnalyticsWorkspaceProps>
               <Clock className="w-3.5 h-3.5 text-purple-400" />
               <span>Хроніка дій</span>
             </button>
+            <button
+              type="button"
+              onClick={() => onChangeStudentView('mental-model')}
+              className={`px-2.5 py-1 rounded-md text-xs font-medium flex items-center gap-1.5 transition-colors cursor-pointer select-none ${
+                activeStudentView === 'mental-model'
+                  ? 'bg-slate-800 text-white shadow-sm'
+                  : 'text-slate-400 hover:text-slate-200'
+              }`}
+              data-testid="teacher-tab-mental-model"
+            >
+              <Brain className="w-3.5 h-3.5 text-indigo-400" />
+              <span>Ментальна модель</span>
+            </button>
           </div>
 
           <button
@@ -180,6 +195,12 @@ export const StudentAnalyticsWorkspace: React.FC<StudentAnalyticsWorkspaceProps>
           studentName={selectedStudent.name}
           apiUrl={apiUrl}
           incomingLogs={liveActivityLogs}
+        />
+      ) : activeStudentView === 'mental-model' ? (
+        <StudentMentalModelWidget
+          studentId={selectedStudent.id || selectedStudent.email}
+          courseId={activeCourse.id || activeCourse.slug}
+          apiUrl={apiUrl}
         />
       ) : (
         <>

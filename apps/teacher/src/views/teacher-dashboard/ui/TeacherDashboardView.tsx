@@ -163,7 +163,7 @@ export default function TeacherDashboardPage() {
   const [auditSubTab, setAuditSubTab] = useState<AuditSubTab>('live-log');
   // By default, student selection is in the top bar, so canvas has 100% space
   const [isDrawerOpen, setIsDrawerOpen] = useState<boolean>(false);
-  const [activeStudentView, setActiveStudentView] = useState<'metrics' | 'tree' | 'timeline'>('metrics');
+  const [activeStudentView, setActiveStudentView] = useState<'metrics' | 'tree' | 'timeline' | 'mental-model'>('metrics');
   const [liveActivityLogs, setLiveActivityLogs] = useState<any[]>([]);
 
   // Teacher Review Queue State & Filter Tab ('pending' | 'reviewed')

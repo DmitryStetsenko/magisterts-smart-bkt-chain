@@ -7,6 +7,7 @@ import { StudentProgressPill } from '@/features/practice-progress';
 import { StudentProfileDrawer } from '@/widgets/student-profile';
 import { PracticeSidebarDrawer, type StudentTab } from '@/widgets/practice-sidebar';
 import { PracticeTaskWorkspace } from '@/widgets/practice-workspace';
+import { StudentMentalModelTabContent } from '@/widgets/student-mental-model';
 import { AbandonTaskModal } from '@/features/abandon-task';
 import { JustInTimeTheoryDrawer } from '@/features/theory-capsule/ui/JustInTimeTheoryDrawer';
 import { resolveTheoryCapsule } from '@/features/theory-capsule/model/theory-capsules';
@@ -912,10 +913,23 @@ export function StudentPortalContent({
   // isDrawerOpen controls whether its companion sidebar drawer is visible.
   const [activeTab, setActiveTab] = useState<StudentTab>('task');
   const [isDrawerOpen, setIsDrawerOpen] = useState<boolean>(true);
-  const [mainView, setMainView] = useState<'editor' | 'tree'>('editor');
+  const [mainView, setMainView] = useState<'editor' | 'tree' | 'mental-model'>('editor');
   const [inspectedSkill, setInspectedSkill] = useState<SkillGraphNode | null>(null);
 
   const handleTabClick = (tab: StudentTab) => {
+    if (tab === 'mental-model') {
+      if (activeTab === 'mental-model') {
+        setActiveTab('task');
+        setMainView('editor');
+        setIsDrawerOpen(true);
+      } else {
+        setActiveTab('mental-model');
+        setMainView('mental-model');
+        setIsDrawerOpen(false);
+      }
+      return;
+    }
+
     if (activeTab === tab) {
       // Toggle sidebar open/collapsed without changing active workspace
       setIsDrawerOpen((prev) => !prev);
@@ -1149,6 +1163,15 @@ export function StudentPortalContent({
               : 'Перейти до Дерева Знань',
             activeColor: 'bg-gradient-to-br from-indigo-600 to-purple-600',
           },
+          {
+            id: 'mental-model',
+            icon: Brain,
+            title:
+              activeTab === 'mental-model'
+                ? 'Повернутися до редактора завдань'
+                : 'Моя карта розуміння курсу (Профіль мислення)',
+            activeColor: 'bg-gradient-to-br from-emerald-600 to-teal-600',
+          },
         ],
         activeTab: activeTab,
         isDrawerOpen: isDrawerOpen,
@@ -1224,7 +1247,13 @@ export function StudentPortalContent({
       }
     >
       
-          {mainView === 'tree' ? (
+          {mainView === 'mental-model' ? (
+            <StudentMentalModelTabContent
+              studentId={currentUserId}
+              courseSlug={activeCourseSlug}
+              apiUrl={API_URL}
+            />
+          ) : mainView === 'tree' ? (
             <div className="w-full h-full overflow-hidden flex flex-col">
               <GameSkillTreeWidget
                 nodes={graphNodes}

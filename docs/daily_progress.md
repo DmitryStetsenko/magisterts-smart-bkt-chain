@@ -5,6 +5,10 @@
 ## 📅 29 листопада 2026 року
 
 ### ✅ Що зроблено за день:
+- **Реалізація Фази 1.5 `[BACKLOG-13]` (`CONCEPT-05`): Інтеграція карти студента у `apps/teacher` & `apps/student` + Наскрізний E2E (`SBC-451`, `EP-ST` / `EP-TC`):**
+  - Створено портальні віджети [`StudentMentalModelWidget.tsx`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/apps/teacher/src/widgets/student-mental-model/ui/StudentMentalModelWidget.tsx) у `apps/teacher` (4-та вкладка *«Ментальна модель»* у `StudentAnalyticsWorkspace`) та [`StudentMentalModelTabContent.tsx`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/apps/student/src/widgets/student-mental-model/ui/StudentMentalModelTabContent.tsx) у `apps/student` (рейковий таб *«Моя карта розуміння курсу»* у `StudentPracticeView`), з коректним редіректом лінків у `apps/study` через `resolveStudyUrl`.
+  - У [`bkt.controller.ts`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/apps/api/src/adapters/inbound/http/bkt.controller.ts) підключено автоматичне фіксування `TaskExecutionSnapshot` при проходженні `CODE`-завдань (`SyntaxError` / `ReferenceError` / `TypeError` / `AssertionError`, кількість тестів).
+  - Перевірено продакшен-збірки `apps/api`, `apps/teacher`, `apps/student`, юніт-тести (`18/18 suites`, `94/94 tests`) та наскрізний Playwright E2E (`e2e/mental-model-map.spec.ts` + регресія `practice-integrity-modes.spec.ts` і `student-course-reload-dag.spec.ts` — **3/3 passed**).
 - **Реалізація Фази 1.4 `[BACKLOG-13]` (`CONCEPT-05`): `M-FSD` UI-компоненти карти студента у `@sbc/ui` (`SBC-450`, `EP-SH`):**
   - Створено безрамкові адаптивні до світлої і темної тем (`--sbc-*`) компоненти у [`packages/ui/src/shared/ui/diagnosis/`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/packages/ui/src/shared/ui/diagnosis/index.ts): `ThinkingProfileMatrix` (баланс Знаю/Вмію, Блум, гістограма Старт/Середина/Фініш, $K_{\text{cons}}$, `ErrorRecovery`, `Δ TRAINING/GRADED`), `MentalModelDagMap` (4 стани вузлів і кластери дистракторів), `DominoChainAlert`, `ModuleEvolutionChart` та єдиний композит `StudentMentalModelPanel` (`variant='teacher'|'student'`).
   - Додано `@sbc/types` у залежності `@sbc/ui` і підтверджено чисту типізацію (`tsc --noEmit`).
