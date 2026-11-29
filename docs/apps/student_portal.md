@@ -61,8 +61,10 @@
 2. **Перехід між кроками:**
    $$P(L_t) = P(L_t | O_t) + (1 - P(L_t | O_t)) \cdot P(T)$$
 3. **Адаптивні рішення:**
-   - При $P(L_n) \ge 0.85$ навичка вважається засвоєною (`ADVANCE`).
-   - При невдачах на базових задачах активується режим ремедіації (`REMEDIATE`) або рекомендація теоретичного опрацювання (`THEORY_REVIEW`) з переходом у `apps/study`.
+   - При $P(L_n) \ge 0.85$ навичка вважається засвоєною (`ADVANCE`), активується святкова модалка розблокування [`ModuleUnlockModal`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/apps/student/src/features/module-unlock/ui/ModuleUnlockModal.tsx) (via [`detectMilestone`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/apps/student/src/features/module-unlock/model/detectMilestone.ts)) та інлайн-бейдж `Модуль опановано` із кнопками переходу до наступного модуля, підручника чи карти розуміння.
+   - При невдачах на базових задачах активується режим ремедіації (`REMEDIATE`) або рекомендація теоретичного опрацювання (`THEORY_REVIEW`) з переходом у `apps/study` та прогресивним розкриттям `JustInTimeTheoryDrawer`.
+4. **Конструктивна «Карта розуміння курсу» та Міжкурсовий портрет (`CONCEPT-05`):**
+   - Вкладка [`StudentMentalModelTabContent`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/apps/student/src/widgets/student-mental-model/ui/StudentMentalModelTabContent.tsx) відображає `StudentMentalModelPanel` (`variant="student"` без стигматизуючих прокторинг-сигналів) у режимах **`Весь курс | Остання сесія | Міжкурсовий портрет`** із рекомендаційними лінками у `apps/study`.
 
 ---
 

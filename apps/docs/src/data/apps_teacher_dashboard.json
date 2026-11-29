@@ -162,6 +162,16 @@
         },
         {
           "type": "text",
+          "raw_text": "`StudentMentalModelWidget` (4-та вкладка *«Ментальна модель»* у [`StudentAnalyticsWorkspace`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/apps/teacher/src/widgets/student-analytics/ui/StudentAnalyticsWorkspace.tsx)): повна діагностика `StudentMentalModelPanel` (`variant=\"teacher\"`) у масштабах **`COURSE | SESSION | CROSS_COURSE`** (матриця Знаю/Вмію, Блум, крива концентрації, $K_{\\text{cons}}$, `Δ TRAINING/GRADED`, ланцюги доміно, еволюція по модулях та міжкурсовий портрет із `Time Decay`).",
+          "subitems": []
+        },
+        {
+          "type": "text",
+          "raw_text": "`StudentActivityTimelineWidget` (вкладка *«Хроніка дій»*): компактний безрамковий потік подій через `divide-y`, скорочені UUID завдань/навичок, дельта `deltaL`, архів скидання `archiveBeforeReset` та повна підтримка Світлої/Темної тем (`--sbc-*`).",
+          "subitems": []
+        },
+        {
+          "type": "text",
           "raw_text": "---",
           "subitems": []
         }

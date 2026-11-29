@@ -40,6 +40,8 @@
   - `ReviewQueueInspector`: двоколонковий розбір відповідей учнів, історія спроб, критерії оцінювання та еталонна відповідь без зовнішньої коробки.
   - `CourseGraphViewer`: чиста безрамкова ієрархія модулів та когнітивних тріад (`divide-y divide-slate-800/80`).
   - `MetricsAuditInspector`: верифікація формул BKT та реєстр адаптивних механізмів.
+  - `StudentMentalModelWidget` (4-та вкладка *«Ментальна модель»* у [`StudentAnalyticsWorkspace`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/apps/teacher/src/widgets/student-analytics/ui/StudentAnalyticsWorkspace.tsx)): повна діагностика `StudentMentalModelPanel` (`variant="teacher"`) у масштабах **`COURSE | SESSION | CROSS_COURSE`** (матриця Знаю/Вмію, Блум, крива концентрації, $K_{\text{cons}}$, `Δ TRAINING/GRADED`, ланцюги доміно, еволюція по модулях та міжкурсовий портрет із `Time Decay`).
+  - `StudentActivityTimelineWidget` (вкладка *«Хроніка дій»*): компактний безрамковий потік подій через `divide-y`, скорочені UUID завдань/навичок, дельта `deltaL`, архів скидання `archiveBeforeReset` та повна підтримка Світлої/Темної тем (`--sbc-*`).
 
 ---
 

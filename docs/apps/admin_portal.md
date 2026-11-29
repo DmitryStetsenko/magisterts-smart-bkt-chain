@@ -209,4 +209,12 @@ sequenceDiagram
 4. **Параметризований експорт датасетів:**
    - Генерація файлів `JSONL` (для PyTorch/TensorFlow) та `CSV` (для Pandas) із динамічним накладанням фільтра за користувачем (`&userId=...`).
 
+---
+
+## 🧠 9. Когортний Аудит Контенту та Психометрична Якість (`COHORT_AUDIT` у `CourseStudioView`)
+
+У Студії курсу (`CourseStudioView.tsx` та `AdminSidebarDrawer.tsx`) інтегровано вкладку **«Аудит контенту (Когорта)»** на базі [`CohortCourseAuditPanel`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/packages/ui/src/shared/ui/diagnosis/CohortCourseAuditPanel.tsx), яка споживає `GET /api/v1/diagnosis/courses/:courseId/cohort-audit`:
+1. **Детектор параграфів підручника (`LOW_CLARITY_PARAGRAPH`):** виявляє теми/модулі з високою повторюваністю оман ($\ge 35\%$) або низьким `passRate` ($< 50\%$) із прямими переходами на теоретичний конспект в `apps/study`.
+2. **Психометричний індекс дискримінації $D = P_{\text{top 27\%}} - P_{\text{bottom 27\%}}$:** виявляє надто легкі (`TOO_EASY`), надто складні (`TOO_HARD`), слабко диференціюючі (`POOR_DISCRIMINATION`) та дефектно-інвертовані (`INVERTED_DISCRIMINATION`, $D < 0$) завдання курсу, розраховуючи інтегральний `Health Score` (`0..100`).
+
 

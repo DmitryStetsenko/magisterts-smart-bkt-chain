@@ -221,7 +221,7 @@
 
 ### 🧩 [BACKLOG-12] (SBC-439) Неблокуючий CDM/MMLA Пост-Процесинг, «Цифровий Паспорт Компетентностей» та Когортний Аудит
 - **Пріоритет:** 🟠 **Пріоритет №2 (High)**
-- **Статус:** `PROPOSED` (концепція [`CONCEPT-04`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/docs/concepts/04_cognitive_diagnosis_and_competency_passport.md) та детальний брейншторм [`docs/brainstorm/24`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/docs/brainstorm/24_cognitive_diagnosis_post_processing_and_competency_passport.md))
+- **Статус:** `PARTIAL_DONE` *(Матриця Знаю/Вмію, Профіль Блума, Root Cause кластери, Профіль втоми, NLG-резюме та Когортний аудит реалізовані через `[BACKLOG-13]` `SBC-447..459`; у резерві — `Post-Submit Micro-Probes` для `Test-Out`)* — концепція [`CONCEPT-04`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/docs/concepts/04_cognitive_diagnosis_and_competency_passport.md) та детальний брейншторм [`docs/brainstorm/24`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/docs/brainstorm/24_cognitive_diagnosis_post_processing_and_competency_passport.md)
 - **Цільові пакети та застосунки:** `packages/types`, `packages/ui`, `apps/api` (`domain/diagnosis`, `BullMQ`), `apps/student`, `apps/teacher`, `apps/admin`, `apps/study`.
 - **Ключовий задум:**
   Доповнити синхронне ядро `BehavioralAdjuster -> BktEngine -> TaskSequencer` асинхронним шаром когнітивної діагностики пост-фактум (`Cognitive Diagnosis Modeling`):

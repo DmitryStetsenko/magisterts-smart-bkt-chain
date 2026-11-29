@@ -257,7 +257,8 @@
 | **SBC-456** | `Story` | `BKT` | implement Stage 2 CrossCourseSignatureAnalyzer (Time Decay), CohortItemAnalyzer (D-index), DiagnosisNlgService and portfolio/audit endpoints | 2026-11-29 | `c9f177b` |
 | **SBC-457** | `Story` | `SH` | add CrossCoursePortfolioSection and CohortCourseAuditPanel M-FSD UI primitives in @sbc/ui | 2026-11-29 | `c28d5fb` |
 | **SBC-458** | `Story` | `TC` | integrate Cross-Course Portfolio in Teacher & Student portals and Cohort Content Audit tab in Admin Course Studio | 2026-11-29 | `854ce20` |
-| **SBC-459** | `Test` | `TC` | verify Stage 2 Cross-Course Portfolio and Cohort Audit via Playwright E2E and sync BACKLOG-13 DONE | 2026-11-29 | `pending` |
+| **SBC-459** | `Test` | `TC` | verify Stage 2 Cross-Course Portfolio and Cohort Audit via Playwright E2E and sync BACKLOG-13 DONE | 2026-11-29 | `bac3544` |
+| **SBC-460** | `Docs` | `INF` | synchronize concepts registry, backlog statuses and domain app portal docs after CONCEPT-05 completion | 2026-11-29 | `pending` |
 
 ---
 

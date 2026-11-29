@@ -30,6 +30,14 @@
   5. *Build Next.js Documentation Site* (`npm run build:docs`) — збірка статичного експорту (`output: "export"`, `trailingSlash: true`, `basePath: "/magisterts-smart-bkt-chain"`).
   6. *Upload Artifact & Deploy Pages* (`actions/upload-pages-artifact@v3` + `actions/deploy-pages@v4`).
 
+### 0.1.7.139 Фінальна синхронізація дворівневої документації та реєстру концепцій (`SBC-460`)
+- **Задача:** [`SBC-460`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/docs/tasks/registry.md) (`EP-INF`).
+- **Зміни:**
+  - Синхронізовано реєстр концепцій ([`docs/concepts/README.md`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/docs/concepts/README.md): `CONCEPT-05` $\rightarrow$ `ACTIVE_CORE`, `CONCEPT-04` $\rightarrow$ `ACTIVE_CORE` для ядра CDM) та опис `[BACKLOG-12]` у [`docs/backlog/README.md`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/docs/backlog/README.md).
+  - Доповнено доменні специфікації порталів ([`student_portal.md`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/docs/apps/student_portal.md), [`teacher_dashboard.md`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/docs/apps/teacher_dashboard.md), [`admin_portal.md`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/docs/apps/admin_portal.md), [`api_backend.md`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/docs/apps/api_backend.md)) за Правилом 8 (`ModuleUnlockModal`, `StudentMentalModelWidget`, безрамкова хроніка дій, `COHORT_AUDIT` і маршрути `DiagnosisController`) із наступною JSON-компіляцією `scripts/compile_docs.py`.
+
+---
+
 ### 0.1.7.138 Етап 2 `[BACKLOG-13]`: Міжкурсовий портрет (`CROSS_COURSE`), Когортний аудит контенту (`CohortItemAnalyzer`) та NLG-синтез (`SBC-455..459`)
 - **Задачі:** `SBC-455` (`EP-SH`), `SBC-456` (`EP-BKT`), `SBC-457` (`EP-SH`), `SBC-458` (`EP-TC`/`EP-ST`/`EP-AD`), `SBC-459` (`EP-TC`).
 - **Реалізовані зміни:**

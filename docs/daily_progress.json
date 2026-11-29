@@ -16,6 +16,16 @@
           "items": [
             {
               "type": "text",
+              "raw_text": "**Синхронізація дворівневої документації та реєстру концепцій (`SBC-460`, `EP-INF`):**",
+              "subitems": []
+            },
+            {
+              "type": "text",
+              "raw_text": "Оновлено статуси [`docs/concepts/README.md`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/docs/concepts/README.md) (`CONCEPT-05` $\\rightarrow$ `ACTIVE_CORE`, `CONCEPT-04` $\\rightarrow$ `ACTIVE_CORE` для ядра CDM), [`docs/backlog/README.md`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/docs/backlog/README.md) (`[BACKLOG-13]` $\\rightarrow$ `DONE`, `[BACKLOG-12]` $\\rightarrow$ `PARTIAL_DONE`), та доповнено доменні специфікації [`student_portal.md`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/docs/apps/student_portal.md), [`teacher_dashboard.md`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/docs/apps/teacher_dashboard.md), [`admin_portal.md`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/docs/apps/admin_portal.md), [`api_backend.md`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/docs/apps/api_backend.md) (Правило 8).",
+              "subitems": []
+            },
+            {
+              "type": "text",
               "raw_text": "**Повне завершення Етапу 2 `[BACKLOG-13]` (`CONCEPT-05`): Міжкурсовий портрет (`CROSS_COURSE`), Когортний аудит контенту (`CohortItemAnalyzer`) та NLG-синтез (`SBC-455..459`):**",
               "subitems": []
             },
