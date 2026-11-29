@@ -78,6 +78,19 @@ enum CredentialType {
   DNFT_ERC721
 }
 
+enum DiagnosisScope {
+  SESSION
+  MODULE
+  COURSE
+  CROSS_COURSE
+}
+
+enum ProfileConfidenceLevel {
+  INSUFFICIENT_DATA
+  PRELIMINARY_SIGNAL
+  CONFIDENT_PROFILE
+}
+
 model CourseCategory {
   id          String   @id @default(uuid())
   slug        String   @unique
@@ -109,6 +122,7 @@ model Course {
   skills                  SkillNode[]
   classrooms              Classroom[]
   enrollments             CourseEnrollment[]
+  diagnosisSnapshots      StudentDiagnosisSnapshot[]
 
   @@map("courses")
 }
@@ -154,6 +168,8 @@ model User {
   taughtClassrooms   Classroom[]         @relation("TeacherClassrooms")
   classrooms         Classroom[]         @relation("ClassroomStudents")
   courseEnrollments  CourseEnrollment[]
+  diagnosisSnapshots StudentDiagnosisSnapshot[]
+  executionSnapshots TaskExecutionSnapshot[]
 
   @@index([googleId])
   @@map("users")
@@ -233,9 +249,10 @@ model Task {
   createdAt         DateTime           @default(now())
   updatedAt         DateTime           @updatedAt
   testCases         TestCase[]
-  submissions       Submission[]
-  telemetrySessions TelemetrySession[]
-  bktHistories      BktHistory[]
+  submissions        Submission[]
+  telemetrySessions  TelemetrySession[]
+  bktHistories       BktHistory[]
+  executionSnapshots TaskExecutionSnapshot[]
 
   @@map("tasks")
 }
@@ -289,9 +306,12 @@ model BktHistory {
   adjustReasons       String[]            @default([])
   semanticScore       Float?
   feedbackText        String?
-  teacherReviewStatus TeacherReviewStatus @default(NONE)
-  teacherComment      String?
-  createdAt           DateTime            @default(now())
+  teacherReviewStatus       TeacherReviewStatus   @default(NONE)
+  teacherComment            String?
+  integrityMode             PracticeIntegrityMode @default(TRAINING)
+  selectedOptionId          String?
+  detectedMisconceptionTags String[]              @default([])
+  createdAt                 DateTime              @default(now())
 
   @@map("bkt_histories")
 }
@@ -458,6 +478,43 @@ model SystemConfig {
   updatedAt   DateTime @updatedAt
 
   @@map("system_configs")
+}
+
+model StudentDiagnosisSnapshot {
+  id              String                 @id @default(uuid())
+  userId          String
+  user            User                   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  courseId        String?
+  course          Course?                @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  scope           DiagnosisScope
+  scopeTargetId   String                 @default("")
+  confidenceLevel ProfileConfidenceLevel @default(INSUFFICIENT_DATA)
+  sampleSize      Int                    @default(0)
+  payloadJson     Json
+  generatedAt     DateTime               @default(now())
+  updatedAt       DateTime               @updatedAt
+
+  @@unique([userId, scope, scopeTargetId])
+  @@index([userId, courseId])
+  @@map("student_diagnosis_snapshots")
+}
+
+model TaskExecutionSnapshot {
+  id          String   @id @default(uuid())
+  userId      String
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  taskId      String
+  task        Task     @relation(fields: [taskId], references: [id], onDelete: Cascade)
+  runIndex    Int      @default(1)
+  passedTests Int      @default(0)
+  totalTests  Int      @default(0)
+  errorType   String?
+  codeLength  Int      @default(0)
+  diffChars   Int      @default(0)
+  createdAt   DateTime @default(now())
+
+  @@index([userId, taskId, createdAt])
+  @@map("task_execution_snapshots")
 }
 
 

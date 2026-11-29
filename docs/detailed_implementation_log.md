@@ -30,6 +30,21 @@
   5. *Build Next.js Documentation Site* (`npm run build:docs`) — збірка статичного експорту (`output: "export"`, `trailingSlash: true`, `basePath: "/magisterts-smart-bkt-chain"`).
   6. *Upload Artifact & Deploy Pages* (`actions/upload-pages-artifact@v3` + `actions/deploy-pages@v4`).
 
+### 0.1.7.130 Фаза 1.1 `[BACKLOG-13]`: Контракти `@sbc/types` (`diagnosis.types.ts`), Prisma-схема діагностичних снепшотів та контекстних полів `BktHistory` (`SBC-447`)
+- **Задача:** [`SBC-447`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/docs/tasks/registry.md) (`[BACKLOG-13]` Фаза 1.1, `EP-SH`).
+- **Реалізовані зміни:**
+  1. **`packages/types`:** створено [`diagnosis.types.ts`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/packages/types/src/diagnosis.types.ts) з контрактами `DiagnosisScope`, `MentalModelNodeState`, `SessionDynamicPattern`, `ProfileConfidenceLevel`, `DominantErrorLayer`, `ModalityCoverageDto`, `BloomDepthVectorDto`, `StudentThinkingProfileDto`, `MisconceptionClusterDto`, `MentalModelNodeDto`, `PrerequisiteDominoChainDto`, `CourseEvolutionTrajectoryDto`, `CrossCourseCognitiveSignatureDto`, `ArchiveBeforeResetDto`, `StudentMentalModelReportDto`; додано реекспорт у [`index.ts`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/packages/types/src/index.ts).
+  2. **`packages/database/prisma/schema.prisma`:**
+     - додано enum `DiagnosisScope` (`SESSION`, `MODULE`, `COURSE`, `CROSS_COURSE`) та `ProfileConfidenceLevel` (`INSUFFICIENT_DATA`, `PRELIMINARY_SIGNAL`, `CONFIDENT_PROFILE`);
+     - розширено `BktHistory` полями `integrityMode PracticeIntegrityMode @default(TRAINING)`, `selectedOptionId String?` та `detectedMisconceptionTags String[] @default([])`;
+     - додано модель `StudentDiagnosisSnapshot` (`@@unique([userId, scope, scopeTargetId])`, `@@index([userId, courseId])`, мапінг `student_diagnosis_snapshots`) з не-null `scopeTargetId @default("")` для коректної унікальності в PostgreSQL навіть для `CROSS_COURSE`;
+     - додано модель `TaskExecutionSnapshot` (`task_execution_snapshots`) для логування проміжних прогонів коду в Monaco;
+     - синхронізовано схему з PostgreSQL через `npx prisma db push` (без втрати даних) та згенеровано клієнт (`npx prisma generate`).
+  3. **Синхронізація беклогу:** оновлено статус `[BACKLOG-7]` у зведеній таблиці [`docs/backlog/README.md`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/docs/backlog/README.md#L17) на `SBC-347 / DONE`.
+- **Верифікація:** `npm run build:types`, `npm run build --workspace=@sbc/database`, `npm run build:api` (`nest build`) та `npm run test:api` (`12 suites / 78 tests passed`).
+
+---
+
 ### 0.1.7.129 Протокол скидання прогресу (`Progress Reset Semantics`) у зв'язці з пост-обробкою та портретом (`SBC-446`)
 - **Задача:** [`SBC-446`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/docs/tasks/registry.md) (`[BACKLOG-13]`).
 - **Оновлені документи:** [`docs/brainstorm/24_cognitive_diagnosis_post_processing_and_competency_passport.md`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/docs/brainstorm/24_cognitive_diagnosis_post_processing_and_competency_passport.md) (розділ 10), [`docs/concepts/05_thinking_profile_and_mental_model.md`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/docs/concepts/05_thinking_profile_and_mental_model.md) (розділ 10), [`docs/backlog/README.md`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/docs/backlog/README.md) (Правило 6).

@@ -244,7 +244,8 @@
 | **SBC-443** | `Docs` | `BKT` | expand CONCEPT-05 to 4-tier architecture with single-course visualization and cross-course portfolio | 2026-11-29 | `e393d4c` |
 | **SBC-444** | `Task` | `BKT` | detail phased micro-step implementation plan for CONCEPT-05 and CONCEPT-04 in product backlog | 2026-11-29 | `f58ac18` |
 | **SBC-445** | `Docs` | `BKT` | document zero-regression technical guardrails for CONCEPT-05 in backlog and brainstorm 24 | 2026-11-29 | `41e1cd4` |
-| **SBC-446** | `Docs` | `BKT` | specify progress reset semantics (remediation archive vs hard wipe) across brainstorm, CONCEPT-05 and backlog | 2026-11-29 | `pending` |
+| **SBC-446** | `Docs` | `BKT` | specify progress reset semantics (remediation archive vs hard wipe) across brainstorm, CONCEPT-05 and backlog | 2026-11-29 | `b64d22b` |
+| **SBC-447** | `Story` | `SH` | implement Phase 1.1 @sbc/types diagnosis DTOs, Prisma diagnosis snapshots, BktHistory context fields and sync BACKLOG-7 | 2026-11-29 | `pending` |
 
 ---
 

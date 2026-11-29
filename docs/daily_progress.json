@@ -16,6 +16,31 @@
           "items": [
             {
               "type": "text",
+              "raw_text": "**Реалізація Фази 1.1 `[BACKLOG-13]` (`CONCEPT-05`) + Синхронізація `[BACKLOG-7]` (`SBC-447`, `EP-SH`):**",
+              "subitems": []
+            },
+            {
+              "type": "text",
+              "raw_text": "Синхронізовано статус `[BACKLOG-7]` у зведеній таблиці [`docs/backlog/README.md`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/docs/backlog/README.md#L17) (`TBD / IN_PROGRESS` $\\rightarrow$ `SBC-347 / DONE`).",
+              "subitems": []
+            },
+            {
+              "type": "text",
+              "raw_text": "Створено файл контрактів [`packages/types/src/diagnosis.types.ts`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/packages/types/src/diagnosis.types.ts) із повним набором DTO (`DiagnosisScope`, `ModalityCoverageDto`, `BloomDepthVectorDto`, `StudentThinkingProfileDto`, `MentalModelNodeDto`, `PrerequisiteDominoChainDto`, `CourseEvolutionTrajectoryDto`, `CrossCourseCognitiveSignatureDto`, `ArchiveBeforeResetDto`, `StudentMentalModelReportDto`), реекспортовано в `index.ts`, зібрано `@sbc/types`.",
+              "subitems": []
+            },
+            {
+              "type": "text",
+              "raw_text": "Розширено [`packages/database/prisma/schema.prisma`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/packages/database/prisma/schema.prisma): додано enum-и `DiagnosisScope`, `ProfileConfidenceLevel`, моделі `StudentDiagnosisSnapshot` (`@@unique([userId, scope, scopeTargetId])`) та `TaskExecutionSnapshot`, а також поля контексту до `BktHistory` (`integrityMode`, `selectedOptionId`, `detectedMisconceptionTags`); виконано `prisma db push` та `prisma generate` (`v6.19.3`).",
+              "subitems": []
+            },
+            {
+              "type": "text",
+              "raw_text": "Успішно перевірено збірку `@sbc/database`, `apps/api` (`nest build`) та пройдено 100% юніт-тестів бекенду (`12/12 suites`, `78/78 tests`).",
+              "subitems": []
+            },
+            {
+              "type": "text",
               "raw_text": "**Специфікація механізму скидання прогресу (`Reset Semantics`) для пост-обробки та портрета (`SBC-446`):**",
               "subitems": []
             },

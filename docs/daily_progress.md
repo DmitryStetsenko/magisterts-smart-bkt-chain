@@ -5,6 +5,11 @@
 ## 📅 29 листопада 2026 року
 
 ### ✅ Що зроблено за день:
+- **Реалізація Фази 1.1 `[BACKLOG-13]` (`CONCEPT-05`) + Синхронізація `[BACKLOG-7]` (`SBC-447`, `EP-SH`):**
+  - Синхронізовано статус `[BACKLOG-7]` у зведеній таблиці [`docs/backlog/README.md`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/docs/backlog/README.md#L17) (`TBD / IN_PROGRESS` $\rightarrow$ `SBC-347 / DONE`).
+  - Створено файл контрактів [`packages/types/src/diagnosis.types.ts`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/packages/types/src/diagnosis.types.ts) із повним набором DTO (`DiagnosisScope`, `ModalityCoverageDto`, `BloomDepthVectorDto`, `StudentThinkingProfileDto`, `MentalModelNodeDto`, `PrerequisiteDominoChainDto`, `CourseEvolutionTrajectoryDto`, `CrossCourseCognitiveSignatureDto`, `ArchiveBeforeResetDto`, `StudentMentalModelReportDto`), реекспортовано в `index.ts`, зібрано `@sbc/types`.
+  - Розширено [`packages/database/prisma/schema.prisma`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/packages/database/prisma/schema.prisma): додано enum-и `DiagnosisScope`, `ProfileConfidenceLevel`, моделі `StudentDiagnosisSnapshot` (`@@unique([userId, scope, scopeTargetId])`) та `TaskExecutionSnapshot`, а також поля контексту до `BktHistory` (`integrityMode`, `selectedOptionId`, `detectedMisconceptionTags`); виконано `prisma db push` та `prisma generate` (`v6.19.3`).
+  - Успішно перевірено збірку `@sbc/database`, `apps/api` (`nest build`) та пройдено 100% юніт-тестів бекенду (`12/12 suites`, `78/78 tests`).
 - **Специфікація механізму скидання прогресу (`Reset Semantics`) для пост-обробки та портрета (`SBC-446`):**
   - Проведено аудит `reset-skill` і `reset/:studentId` у [`bkt.controller.ts`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/apps/api/src/adapters/inbound/http/bkt.controller.ts#L1076-L1240) та зафіксовано дворежимну модель скидання (`remediation` з архівом `archiveBeforeReset` у `StudentActivityLog.payload` vs стерильний `?mode=hard` для E2E/Demo, з прибиранням сирітських `TelemetrySession` та перерахунком `StudentDiagnosisSnapshot` / `CROSS_COURSE`):
     - у [`docs/brainstorm/24`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/docs/brainstorm/24_cognitive_diagnosis_post_processing_and_competency_passport.md) (розділ 10: проблематика + 3 правила рішення),
