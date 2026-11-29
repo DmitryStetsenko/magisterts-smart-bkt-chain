@@ -30,6 +30,20 @@
   5. *Build Next.js Documentation Site* (`npm run build:docs`) — збірка статичного експорту (`output: "export"`, `trailingSlash: true`, `basePath: "/magisterts-smart-bkt-chain"`).
   6. *Upload Artifact & Deploy Pages* (`actions/upload-pages-artifact@v3` + `actions/deploy-pages@v4`).
 
+### 0.1.7.138 Етап 2 `[BACKLOG-13]`: Міжкурсовий портрет (`CROSS_COURSE`), Когортний аудит контенту (`CohortItemAnalyzer`) та NLG-синтез (`SBC-455..459`)
+- **Задачі:** `SBC-455` (`EP-SH`), `SBC-456` (`EP-BKT`), `SBC-457` (`EP-SH`), `SBC-458` (`EP-TC`/`EP-ST`/`EP-AD`), `SBC-459` (`EP-TC`).
+- **Реалізовані зміни:**
+  1. **`@sbc/types` ([`diagnosis.types.ts`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/packages/types/src/diagnosis.types.ts)):** додано контракти `CohortSkillAuditDto`, `CohortTaskDiscriminationDto`, `CohortCourseAuditReportDto`.
+  2. **`apps/api/src/domain/diagnosis/`:**
+     - [`cross-course-signature.analyzer.ts`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/apps/api/src/domain/diagnosis/cross-course-signature.analyzer.ts): міжкурсова агрегація поверх збережених `COURSE`-звітів із експоненційним старінням $w_c = \exp(-\lambda \cdot \Delta t)$ (період напіврозпаду 60 діб), оцінка перенесення мета-навичок (`Meta-Learning Transfer`) та провідної когнітивної модальності (`Cognitive Affinity`).
+     - [`cohort-item.analyzer.ts`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/apps/api/src/domain/diagnosis/cohort-item.analyzer.ts): «Детектор параграфів підручника» (`LOW_CLARITY_PARAGRAPH` при `passRate < 0.50` або частці домінуючої омани $\ge 35\%$) та класичний індекс дискримінації $D = P_{\text{top 27\%}} - P_{\text{bottom 27\%}}$ із класифікацією завдань (`VALID`, `TOO_EASY`, `TOO_HARD`, `POOR_DISCRIMINATION`, `INVERTED_DISCRIMINATION`).
+     - [`diagnosis-nlg.service.ts`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/apps/api/src/domain/diagnosis/diagnosis-nlg.service.ts): опціональний Gemini NLG-синтез із миттєвим детермінованим fallback.
+     - [`diagnosis.service.ts`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/apps/api/src/domain/diagnosis/diagnosis.service.ts), [`diagnosis.processor.ts`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/apps/api/src/adapters/outbound/queue/diagnosis.processor.ts), [`diagnosis.controller.ts`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/apps/api/src/adapters/inbound/http/diagnosis.controller.ts): збереження `CROSS_COURSE` (`scopeTargetId='PORTFOLIO'`, `courseId=null`), фоновий перерахунок при подіях та скиданні, і 3 нові GET-маршрути.
+  3. **`@sbc/ui` та портали:** [`CrossCoursePortfolioPanel.tsx`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/packages/ui/src/shared/ui/diagnosis/CrossCoursePortfolioPanel.tsx) та [`CohortCourseAuditPanel.tsx`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/packages/ui/src/shared/ui/diagnosis/CohortCourseAuditPanel.tsx) інтегровано в `apps/teacher`, `apps/student` та `CourseStudioView` (`apps/admin`).
+- **Верифікація:** Jest (`21/21 suites`, `100/100 tests`), `nest build`, `next build` (`teacher`, `student`, `admin`), та Playwright E2E [`e2e/mental-model-stage2.spec.ts`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/e2e/mental-model-stage2.spec.ts) + `mental-model-map.spec.ts` (**2/2 passed in 36.2s**).
+
+---
+
 ### 0.1.7.137 Компактний безрамковий рефакторинг `StudentActivityTimelineWidget` у `apps/teacher` (`SBC-454`)
 - **Задача:** [`SBC-454`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/docs/tasks/registry.md) (`EP-TC`).
 - **Оновлений файл:** [`StudentActivityTimelineWidget.tsx`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/apps/teacher/src/features/analytics/ui/StudentActivityTimelineWidget.tsx).

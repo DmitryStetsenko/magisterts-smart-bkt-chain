@@ -1,7 +1,7 @@
 # 🧠 CONCEPT-05: «Профіль Мислення та Ментальна Модель Учня» — 4-Рівнева Пост-Обробка та Візуалізація (`Сесія → Модуль → Курс → Міжкурсовий Портрет`)
 
 > **ID концепції:** `CONCEPT-05`  
-> **Статус:** `ADOPTED_SPEC` *(оновлено: 4-рівнева піраміда з візуалізацією в межах курсу на Етапі 1 та міжкурсовим портретом з Time Decay на Етапі 2)*  
+> **Статус:** `IMPLEMENTED` *(Етап 1 та Етап 2 повністю реалізовано в кодовій базі: `SBC-447..459` — 4-рівнева піраміда `SESSION → MODULE → COURSE → CROSS_COURSE` з Time Decay, `CohortItemAnalyzer` і візуалізацією в `apps/teacher`, `apps/student`, `apps/admin`)*  
 > **Пов'язані документи:** [`CONCEPT-04`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/docs/concepts/04_cognitive_diagnosis_and_competency_passport.md), [`Brainstorm 24`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/docs/brainstorm/24_cognitive_diagnosis_post_processing_and_competency_passport.md)  
 > **Пов'язані задачі:** `SBC-441`, `SBC-442`, `SBC-443`, `[BACKLOG-13]`, `SBC-439`  
 > **Цільові модулі:** `packages/types`, `packages/ui`, `apps/api/src/domain/diagnosis/`, `BullMQ`, `apps/teacher`, `apps/student`, `apps/study`

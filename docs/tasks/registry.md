@@ -252,7 +252,12 @@
 | **SBC-451** | `Story` | `ST` | integrate StudentMentalModelPanel in Teacher & Student portals, log CODE execution snapshots and verify Playwright E2E | 2026-11-29 | `99e5883` |
 | **SBC-452** | `Fix` | `SH` | fix light theme WCAG contrast and Tailwind v4 OS dark override in @sbc/ui diagnosis components | 2026-11-29 | `357b06a` |
 | **SBC-453** | `Story` | `ST` | add celebratory ModuleUnlockModal, unlocked module links and mastered pill on BKT threshold crossing in Student Portal | 2026-11-29 | `96796ab` |
-| **SBC-454** | `Refactor` | `TC` | refactor StudentActivityTimelineWidget to compact borderless stream matching Rule 7 and light theme contrast | 2026-11-29 | `pending` |
+| **SBC-454** | `Refactor` | `TC` | refactor StudentActivityTimelineWidget to compact borderless stream matching Rule 7 and light theme contrast | 2026-11-29 | `50fb3cd` |
+| **SBC-455** | `Story` | `SH` | add CohortCourseAuditReportDto, CohortSkillAuditDto and CohortTaskDiscriminationDto contracts to @sbc/types | 2026-11-29 | `ac2ff98` |
+| **SBC-456** | `Story` | `BKT` | implement Stage 2 CrossCourseSignatureAnalyzer (Time Decay), CohortItemAnalyzer (D-index), DiagnosisNlgService and portfolio/audit endpoints | 2026-11-29 | `c9f177b` |
+| **SBC-457** | `Story` | `SH` | add CrossCoursePortfolioSection and CohortCourseAuditPanel M-FSD UI primitives in @sbc/ui | 2026-11-29 | `c28d5fb` |
+| **SBC-458** | `Story` | `TC` | integrate Cross-Course Portfolio in Teacher & Student portals and Cohort Content Audit tab in Admin Course Studio | 2026-11-29 | `854ce20` |
+| **SBC-459** | `Test` | `TC` | verify Stage 2 Cross-Course Portfolio and Cohort Audit via Playwright E2E and sync BACKLOG-13 DONE | 2026-11-29 | `pending` |
 
 ---
 
