@@ -9,7 +9,7 @@
 
 | ID | Jira Key | Пріоритет | Статус | Цільовий компонент / модуль | Короткий опис задачі |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **`[BACKLOG-13]`** | `SBC-441` | 🟠 **P2 (High)** | `PROPOSED` | `apps/api`, `packages/types`, `packages/ui`, `apps/teacher`, `apps/student` | **4-рівнева пост-обробка і візуалізація (`Сесія -> Модуль -> Курс -> Міжкурсовий портрет`): 4-блокова карта студента по курсу (Етап 1) + надпредметний портрет з `Time Decay` (Етап 2) (`CONCEPT-05`, `SBC-443`)** |
+| **`[BACKLOG-13]`** | `SBC-441` | 🟠 **P2 (High)** | `PROPOSED` | `apps/api`, `packages/types`, `packages/ui`, `apps/teacher`, `apps/student` | **4-рівнева пост-обробка і візуалізація (`Сесія -> Модуль -> Курс -> Міжкурсовий портрет`): 4-блокова карта студента по курсу (Етап 1) + надпредметний портрет з `Time Decay` (Етап 2) + покроковий план (`CONCEPT-05`, `SBC-443`, `SBC-444`)** |
 | **`[BACKLOG-12]`** | `SBC-439` | 🟠 **P2 (High)** | `PROPOSED` | `apps/api`, `packages/types`, `packages/ui`, `apps/*` | **Асинхронний контур Когнітивної Діагностики Пост-Фактум (CDM/MMLA): Матриця «Знаю vs Вмію», Профіль Блума, Root Cause Misconception Graph, 3-шаровий «Цифровий паспорт компетентностей», Профіль втоми та Когортний аудит контенту (див. `docs/brainstorm/24`)** |
 | **`[BACKLOG-11]`** | `SBC-434` | ⚪ **P1 (Critical)** | `DONE` | `packages/ui`, `apps/study`, `apps/student`, `apps/teacher`, `apps/admin` | **Повний аудит і адаптація контрастності Світлої Теми (WCAG AA/AAA): усунення нечитабельних `text-white`, світлих акцентів `text-*-200/300/400/500`, темних `bg-*-950/*` та перемикання Monaco** |
 | **`[BACKLOG-10]`** | `SBC-315` | ⚪ **P1 (Critical)** | `DONE` | `packages/ui`, `apps/*` | **Канонічний `M-FSD` Shared UI-Kit (`Button`, `Modal`, `ConfirmModal`, `Badge`, `Tooltip`, `DropdownSelect`) у `@sbc/ui`, міграція всіх порталів та повна декомпозиція view-монолітів у `views/` і `widgets/`** |
@@ -231,14 +231,41 @@
   4. **Профіль втоми (`FatigueProfiler`) та Когортний аудит контенту:** відстеження динаміки $P(S)$ у межах сесії, «Детектор параграфів підручника» та індекс дискримінації $D$ завдань у синергії з `SBC-313` (`[BACKLOG-1]`).
   5. **Верифікація авторства без стилометрії:** аналіз послідовності прогонів коду (`Code Execution Diff Evolution`) та точкові 10-сек `Post-Submit Micro-Probes` виключно для `Test-Out` (`SBC-311`) або аномалій у `GRADED`.
 
-### 🧩 [BACKLOG-13] (SBC-441, SBC-442, SBC-443) 4-рівнева пост-обробка відповідей і візуалізація: «Профіль мислення» та «Ментальна модель» (`CONCEPT-05`)
+### 🧩 [BACKLOG-13] (SBC-441, SBC-442, SBC-443, SBC-444) 4-рівнева пост-обробка відповідей і візуалізація: «Профіль мислення» та «Ментальна модель» (`CONCEPT-05`)
 - **Пріоритет:** 🟠 **Пріоритет №2 (High)**
-- **Статус:** `PROPOSED` (специфікація [`05_thinking_profile_and_mental_model.md`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/docs/concepts/05_thinking_profile_and_mental_model.md))
-- **Цільові пакети та застосунки:** `packages/types`, `packages/ui`, `apps/api/src/domain/diagnosis/`, `apps/teacher`, `apps/student`, `apps/study`.
+- **Статус:** `PROPOSED` (специфікація [`05_thinking_profile_and_mental_model.md`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/docs/concepts/05_thinking_profile_and_mental_model.md), синергія з `[BACKLOG-12]`)
+- **Цільові пакети та застосунки:** `packages/types`, `packages/ui`, `apps/api` (`prisma`, `domain/diagnosis`, `BullMQ`), `apps/teacher`, `apps/student`, `apps/study`, `apps/admin`.
 - **Ключовий задум:**
   Ієрархічна асинхронна реконструкція за пірамідою **`Сесія → Модуль → Курс → Міжкурсовий портрет`** (`Map-Reduce`), незалежна від окремого типу завдань (`ModalityCoverageDto` — працює на тестах only, коді only, есе only та повному міксі):
   1. **Етап 1 (`SESSION → MODULE → COURSE` + Візуалізація 1 курсу):** 6 осей Профілю мислення ($P_{\text{decl}}/P_{\text{proc}}$, $K_{\text{cons}}$, крива втоми/розкачки, стратегія корекції, автономність), 4 стани вузлів (`CONSOLIDATED`, `FRAGILE`, `DISTORTED`, `UNFORMED`), 360° тріангуляція, «Ефект доміно» (`Origin Gap`), таймлайн еволюції та 4-блокова візуальна карта студента (`@sbc/ui`, `apps/teacher`, `apps/student`).
   2. **Етап 2 (`CROSS_COURSE` — Надпредметний портрет):** об'єднання карт 2+ курсів (`CrossCourseCognitiveSignatureDto`) — відокремлення предмета від когнітивного почерку, `Meta-Learning Transfer`, мапа сильних модальностей та експоненційне старіння старих даних (`Time Decay`).
   3. **Захист достовірності:** шкала `Sample Size Confidence Guard` ($N < 5 \rightarrow \text{INSUFFICIENT\_DATA}$, $5 \le N < 10 \rightarrow \text{PRELIMINARY\_SIGNAL}$, $N \ge 10 \rightarrow \text{CONFIDENT\_PROFILE}$).
+- **Поетапний план реалізації (Roadmap по мікро-кроках):**
+  - **ЕТАП 1 — Пост-обробка та візуалізація в межах ОДНОГО курсу (`SESSION → MODULE → COURSE`):**
+    - *Фаза 1.1 (Контракти & БД):*
+      1. Додати всі DTO (`DiagnosisScope`, `ModalityCoverageDto`, `StudentThinkingProfileDto`, `MentalModelNodeDto`, `PrerequisiteDominoChainDto`, `CourseEvolutionTrajectoryDto`, `CrossCourseCognitiveSignatureDto`, `StudentMentalModelReportDto`) у `packages/types` та перевірити `npm run build:types`.
+      2. Додати модель `StudentDiagnosisSnapshot` (`studentId`, `courseId`, `scope`, `scopeTargetId`, `payloadJson`, `confidenceLevel`, `updatedAt`) та за потреби знімки прогонів `TaskExecutionSnapshot` (`RUN_CODE` у Monaco) до `apps/api/prisma/schema.prisma` + міграція БД.
+    - *Фаза 1.2 (Чисте доменне ядро `apps/api/src/domain/diagnosis/` + Jest Unit Tests):*
+      1. `thinking-profile.analyzer.ts`: розрахунок `ModalityCoverageDto`, 6 осей ($P_{\text{decl}}/P_{\text{proc}}$, $K_{\text{cons}}$, `STABLE_FOCUS`/`FATIGUE_DROP`/`WARM_UP_LAG`, `ITERATIVE_REFINEMENT`/`TRIAL_AND_ERROR`, дельта `TRAINING/GRADED`) та `Sample Size Confidence Guard`.
+      2. `mental-model.analyzer.ts`: кластеризація дистракторів за `misconceptionTag`, класифікація збоїв (`SYNTAX` / `EDGE_CASE` / `CONCEPTUAL`), визначення стану вузлів (`CONSOLIDATED` / `FRAGILE` / `DISTORTED` / `UNFORMED`) та 360° тріангуляція.
+      3. `course-macro.analyzer.ts`: побудова крос-модульного ланцюга доміно (`Origin Gap` по `Skill DAG`) та `CourseEvolutionTrajectoryDto` поверх готових векторів модулів.
+      4. `diagnosis-report.builder.ts` + опціональний `diagnosis-nlg.service.ts`: формування `rootCauseSummary` (детерміновані шаблони + опціональний LLM batch-синтез із fallback) та підбір `nextStudyLinks` у `apps/study`.
+      5. Набір Jest-тестів `apps/api/src/domain/diagnosis/*.spec.ts` (перевірка всіх 5 конфігурацій модальностей, порогів $N < 5 / 5\text{–}9 / \ge 10$, інверсій складності й ланцюгів доміно).
+    - *Фаза 1.3 (Асинхронний BullMQ-пайплайн та REST API):*
+      1. Зареєструвати фоновий воркер `diagnosis-post-process` у `BullMQ` (асинхронний тригер після `evaluate` / завершення сесії, без впливу на `< 50 ms` синхронного BKT).
+      2. Реалізувати `DiagnosisController` із рольовим розмежуванням полів: `GET /diagnosis/students/me/courses/:courseId/mental-model` (конструктивна версія для `apps/student`) та `GET /diagnosis/students/:studentId/courses/:courseId/mental-model` (повна аналітика для `apps/teacher`).
+    - *Фаза 1.4 (`M-FSD` UI-примітиви у `packages/ui/src/shared/ui/`):*
+      1. Розробити безрамкові адаптивні до світлої/темної теми компоненти: `ThinkingProfileMatrix` (баланс *Knowing vs Doing* + 3-стовпчикова крива Старт/Середина/Фініш), `MentalModelDagMap` (кольорова карта станів вузлів + деталізація кластерів дистракторів), `DominoChainAlert` та `ModuleEvolutionChart`.
+    - *Фаза 1.5 (Портали `apps/teacher` & `apps/student` + Playwright E2E):*
+      1. `apps/teacher`: інтегрувати віджет `widgets/student-mental-model/` у `StudentAnalyticsWorkspace` (перемикач `SESSION | MODULE | COURSE`, 4-блокова карта студента, індикатори впевненості й покриття модальностей).
+      2. `apps/student`: інтегрувати делікатну карту «Мій профіль розуміння курсу» у профілі / огляді прогресу з прямими deep links у `apps/study` (без балів підозрілості чи стигматизуючих ярликів).
+      3. Створити Playwright E2E тест (`tests/e2e/`), що перевіряє цикл: проходження змішаних завдань $\rightarrow$ фонова генерація звіту $\rightarrow$ візуалізація 4 блоків у `apps/teacher` та перехід за `nextStudyLinks` у `apps/study` з кабінету студента.
+  - **ЕТАП 2 — Міжкурсовий портрет студента (`CROSS_COURSE`) та Когортний аудит контенту (`CONCEPT-04`):**
+    - *Фаза 2.1 (Агрегатор `CROSS_COURSE` з `Time Decay`):*
+      1. `cross-course-signature.analyzer.ts`: агрегація збережених звітів курсів (`scope = 'COURSE'`) із ваговим коефіцієнтом свіжості $w_c = \exp(-\lambda \cdot \Delta t)$ (`Domain-Independent Cognitive Signature`, `Meta-Learning Transfer`, `Cognitive Affinity Profile`).
+      2. Ендпоінти `GET /diagnosis/students/me/portfolio` та `GET /diagnosis/students/:studentId/portfolio`.
+    - *Фаза 2.2 (UI Міжкурсового портрета & Синергія з `SBC-313`):*
+      1. Секція міжкурсового портрета студента в `apps/teacher` та `apps/student` (активується при $\ge 2$ курсах).
+      2. Інтеграція `CohortItemAnalyzer` («Детектор параграфів підручника» + індекс дискримінації $D$) із лінтером курсів `SBC-313` (`[BACKLOG-1]`) у `apps/admin` + E2E-тестування.
 
 

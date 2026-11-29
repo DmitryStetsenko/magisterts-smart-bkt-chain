@@ -120,6 +120,44 @@
           ]
         },
         {
+          "title": "0.1.7.127 Поетапний план реалізації `CONCEPT-05` + `CONCEPT-04` у Продукт-Беклозі (`SBC-444`)",
+          "level": 3,
+          "paragraphs": [],
+          "code_blocks": [],
+          "items": [
+            {
+              "type": "text",
+              "raw_text": "**Задача:** [`SBC-444`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/docs/tasks/registry.md) (`[BACKLOG-13]`).",
+              "subitems": []
+            },
+            {
+              "type": "text",
+              "raw_text": "**Оновлений документ:** [`docs/backlog/README.md`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/docs/backlog/README.md).",
+              "subitems": []
+            },
+            {
+              "type": "text",
+              "raw_text": "**Структура дорожньої карти реалізації:**",
+              "subitems": []
+            },
+            {
+              "type": "text",
+              "raw_text": "**Етап 1 (`SESSION → MODULE → COURSE` + Візуалізація 1 курсу):** Фаза 1.1 (`@sbc/types` + Prisma `StudentDiagnosisSnapshot` / `TaskExecutionSnapshot`), Фаза 1.2 (доменні сервіси `thinking-profile.analyzer.ts`, `mental-model.analyzer.ts`, `course-macro.analyzer.ts`, `diagnosis-report.builder.ts` + Jest unit tests), Фаза 1.3 (черга `diagnosis-post-process` у BullMQ + `DiagnosisController` з рольовим розмежуванням `/me/` vs `/students/:id/`), Фаза 1.4 (примітиви `@sbc/ui`: `ThinkingProfileMatrix`, `MentalModelDagMap`, `DominoChainAlert`, `ModuleEvolutionChart`), Фаза 1.5 (віджет `widgets/student-mental-model/` у `apps/teacher`, конструктивна карта в `apps/student` та наскрізний Playwright E2E).",
+              "subitems": []
+            },
+            {
+              "type": "text",
+              "raw_text": "**Етап 2 (`CROSS_COURSE` + `SBC-313`):** Фаза 2.1 (`cross-course-signature.analyzer.ts` із `Time Decay` $\\exp(-\\lambda \\Delta t)$ та `/portfolio` API) і Фаза 2.2 (міжкурсовий UI-портрет + інтеграція `CohortItemAnalyzer` у лінтер `apps/admin`).",
+              "subitems": []
+            },
+            {
+              "type": "text",
+              "raw_text": "---",
+              "subitems": []
+            }
+          ]
+        },
+        {
           "title": "0.1.7.126 Фіналізація 4-рівневої концепції `CONCEPT-05`: Візуальна карта курсу (Етап 1) та Міжкурсовий портрет студента (Етап 2) (`SBC-443`)",
           "level": 3,
           "paragraphs": [],

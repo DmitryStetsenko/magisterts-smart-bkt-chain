@@ -30,6 +30,15 @@
   5. *Build Next.js Documentation Site* (`npm run build:docs`) — збірка статичного експорту (`output: "export"`, `trailingSlash: true`, `basePath: "/magisterts-smart-bkt-chain"`).
   6. *Upload Artifact & Deploy Pages* (`actions/upload-pages-artifact@v3` + `actions/deploy-pages@v4`).
 
+### 0.1.7.127 Поетапний план реалізації `CONCEPT-05` + `CONCEPT-04` у Продукт-Беклозі (`SBC-444`)
+- **Задача:** [`SBC-444`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/docs/tasks/registry.md) (`[BACKLOG-13]`).
+- **Оновлений документ:** [`docs/backlog/README.md`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/docs/backlog/README.md).
+- **Структура дорожньої карти реалізації:**
+  1. **Етап 1 (`SESSION → MODULE → COURSE` + Візуалізація 1 курсу):** Фаза 1.1 (`@sbc/types` + Prisma `StudentDiagnosisSnapshot` / `TaskExecutionSnapshot`), Фаза 1.2 (доменні сервіси `thinking-profile.analyzer.ts`, `mental-model.analyzer.ts`, `course-macro.analyzer.ts`, `diagnosis-report.builder.ts` + Jest unit tests), Фаза 1.3 (черга `diagnosis-post-process` у BullMQ + `DiagnosisController` з рольовим розмежуванням `/me/` vs `/students/:id/`), Фаза 1.4 (примітиви `@sbc/ui`: `ThinkingProfileMatrix`, `MentalModelDagMap`, `DominoChainAlert`, `ModuleEvolutionChart`), Фаза 1.5 (віджет `widgets/student-mental-model/` у `apps/teacher`, конструктивна карта в `apps/student` та наскрізний Playwright E2E).
+  2. **Етап 2 (`CROSS_COURSE` + `SBC-313`):** Фаза 2.1 (`cross-course-signature.analyzer.ts` із `Time Decay` $\exp(-\lambda \Delta t)$ та `/portfolio` API) і Фаза 2.2 (міжкурсовий UI-портрет + інтеграція `CohortItemAnalyzer` у лінтер `apps/admin`).
+
+---
+
 ### 0.1.7.126 Фіналізація 4-рівневої концепції `CONCEPT-05`: Візуальна карта курсу (Етап 1) та Міжкурсовий портрет студента (Етап 2) (`SBC-443`)
 - **Задача:** [`SBC-443`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/docs/tasks/registry.md) (`[BACKLOG-13]`).
 - **Оновлений документ:** [`docs/concepts/05_thinking_profile_and_mental_model.md`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/docs/concepts/05_thinking_profile_and_mental_model.md).

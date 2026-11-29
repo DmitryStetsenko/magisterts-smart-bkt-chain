@@ -5,6 +5,8 @@
 ## 📅 29 листопада 2026 року
 
 ### ✅ Що зроблено за день:
+- **Поетапний план реалізації `CONCEPT-05` + `CONCEPT-04` у продукт-беклозі (`SBC-444`, `[BACKLOG-13]`):**
+  - Деталізовано [`docs/backlog/README.md`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/docs/backlog/README.md) (`[BACKLOG-13]`): розписано Етап 1 (`SESSION → MODULE → COURSE` + візуалізація 1 курсу) на 5 фаз (контракти `@sbc/types` і `StudentDiagnosisSnapshot` в Prisma, чисті доменні аналізатори в `apps/api/src/domain/diagnosis/` із Jest-тестами, воркер `BullMQ` і `DiagnosisController`, `M-FSD` UI-примітиви в `@sbc/ui`, інтеграція в `apps/teacher` / `apps/student` і Playwright E2E) та Етап 2 (`CROSS_COURSE` портрет із `Time Decay` + когортний аудит для `SBC-313`).
 - **Розширення `CONCEPT-05` до 4-рівневої архітектури та специфікації візуалізації (`SBC-443`):**
   - Перероблено [`05_thinking_profile_and_mental_model.md`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/docs/concepts/05_thinking_profile_and_mental_model.md): додано детальну специфікацію **Етапу 1 (Візуальна карта студента в межах 1 курсу)** — 4 блоки за стандартом `M-FSD` (Профіль мислення, Семантична карта станів вузлів DAG, Підсвічений «Ланцюг доміно», Таймлайн еволюції) з розведенням UI для `apps/teacher` та `apps/student`.
   - Додано **Рівень 4 — Міжкурсовий портрет (`CROSS_COURSE` / Етап 2)** поверх звітів 2+ курсів: `CrossCourseCognitiveSignatureDto` (відокремлення предмета від когнітивного почерку, `Meta-Learning Transfer`, мапа сильних модальностей і механізм старіння даних `Time Decay` $\exp(-\lambda \Delta t)$).
