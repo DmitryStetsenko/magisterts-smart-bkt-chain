@@ -34,7 +34,7 @@
 - **Задача:** [`SBC-440`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/docs/tasks/registry.md) (зв'язка з `[BACKLOG-12]` / `SBC-439`).
 - **Нові документи:**
   - [`docs/concepts/README.md`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/docs/concepts/README.md) — єдиний Реєстр Концепцій (`CONCEPT-01`..`CONCEPT-04`) зі статусами життєвого циклу (`ACTIVE_CORE`, `ADOPTED_SPEC`, `IN_DEVELOPMENT`, `R_AND_D_VISION`, `DEPRECATED`) та чіткими правилами відбору ідей із `docs/brainstorm/` до `docs/concepts/`.
-  - [`docs/concepts/cognitive_diagnosis_and_competency_passport.md`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/docs/concepts/cognitive_diagnosis_and_competency_passport.md) — вичищена прикладна концепція (`CONCEPT-04`), що відбирає 5 механізмів із найвищим практичним ROI на базі наявних даних PostgreSQL/Monaco: (1) матриця *Knowing vs Doing* + узгодженість `TRAINING`/`GRADED`, (2) крос-задачний Root Cause Analysis з deep links у `apps/study`, (3) 3-шаровий паспорт «Діагноз за 15 секунд», (4) `Code Execution Diff Evolution` проти хибних підозр, (5) когортний аудит контенту (`SBC-313`), із винесенням стилометрії та рутинних micro-probes за межі v1.
+  - [`docs/concepts/04_cognitive_diagnosis_and_competency_passport.md`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/docs/concepts/04_cognitive_diagnosis_and_competency_passport.md) — вичищена прикладна концепція (`CONCEPT-04`, з уніфікованою нумерацією файлів `01_`..`04_` у `docs/concepts/`), що відбирає 5 механізмів із найвищим практичним ROI на базі наявних даних PostgreSQL/Monaco: (1) матриця *Knowing vs Doing* + узгодженість `TRAINING`/`GRADED`, (2) крос-задачний Root Cause Analysis з deep links у `apps/study`, (3) 3-шаровий паспорт «Діагноз за 15 секунд», (4) `Code Execution Diff Evolution` проти хибних підозр, (5) когортний аудит контенту (`SBC-313`), із винесенням стилометрії та рутинних micro-probes за межі v1.
 
 ---
 
@@ -2441,7 +2441,7 @@ pm run build:student (Turbopack, TypeScript).
   5. *Аналізатор темпоральної телеметрії введення коду:*
      - Класифікація часових інтервалів, WPM та патернів вставки для розрахунку коефіцієнта довіри (Trust Score).
 - **Створена документація:**
-  - Детальний опис зафіксовано у файлі [docs/concepts/ai_technologies_personalization.md](file:///docs/concepts/ai_technologies_personalization.md).
+  - Детальний опис зафіксовано у файлі [docs/concepts/03_ai_technologies_personalization.md](file:///docs/concepts/03_ai_technologies_personalization.md).
 
 ### 0.1.7.31 Типографічне Полірування Назви Курсу та Вертикальних Відступів (SBC-322, EP-ST)
 - **Контекст та інженерний мотив:**

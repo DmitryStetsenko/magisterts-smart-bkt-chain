@@ -142,7 +142,7 @@
             },
             {
               "type": "text",
-              "raw_text": "[`docs/concepts/cognitive_diagnosis_and_competency_passport.md`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/docs/concepts/cognitive_diagnosis_and_competency_passport.md) — вичищена прикладна концепція (`CONCEPT-04`), що відбирає 5 механізмів із найвищим практичним ROI на базі наявних даних PostgreSQL/Monaco: (1) матриця *Knowing vs Doing* + узгодженість `TRAINING`/`GRADED`, (2) крос-задачний Root Cause Analysis з deep links у `apps/study`, (3) 3-шаровий паспорт «Діагноз за 15 секунд», (4) `Code Execution Diff Evolution` проти хибних підозр, (5) когортний аудит контенту (`SBC-313`), із винесенням стилометрії та рутинних micro-probes за межі v1.",
+              "raw_text": "[`docs/concepts/04_cognitive_diagnosis_and_competency_passport.md`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/docs/concepts/04_cognitive_diagnosis_and_competency_passport.md) — вичищена прикладна концепція (`CONCEPT-04`, з уніфікованою нумерацією файлів `01_`..`04_` у `docs/concepts/`), що відбирає 5 механізмів із найвищим практичним ROI на базі наявних даних PostgreSQL/Monaco: (1) матриця *Knowing vs Doing* + узгодженість `TRAINING`/`GRADED`, (2) крос-задачний Root Cause Analysis з deep links у `apps/study`, (3) 3-шаровий паспорт «Діагноз за 15 секунд», (4) `Code Execution Diff Evolution` проти хибних підозр, (5) когортний аудит контенту (`SBC-313`), із винесенням стилометрії та рутинних micro-probes за межі v1.",
               "subitems": []
             },
             {
@@ -8202,7 +8202,7 @@
             },
             {
               "type": "text",
-              "raw_text": "Детальний опис зафіксовано у файлі [docs/concepts/ai_technologies_personalization.md](file:///docs/concepts/ai_technologies_personalization.md).",
+              "raw_text": "Детальний опис зафіксовано у файлі [docs/concepts/03_ai_technologies_personalization.md](file:///docs/concepts/03_ai_technologies_personalization.md).",
               "subitems": []
             }
           ]

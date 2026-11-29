@@ -7,7 +7,7 @@
 ### ✅ Що зроблено за день:
 - **Реєстр Концепцій Платформи (`docs/concepts/README.md`) та Прикладна Концепція `CONCEPT-04` (`SBC-440`):**
   - Запроваджено офіційний реєстр архітектурно-наукових концепцій у [`docs/concepts/README.md`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/docs/concepts/README.md) (`CONCEPT-01`..`CONCEPT-04`), розмежовано пошукові мозкові штурми (`docs/brainstorm/`) та відфільтровані прикладні концепції до впровадження (`docs/concepts/`).
-  - Сформовано прагматичну специфікацію [`docs/concepts/cognitive_diagnosis_and_competency_passport.md`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/docs/concepts/cognitive_diagnosis_and_competency_passport.md) із 5 механізмів найвищої практичної віддачі: матриця «Знаю vs Вмію», крос-задачний Root Cause Analysis із deep links в `apps/study`, 3-шаровий «Цифровий паспорт компетентностей», `Code Execution Diff Evolution` у Monaco та когортний аудит контенту (`SBC-313`).
+  - Сформовано прагматичну специфікацію [`docs/concepts/04_cognitive_diagnosis_and_competency_passport.md`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/docs/concepts/04_cognitive_diagnosis_and_competency_passport.md) із 5 механізмів найвищої практичної віддачі: матриця «Знаю vs Вмію», крос-задачний Root Cause Analysis із deep links в `apps/study`, 3-шаровий «Цифровий паспорт компетентностей», `Code Execution Diff Evolution` у Monaco та когортний аудит контенту (`SBC-313`) (усі концепції пронумеровано `01_`..`04_`).
 - **Концепція Когнітивної Діагностики Пост-Фактум (CDM/MMLA) & «Цифрового паспорта компетентностей» (`SBC-439`, `[BACKLOG-12]`):**
   - Проведено критичний інженерний аудит чинного синхронного контуру (`BehavioralAdjuster`, `BktEngine`, `MisconceptionMatcher`, `OpenAnswerEvaluatorService`, `TaskSequencer`) та сформовано комплексну концепцію у [`docs/brainstorm/24_cognitive_diagnosis_post_processing_and_competency_passport.md`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/docs/brainstorm/24_cognitive_diagnosis_post_processing_and_competency_passport.md).
   - Спроєктовано неблокуючий асинхронний пайплайн через `BullMQ`: матриця «Знаю vs Вмію» ($P_{\text{decl}}$ vs $P_{\text{proc}}$), розклад за таксономією Блума, крос-задачний Root Cause Analysis кластерів `Misconception` із глибокими посиланнями в `apps/study`, 3-шаровий «Цифровий паспорт компетентностей», `FatigueProfiler`, `Code Execution Diff Evolution`, точкові `Post-Submit Micro-Probes` (для `Test-Out` `SBC-311` та аномалій `GRADED`) і когортний аудит контенту в синергії з `SBC-313`.
@@ -2374,7 +2374,7 @@ pm run build:student без жодних помилок TypeScript чи Turbopac
      - Зафіксовано архітектурне та економічне обґрунтування використання тестових Mock-адаптерів для генеративного ШІ (LLM Judge) на етапі дослідної експлуатації.
    - **Збережена документація:**
      - Створено концептуальний документ мозкового штурму [docs/brainstorm/14_thesis_topic_alignment_and_ai_architecture.md](file:///docs/brainstorm/14_thesis_topic_alignment_and_ai_architecture.md) та оновлено реєстр [docs/brainstorm/README.md](file:///docs/brainstorm/README.md).
-     - Створено специфікацію комплексу ШІ [docs/concepts/ai_technologies_personalization.md](file:///docs/concepts/ai_technologies_personalization.md).
+     - Створено специфікацію комплексу ШІ [docs/concepts/03_ai_technologies_personalization.md](file:///docs/concepts/03_ai_technologies_personalization.md).
    - **Контекст та задача користувача:**
      - Узгоджено відповідність поточної системи затвердженій темі роботи: *«Розробка навчальної онлайн-платформи з використанням штучного інтелекту для персоналізації освітніх траєкторій»*.
      - Підготовлено та зафіксовано в системній документації вичерпний опис усіх модулів штучного інтелекту, що забезпечують адаптивність та персоналізацію платформи.
@@ -2385,7 +2385,7 @@ pm run build:student без жодних помилок TypeScript чи Turbopac
      4. *Сократівський ШІ-тьютор (Socratic AI Tutor):* евристично-генеративний супровід студента навідними запитаннями без видачі готових відповідей.
      5. *Темпоральний нейроповедінковий аналізатор:* класифікація патернів взаємодії з кодом (WPM, вставки, паузи) та розрахунок коефіцієнта довіри до розв'язку (Trust Score).
    - **Оновлена документація:**
-     - Створено концептуальну специфікацію [docs/concepts/ai_technologies_personalization.md](file:///docs/concepts/ai_technologies_personalization.md).
+     - Створено концептуальну специфікацію [docs/concepts/03_ai_technologies_personalization.md](file:///docs/concepts/03_ai_technologies_personalization.md).
      - Доповнено технічний журнал [docs/detailed_implementation_log.md](file:///docs/detailed_implementation_log.md) та реєстр задач docs/tasks/registry.md.
 
 2. **Хронологічний аудит та доповнення методичних інструкцій бібліографії магістерських робіт (`SBC-316`, `EP-MS`):**
@@ -7280,7 +7280,7 @@ pm run build:student без жодних помилок TypeScript чи Turbopac
    - Написано юніт-тест [evaluation.processor.spec.ts](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/apps/api/src/adapters/outbound/queue/evaluation.processor.spec.ts) та успішно пройдено 100% тестів бекенду (11 passed).
 7. **Оптимізація Телеметрії та Концепція Мультимодальної Нейромережі:**
    - Оновлено `useTelemetry.ts` для виправлення WebSocket з'єднання під час React StrictMode.
-   - Розроблено концепції [telemetry_weighted_bkt.md](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/docs/concepts/telemetry_weighted_bkt.md) та [neural_telemetry_ai.md](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/docs/concepts/neural_telemetry_ai.md) для мультимодальної нейромережі (1D-CNN + BiLSTM, Speech, Reaction Latency, ViT).
+   - Розроблено концепції [01_telemetry_weighted_bkt.md](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/docs/concepts/01_telemetry_weighted_bkt.md) та [02_neural_telemetry_ai.md](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/docs/concepts/02_neural_telemetry_ai.md) для мультимодальної нейромережі (1D-CNN + BiLSTM, Speech, Reaction Latency, ViT).
    - Перекомпільовано JSON документацію через `python scripts/compile_docs.py`.
 
 4. **Впровадження дворівневого стеку лівого блоку хедера та інтегрованого селектора в хлібних крихтах (`SBC-318`, `EP-SH` / `EP-ST`):**

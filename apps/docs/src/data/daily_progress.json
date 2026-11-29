@@ -26,7 +26,7 @@
             },
             {
               "type": "text",
-              "raw_text": "Сформовано прагматичну специфікацію [`docs/concepts/cognitive_diagnosis_and_competency_passport.md`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/docs/concepts/cognitive_diagnosis_and_competency_passport.md) із 5 механізмів найвищої практичної віддачі: матриця «Знаю vs Вмію», крос-задачний Root Cause Analysis із deep links в `apps/study`, 3-шаровий «Цифровий паспорт компетентностей», `Code Execution Diff Evolution` у Monaco та когортний аудит контенту (`SBC-313`).",
+              "raw_text": "Сформовано прагматичну специфікацію [`docs/concepts/04_cognitive_diagnosis_and_competency_passport.md`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/docs/concepts/04_cognitive_diagnosis_and_competency_passport.md) із 5 механізмів найвищої практичної віддачі: матриця «Знаю vs Вмію», крос-задачний Root Cause Analysis із deep links в `apps/study`, 3-шаровий «Цифровий паспорт компетентностей», `Code Execution Diff Evolution` у Monaco та когортний аудит контенту (`SBC-313`) (усі концепції пронумеровано `01_`..`04_`).",
               "subitems": []
             },
             {
@@ -4505,7 +4505,7 @@
               "raw_text": "**Збережена документація:**",
               "subitems": [
                 "Створено концептуальний документ мозкового штурму [docs/brainstorm/14_thesis_topic_alignment_and_ai_architecture.md](file:///docs/brainstorm/14_thesis_topic_alignment_and_ai_architecture.md) та оновлено реєстр [docs/brainstorm/README.md](file:///docs/brainstorm/README.md).",
-                "Створено специфікацію комплексу ШІ [docs/concepts/ai_technologies_personalization.md](file:///docs/concepts/ai_technologies_personalization.md)."
+                "Створено специфікацію комплексу ШІ [docs/concepts/03_ai_technologies_personalization.md](file:///docs/concepts/03_ai_technologies_personalization.md)."
               ]
             },
             {
@@ -4531,7 +4531,7 @@
               "type": "text",
               "raw_text": "**Оновлена документація:**",
               "subitems": [
-                "Створено концептуальну специфікацію [docs/concepts/ai_technologies_personalization.md](file:///docs/concepts/ai_technologies_personalization.md).",
+                "Створено концептуальну специфікацію [docs/concepts/03_ai_technologies_personalization.md](file:///docs/concepts/03_ai_technologies_personalization.md).",
                 "Доповнено технічний журнал [docs/detailed_implementation_log.md](file:///docs/detailed_implementation_log.md) та реєстр задач docs/tasks/registry.md."
               ]
             },
@@ -16477,7 +16477,7 @@
             },
             {
               "type": "text",
-              "raw_text": "Розроблено концепції [telemetry_weighted_bkt.md](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/docs/concepts/telemetry_weighted_bkt.md) та [neural_telemetry_ai.md](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/docs/concepts/neural_telemetry_ai.md) для мультимодальної нейромережі (1D-CNN + BiLSTM, Speech, Reaction Latency, ViT).",
+              "raw_text": "Розроблено концепції [01_telemetry_weighted_bkt.md](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/docs/concepts/01_telemetry_weighted_bkt.md) та [02_neural_telemetry_ai.md](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/docs/concepts/02_neural_telemetry_ai.md) для мультимодальної нейромережі (1D-CNN + BiLSTM, Speech, Reaction Latency, ViT).",
               "subitems": []
             },
             {
