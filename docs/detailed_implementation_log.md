@@ -30,6 +30,17 @@
   5. *Build Next.js Documentation Site* (`npm run build:docs`) — збірка статичного експорту (`output: "export"`, `trailingSlash: true`, `basePath: "/magisterts-smart-bkt-chain"`).
   6. *Upload Artifact & Deploy Pages* (`actions/upload-pages-artifact@v3` + `actions/deploy-pages@v4`).
 
+### 0.1.7.132 Фаза 1.3 `[BACKLOG-13]`: Черга BullMQ `diagnosis-post-process`, `DiagnosisService`, `DiagnosisController` та Rule 6 скидання (`SBC-449`)
+- **Задача:** [`SBC-449`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/docs/tasks/registry.md) (`[BACKLOG-13]` Фаза 1.3, `EP-BK`).
+- **Реалізовані зміни:**
+  1. [`evaluation-queue.module.ts`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/apps/api/src/adapters/outbound/queue/evaluation-queue.module.ts) & [`diagnosis.processor.ts`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/apps/api/src/adapters/outbound/queue/diagnosis.processor.ts): окрема асинхронна черга `diagnosis-post-process` з дедуплікацією за `jobId = diagnosis-${studentId}-${courseId}` і затримкою `5000 мс`.
+  2. [`diagnosis.service.ts`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/apps/api/src/domain/diagnosis/diagnosis.service.ts): завантаження графу курсу (`modules`, `skills`, `parentDependencies`), `bktHistory`, `taskExecutionSnapshot`, `studentActivityLog`, розумне виділення останньої сесії при `scope === 'SESSION'` (`<= 45 хв` розрив), upsert `StudentDiagnosisSnapshot` і синхронний fallback за відсутності кешу чи Redis.
+  3. [`diagnosis.controller.ts`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/apps/api/src/adapters/inbound/http/diagnosis.controller.ts) & [`app.module.ts`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/apps/api/src/app.module.ts): REST API `GET /diagnosis/students/me/courses/:courseId/mental-model`, `GET /diagnosis/students/:studentId/courses/:courseId/mental-model` та `POST /diagnosis/execution-snapshot`.
+  4. **Rule 6 у [`bkt.controller.ts`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/apps/api/src/adapters/inbound/http/bkt.controller.ts) і [`audit-log.service.ts`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/apps/api/src/domain/audit/audit-log.service.ts):** збереження `archiveBeforeReset` у `StudentActivityLog.payload`, видалення `StudentDiagnosisSnapshot` при анулюванні/скиданні та режим `?mode=hard`.
+- **Верифікація:** `nest build` та `jest` — **18/18 test suites, 94/94 tests passed**.
+
+---
+
 ### 0.1.7.131 Фаза 1.2 `[BACKLOG-13]`: Доменні аналізатори пост-обробки (`apps/api/src/domain/diagnosis/`) та збереження контексту `BktHistory` (`SBC-448`)
 - **Задача:** [`SBC-448`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/docs/tasks/registry.md) (`[BACKLOG-13]` Фаза 1.2, `EP-BKT`).
 - **Реалізовані модулі:**

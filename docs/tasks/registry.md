@@ -246,7 +246,8 @@
 | **SBC-445** | `Docs` | `BKT` | document zero-regression technical guardrails for CONCEPT-05 in backlog and brainstorm 24 | 2026-11-29 | `41e1cd4` |
 | **SBC-446** | `Docs` | `BKT` | specify progress reset semantics (remediation archive vs hard wipe) across brainstorm, CONCEPT-05 and backlog | 2026-11-29 | `b64d22b` |
 | **SBC-447** | `Story` | `SH` | implement Phase 1.1 @sbc/types diagnosis DTOs, Prisma diagnosis snapshots, BktHistory context fields and sync BACKLOG-7 | 2026-11-29 | `2124e61` |
-| **SBC-448** | `Story` | `BKT` | implement Phase 1.2 pure diagnosis analyzers, BktHistory context persistence, reset cleanup and 10 Jest specs | 2026-11-29 | `pending` |
+| **SBC-448** | `Story` | `BKT` | implement Phase 1.2 pure diagnosis analyzers, BktHistory context persistence, reset cleanup and 10 Jest specs | 2026-11-29 | `7f38552` |
+| **SBC-449** | `Story` | `BK` | implement Phase 1.3 BullMQ diagnosis queue, DiagnosisService, DiagnosisController and Rule 6 reset archive hooks | 2026-11-29 | `pending` |
 
 ---
 

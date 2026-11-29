@@ -11,6 +11,7 @@ import { OpenAnswerEvaluatorService } from '../../../domain/evaluation/open-answ
 import { MisconceptionMatcher } from '../../../domain/evaluation/misconception-matcher';
 import { AuditLogService } from '../../../domain/audit/audit-log.service';
 import { ClassroomService } from '../../../domain/classroom/classroom.service';
+import { DiagnosisService } from '../../../domain/diagnosis/diagnosis.service';
 import { SubmitTaskDto } from './dto/submit-task.dto';
 import { SubmissionStatus, TaskType, TeacherReviewStatus } from '@sbc/database';
 import type {
@@ -34,6 +35,7 @@ export class BktController {
     private readonly openAnswerEvaluator: OpenAnswerEvaluatorService,
     private readonly auditLogService: AuditLogService,
     @Optional() private readonly classroomService?: ClassroomService,
+    @Optional() private readonly diagnosisService?: DiagnosisService,
   ) {}
 
   @Post('evaluate')
@@ -531,6 +533,12 @@ export class BktController {
       teacherReviewStatus,
       submissionId: submission.id,
     });
+
+    // Неблокуюча постановка перерахунку Профілю мислення та Ментальної моделі (CONCEPT-05)
+    void this.diagnosisService?.enqueuePostProcess(
+      user.id,
+      task.skill?.courseId ?? null,
+    );
 
     // Наскрізне логування у незмінний StudentActivityLog (Brainstorm #16)
     try {
@@ -1091,7 +1099,12 @@ export class BktController {
 
   @Post('reset-skill')
   @ApiOperation({ summary: 'Reset student BKT state and submissions for a specific skill node' })
-  async resetStudentSkillState(@Body() dto: { userId?: string; skillId: string }) {
+  @ApiQuery({ name: 'mode', required: false, enum: ['remediation', 'hard'] })
+  async resetStudentSkillState(
+    @Body() dto: { userId?: string; skillId: string; mode?: 'remediation' | 'hard' },
+    @Query('mode') queryMode?: 'remediation' | 'hard',
+  ) {
+    const resetMode: 'remediation' | 'hard' = queryMode || dto.mode || 'remediation';
     let targetUserId = dto.userId;
     let user = targetUserId ? await this.prisma.user.findUnique({ where: { id: targetUserId } }) : null;
     if (!user) {
@@ -1099,6 +1112,11 @@ export class BktController {
       if (!user) throw new NotFoundException('Student user not found');
       targetUserId = user.id;
     }
+
+    const archiveBeforeReset =
+      resetMode !== 'hard'
+        ? await this.diagnosisService?.buildArchiveBeforeReset(targetUserId, dto.skillId)
+        : null;
 
     const tasksInSkill = await this.prisma.task.findMany({
       where: { skillId: dto.skillId },
@@ -1134,21 +1152,30 @@ export class BktController {
       },
     });
 
+    await this.diagnosisService?.handleProgressReset({
+      studentId: targetUserId,
+      skillId: dto.skillId,
+      mode: resetMode,
+    });
+
     this.telemetryGateway.clearActiveStrictSession(targetUserId);
     this.telemetryGateway.notifyBktReset(targetUserId, dto.skillId);
 
-    try {
-      await this.auditLogService.logEvent({
-        userId: targetUserId,
-        actorId: targetUserId,
-        actorRole: 'STUDENT',
-        skillId: dto.skillId,
-        eventType: 'STUDENT_SKILL_RESET',
-        payload: {
-          reason: 'SELF_REMEDIATION_TO_THEORY',
-        },
-      });
-    } catch (e) {}
+    if (resetMode !== 'hard') {
+      try {
+        await this.auditLogService.logEvent({
+          userId: targetUserId,
+          actorId: targetUserId,
+          actorRole: 'STUDENT',
+          skillId: dto.skillId,
+          eventType: 'STUDENT_SKILL_RESET',
+          payload: {
+            reason: 'SELF_REMEDIATION_TO_THEORY',
+            ...(archiveBeforeReset ? { archiveBeforeReset } : {}),
+          },
+        });
+      } catch (e) {}
+    }
 
     return { message: `Progress for skill ${dto.skillId} has been reset` };
   }
@@ -1156,9 +1183,11 @@ export class BktController {
   @Post('reset/:studentId?')
   @ApiOperation({ summary: 'Reset student BKT state (optionally scoped to courseSlug)' })
   @ApiQuery({ name: 'courseSlug', required: false, description: 'Optional course slug to scope the reset to a specific course' })
+  @ApiQuery({ name: 'mode', required: false, enum: ['remediation', 'hard'] })
   async resetStudentState(
     @Param('studentId') studentId?: string,
     @Query('courseSlug') courseSlug?: string,
+    @Query('mode') mode: 'remediation' | 'hard' = 'remediation',
   ) {
     let targetUserId = studentId;
     let user = targetUserId
@@ -1177,6 +1206,15 @@ export class BktController {
       if (!user) throw new NotFoundException('Student user not found');
     }
     targetUserId = user.id;
+
+    const archiveBeforeReset =
+      mode !== 'hard'
+        ? await this.diagnosisService?.buildArchiveBeforeReset(
+            targetUserId,
+            undefined,
+            courseSlug,
+          )
+        : null;
 
     if (courseSlug) {
       // Find all skills belonging to this course
@@ -1221,22 +1259,31 @@ export class BktController {
         },
       });
 
+      await this.diagnosisService?.handleProgressReset({
+        studentId: targetUserId,
+        courseSlug,
+        mode,
+      });
+
       this.telemetryGateway.notifyBktReset(targetUserId);
 
-      try {
-        await this.auditLogService.logEvent({
-          userId: targetUserId,
-          actorId: 'TEACHER',
-          actorRole: 'TEACHER',
-          courseId: courseSlug,
-          eventType: 'TEACHER_MODULE_REVOKED',
-          payload: {
-            scope: 'COURSE_SCOPED',
-            courseSlug,
-            skillsCount: skillIds.length,
-          },
-        });
-      } catch (e) {}
+      if (mode !== 'hard') {
+        try {
+          await this.auditLogService.logEvent({
+            userId: targetUserId,
+            actorId: 'TEACHER',
+            actorRole: 'TEACHER',
+            courseId: courseSlug,
+            eventType: 'TEACHER_MODULE_REVOKED',
+            payload: {
+              scope: 'COURSE_SCOPED',
+              courseSlug,
+              skillsCount: skillIds.length,
+              ...(archiveBeforeReset ? { archiveBeforeReset } : {}),
+            },
+          });
+        } catch (e) {}
+      }
 
       return {
         message: `Student state for ${targetUserId} scoped to course ${courseSlug} has been reset`,
@@ -1250,19 +1297,27 @@ export class BktController {
     await this.prisma.bktState.deleteMany({ where: { userId: targetUserId } });
     await this.prisma.telemetrySession.deleteMany({ where: { userId: targetUserId } });
 
+    await this.diagnosisService?.handleProgressReset({
+      studentId: targetUserId,
+      mode,
+    });
+
     this.telemetryGateway.notifyBktReset(targetUserId);
 
-    try {
-      await this.auditLogService.logEvent({
-        userId: targetUserId,
-        actorId: 'TEACHER',
-        actorRole: 'TEACHER',
-        eventType: 'TEACHER_MODULE_REVOKED',
-        payload: {
-          scope: 'GLOBAL',
-        },
-      });
-    } catch (e) {}
+    if (mode !== 'hard') {
+      try {
+        await this.auditLogService.logEvent({
+          userId: targetUserId,
+          actorId: 'TEACHER',
+          actorRole: 'TEACHER',
+          eventType: 'TEACHER_MODULE_REVOKED',
+          payload: {
+            scope: 'GLOBAL',
+            ...(archiveBeforeReset ? { archiveBeforeReset } : {}),
+          },
+        });
+      } catch (e) {}
+    }
 
     return { message: `Student state for ${targetUserId} has been reset globally` };
   }

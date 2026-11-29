@@ -2,6 +2,7 @@ import { Module } from '@nestjs/common';
 import { BullModule } from '@nestjs/bullmq';
 
 export const EVALUATION_QUEUE_NAME = 'code-evaluation';
+export const DIAGNOSIS_QUEUE_NAME = 'diagnosis-post-process';
 
 @Module({
   imports: [
@@ -15,9 +16,10 @@ export const EVALUATION_QUEUE_NAME = 'code-evaluation';
         },
       }),
     }),
-    BullModule.registerQueue({
-      name: EVALUATION_QUEUE_NAME,
-    }),
+    BullModule.registerQueue(
+      { name: EVALUATION_QUEUE_NAME },
+      { name: DIAGNOSIS_QUEUE_NAME },
+    ),
   ],
   exports: [BullModule],
 })

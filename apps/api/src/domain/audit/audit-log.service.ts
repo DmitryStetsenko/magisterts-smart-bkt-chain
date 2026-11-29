@@ -453,7 +453,17 @@ export class AuditLogService {
       },
     });
 
-    // 4. Миттєве push-сповіщення у браузер учня та викладача
+    // 4. Інвалідація кешу пост-обробки для поточного курсу (Guardrail #2)
+    try {
+      const courseId = submission.task.skill.courseId;
+      if (courseId && (this.prisma as any).studentDiagnosisSnapshot?.deleteMany) {
+        await (this.prisma as any).studentDiagnosisSnapshot.deleteMany({
+          where: { userId, courseId },
+        });
+      }
+    } catch (e) {}
+
+    // 5. Миттєве push-сповіщення у браузер учня та викладача
     this.telemetryGateway.notifySubmissionAnnulled({
       submissionId: submission.id,
       userId,

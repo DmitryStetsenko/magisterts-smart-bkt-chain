@@ -16,6 +16,21 @@
           "items": [
             {
               "type": "text",
+              "raw_text": "**Реалізація Фази 1.3 `[BACKLOG-13]` (`CONCEPT-05`): BullMQ-пайплайн, `DiagnosisController` та Rule 6 скидання (`SBC-449`, `EP-BK`):**",
+              "subitems": []
+            },
+            {
+              "type": "text",
+              "raw_text": "Зареєстровано чергу `diagnosis-post-process` у [`evaluation-queue.module.ts`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/apps/api/src/adapters/outbound/queue/evaluation-queue.module.ts), реалізовано [`DiagnosisProcessor`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/apps/api/src/adapters/outbound/queue/diagnosis.processor.ts), [`DiagnosisService`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/apps/api/src/domain/diagnosis/diagnosis.service.ts) (із debounce 5 с і синхронним fallback) та [`DiagnosisController`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/apps/api/src/adapters/inbound/http/diagnosis.controller.ts) (`GET /diagnosis/students/me/courses/:courseId/mental-model`, `GET /diagnosis/students/:studentId/courses/:courseId/mental-model`, `POST /diagnosis/execution-snapshot`).",
+              "subitems": []
+            },
+            {
+              "type": "text",
+              "raw_text": "Інтегровано фонове оновлення після `evaluate`, інвалідацію кешу в `AuditLogService.annulSubmission` та два режими скидання `?mode=remediation|hard` із архівом `archiveBeforeReset` у `BktController`; пройдено `nest build` і `18 suites / 94 tests` Jest.",
+              "subitems": []
+            },
+            {
+              "type": "text",
               "raw_text": "**Реалізація Фази 1.2 `[BACKLOG-13]` (`CONCEPT-05`): Чисті доменні аналізатори та контекст `BktHistory` (`SBC-448`, `EP-BKT`):**",
               "subitems": []
             },
