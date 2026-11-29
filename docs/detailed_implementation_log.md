@@ -30,6 +30,17 @@
   5. *Build Next.js Documentation Site* (`npm run build:docs`) — збірка статичного експорту (`output: "export"`, `trailingSlash: true`, `basePath: "/magisterts-smart-bkt-chain"`).
   6. *Upload Artifact & Deploy Pages* (`actions/upload-pages-artifact@v3` + `actions/deploy-pages@v4`).
 
+### 0.1.7.124 Концепція `CONCEPT-05`: «Профіль мислення та ментальна модель учня» на основі пост-обробки відповідей (`SBC-441`)
+- **Задача:** [`SBC-441`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/docs/tasks/registry.md) (`[BACKLOG-13]`).
+- **Специфікація:** [`docs/concepts/05_thinking_profile_and_mental_model.md`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/docs/concepts/05_thinking_profile_and_mental_model.md) (додано до [`docs/concepts/README.md`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/docs/concepts/README.md)).
+- **Архітектурний та математичний зміст:**
+  1. **Двовимірна пост-обробка завершеного пакета відповідей:** відділяє **Профіль мислення** (*як* учень розв'язує та адаптується в часі) від **Ментальної моделі** (*які* концепції сформовані, крихкі чи викривлені).
+  2. **6 осей Профілю мислення:** баланс $P_{\text{decl}}$ vs $P_{\text{proc}}$, індекс узгодженості знань $K_{\text{cons}}$ (детекція інверсій `Pass_Hard && Fail_Easy`), темпоральна крива сесії (`STABLE_FOCUS` / `FATIGUE_DROP` / `WARM_UP_LAG`), стратегія подолання помилок (`ITERATIVE_REFINEMENT` vs `TRIAL_AND_ERROR`), дельта автономності `TRAINING` vs `GRADED`, м'яка адаптивна підказка стилю.
+  3. **4 стани вузлів Ментальної моделі:** `CONSOLIDATED`, `FRAGILE`, `DISTORTED` (повторювані `misconceptionTag` через кластеризацію дистракторів), `UNFORMED` + розмежування природи збоїв (`SYNTAX` / `EDGE_CASE` / `CONCEPTUAL`) та опціональний `Holistic Batch Mistake Analysis` через LLM виключно поверх помилкових відповідей із детермінованим fallback.
+  4. **Захист достовірності & Етика:** поріг статистичної достатності `Sample Size Confidence Guard` ($N < 5 \rightarrow \text{INSUFFICIENT\_DATA}$, $5 \le N < 10 \rightarrow \text{PRELIMINARY\_SIGNAL}$, $N \ge 10 \rightarrow \text{CONFIDENT\_PROFILE}$), розведення конструктивного фідбеку для `apps/student` та повної діагностики для `apps/teacher`, TypeScript-контракти `StudentThinkingProfileDto`, `MentalModelNodeDto`, `StudentMentalModelReportDto`.
+
+---
+
 ### 0.1.7.123 Реєстр концепцій платформи та Прикладна концепція `CONCEPT-04` (`SBC-440`)
 - **Задача:** [`SBC-440`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/docs/tasks/registry.md) (зв'язка з `[BACKLOG-12]` / `SBC-439`).
 - **Нові документи:**

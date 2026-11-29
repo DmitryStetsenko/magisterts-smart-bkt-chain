@@ -120,6 +120,54 @@
           ]
         },
         {
+          "title": "0.1.7.124 Концепція `CONCEPT-05`: «Профіль мислення та ментальна модель учня» на основі пост-обробки відповідей (`SBC-441`)",
+          "level": 3,
+          "paragraphs": [],
+          "code_blocks": [],
+          "items": [
+            {
+              "type": "text",
+              "raw_text": "**Задача:** [`SBC-441`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/docs/tasks/registry.md) (`[BACKLOG-13]`).",
+              "subitems": []
+            },
+            {
+              "type": "text",
+              "raw_text": "**Специфікація:** [`docs/concepts/05_thinking_profile_and_mental_model.md`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/docs/concepts/05_thinking_profile_and_mental_model.md) (додано до [`docs/concepts/README.md`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/docs/concepts/README.md)).",
+              "subitems": []
+            },
+            {
+              "type": "text",
+              "raw_text": "**Архітектурний та математичний зміст:**",
+              "subitems": []
+            },
+            {
+              "type": "text",
+              "raw_text": "**Двовимірна пост-обробка завершеного пакета відповідей:** відділяє **Профіль мислення** (*як* учень розв'язує та адаптується в часі) від **Ментальної моделі** (*які* концепції сформовані, крихкі чи викривлені).",
+              "subitems": []
+            },
+            {
+              "type": "text",
+              "raw_text": "**6 осей Профілю мислення:** баланс $P_{\\text{decl}}$ vs $P_{\\text{proc}}$, індекс узгодженості знань $K_{\\text{cons}}$ (детекція інверсій `Pass_Hard && Fail_Easy`), темпоральна крива сесії (`STABLE_FOCUS` / `FATIGUE_DROP` / `WARM_UP_LAG`), стратегія подолання помилок (`ITERATIVE_REFINEMENT` vs `TRIAL_AND_ERROR`), дельта автономності `TRAINING` vs `GRADED`, м'яка адаптивна підказка стилю.",
+              "subitems": []
+            },
+            {
+              "type": "text",
+              "raw_text": "**4 стани вузлів Ментальної моделі:** `CONSOLIDATED`, `FRAGILE`, `DISTORTED` (повторювані `misconceptionTag` через кластеризацію дистракторів), `UNFORMED` + розмежування природи збоїв (`SYNTAX` / `EDGE_CASE` / `CONCEPTUAL`) та опціональний `Holistic Batch Mistake Analysis` через LLM виключно поверх помилкових відповідей із детермінованим fallback.",
+              "subitems": []
+            },
+            {
+              "type": "text",
+              "raw_text": "**Захист достовірності & Етика:** поріг статистичної достатності `Sample Size Confidence Guard` ($N < 5 \\rightarrow \\text{INSUFFICIENT\\_DATA}$, $5 \\le N < 10 \\rightarrow \\text{PRELIMINARY\\_SIGNAL}$, $N \\ge 10 \\rightarrow \\text{CONFIDENT\\_PROFILE}$), розведення конструктивного фідбеку для `apps/student` та повної діагностики для `apps/teacher`, TypeScript-контракти `StudentThinkingProfileDto`, `MentalModelNodeDto`, `StudentMentalModelReportDto`.",
+              "subitems": []
+            },
+            {
+              "type": "text",
+              "raw_text": "---",
+              "subitems": []
+            }
+          ]
+        },
+        {
           "title": "0.1.7.123 Реєстр концепцій платформи та Прикладна концепція `CONCEPT-04` (`SBC-440`)",
           "level": 3,
           "paragraphs": [],

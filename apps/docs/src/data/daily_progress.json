@@ -16,6 +16,21 @@
           "items": [
             {
               "type": "text",
+              "raw_text": "**Концепція «Профіль мислення та ментальна модель учня» через пост-обробку відповідей (`CONCEPT-05`, `SBC-441`, `[BACKLOG-13]`):**",
+              "subitems": []
+            },
+            {
+              "type": "text",
+              "raw_text": "Розроблено детальну специфікацію [`05_thinking_profile_and_mental_model.md`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/docs/concepts/05_thinking_profile_and_mental_model.md) та внесено до реєстру [`docs/concepts/README.md`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/docs/concepts/README.md).",
+              "subitems": []
+            },
+            {
+              "type": "text",
+              "raw_text": "Формалізовано 6 вимірних осей **Профілю мислення** (баланс $P_{\\text{decl}}/P_{\\text{proc}}$, індекс узгодженості $K_{\\text{cons}}$, крива втоми vs розкачки `Intra-Session Curve`, стратегія відновлення після помилок, дельта автономності `TRAINING/GRADED`, м'який індикатор стилю взаємодії), 4 стани вузлів **Ментальної моделі** (`CONSOLIDATED`, `FRAGILE`, `DISTORTED`, `UNFORMED`), кластеризацію дистракторів, гібридний LLM batch-синтез лише по помилкових відповідях, `Sample Size Confidence Guard` ($N < 5$ / $5\\text{–}9$ / $\\ge 10$) та цільові DTO-контракти `@sbc/types`.",
+              "subitems": []
+            },
+            {
+              "type": "text",
               "raw_text": "**Реєстр Концепцій Платформи (`docs/concepts/README.md`) та Прикладна Концепція `CONCEPT-04` (`SBC-440`):**",
               "subitems": []
             },
