@@ -30,6 +30,16 @@
   5. *Build Next.js Documentation Site* (`npm run build:docs`) — збірка статичного експорту (`output: "export"`, `trailingSlash: true`, `basePath: "/magisterts-smart-bkt-chain"`).
   6. *Upload Artifact & Deploy Pages* (`actions/upload-pages-artifact@v3` + `actions/deploy-pages@v4`).
 
+### 0.1.7.136 Сповіщення про опанування модуля та розблокування наступних розділів у `apps/student` (`SBC-453`)
+- **Задача:** [`SBC-453`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/docs/tasks/registry.md) (`EP-ST`).
+- **Реалізовані зміни:**
+  1. [`detectMilestone.ts`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/apps/student/src/features/module-unlock/model/detectMilestone.ts): порівнює стани `prevNodes` і `nextNodes` після `handleEvaluate`, визначаючи щойно опановані модулі/теми (`pMastery >= 0.85`), розблоковані вузли (`LOCKED -> IN_PROGRESS`) і повне завершення курсу (`isCourseCompleted`).
+  2. [`ModuleUnlockModal.tsx`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/apps/student/src/features/module-unlock/ui/ModuleUnlockModal.tsx): світло/темно-адаптивна святкова модалка (`data-testid="module-unlock-modal"`) із переліком опанованих/відкритих модулів, посиланням на теорію в `apps/study` (`resolveStudyUrl`), переходом у «Карту розуміння» та кнопкою старту наступного модуля.
+  3. [`PracticeTaskWorkspace.tsx`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/apps/student/src/widgets/practice-workspace/ui/PracticeTaskWorkspace.tsx) та [`StudentPracticeView.tsx`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/apps/student/src/views/student-practice/ui/StudentPracticeView.tsx): додано інлайн-пігулку `skill-mastered-pill` та інтеграцію в `handleEvaluate`.
+- **Верифікація:** `next build` (`apps/student`) та Playwright E2E [`e2e/module-unlock-notification.spec.ts`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/e2e/module-unlock-notification.spec.ts) + `mental-model-map.spec.ts` (**2/2 passed in 29.4s**).
+
+---
+
 ### 0.1.7.135 Виправлення контрастності Світлої теми у компонентах Ментальної моделі `@sbc/ui` (`SBC-452`)
 - **Задача:** [`SBC-452`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/docs/tasks/registry.md) (`EP-SH`).
 - **Першопричина:** у Tailwind CSS v4 префікс `dark:` реагував на системну тему ОС (`prefers-color-scheme: dark`) замість класу `html.dark`, перекриваючи `light-theme.css` і перетворюючи пігулки `FRAGILE` / `CONSOLIDATED` / `DominoChainAlert` на світло-жовті та світло-м'ятні на білому тлі.

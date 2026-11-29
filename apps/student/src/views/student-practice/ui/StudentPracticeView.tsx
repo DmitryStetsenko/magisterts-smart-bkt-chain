@@ -8,6 +8,11 @@ import { StudentProfileDrawer } from '@/widgets/student-profile';
 import { PracticeSidebarDrawer, type StudentTab } from '@/widgets/practice-sidebar';
 import { PracticeTaskWorkspace } from '@/widgets/practice-workspace';
 import { StudentMentalModelTabContent } from '@/widgets/student-mental-model';
+import {
+  detectModuleMilestone,
+  ModuleUnlockModal,
+  type ModuleMilestoneData,
+} from '@/features/module-unlock';
 import { AbandonTaskModal } from '@/features/abandon-task';
 import { JustInTimeTheoryDrawer } from '@/features/theory-capsule/ui/JustInTimeTheoryDrawer';
 import { resolveTheoryCapsule } from '@/features/theory-capsule/model/theory-capsules';
@@ -293,6 +298,7 @@ export function StudentPortalContent({
   const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
   const [evalResult, setEvalResult] = useState<TaskEvaluationResponseDto | null>(null);
   const [graphNodes, setGraphNodes] = useState<SkillGraphNode[]>([]);
+  const [moduleMilestone, setModuleMilestone] = useState<ModuleMilestoneData | null>(null);
   const [studentAdjustments, setStudentAdjustments] = useState<StudentAdjustmentDto[]>([]);
 
   // Task Submissions History & Drawer Sub-tab ('condition' | 'history')
@@ -340,7 +346,9 @@ export function StudentPortalContent({
     }
   };
 
-  const fetchCourseStructureAndState = async (courseSlug: string) => {
+  const fetchCourseStructureAndState = async (
+    courseSlug: string,
+  ): Promise<SkillGraphNode[] | null> => {
     const reqId = ++courseFetchSeqRef.current;
     try {
       const courseRes = await fetch(`${API_URL}/api/v1/courses/${courseSlug}`);
@@ -348,7 +356,7 @@ export function StudentPortalContent({
       const analyticsRes = await fetch(`${API_URL}/api/v1/bkt/analytics/students?courseSlug=${courseSlug}`);
 
       // Ігноруємо застарілу відповідь, якщо курс уже перемкнули
-      if (reqId !== courseFetchSeqRef.current) return;
+      if (reqId !== courseFetchSeqRef.current) return null;
 
       let bktMap: Record<string, number> = {};
       if (bktRes.ok) {
@@ -494,9 +502,12 @@ export function StudentPortalContent({
         });
 
         setGraphNodes(mappedNodes);
+        return mappedNodes;
       }
+      return null;
     } catch (err) {
       console.error('Error fetching course structure:', err);
+      return null;
     }
   };
 
@@ -681,10 +692,22 @@ export function StudentPortalContent({
         } else {
           setConsecutiveFailures((prev) => prev + 1);
         }
-        await Promise.all([
+        const prevNodesSnapshot = graphNodes;
+        const [nextNodes] = await Promise.all([
           fetchCourseStructureAndState(activeCourseSlug),
           fetchTaskSubmissions(task.id),
         ]);
+        if (data.isPassed && nextNodes) {
+          const milestone = detectModuleMilestone(
+            prevNodesSnapshot,
+            nextNodes,
+            task.skillId,
+            data.bktUpdate?.isMastered,
+          );
+          if (milestone) {
+            setModuleMilestone(milestone);
+          }
+        }
       }
     } catch (err) {
       console.error('Error evaluating task submission:', err);
@@ -1242,6 +1265,19 @@ export function StudentPortalContent({
         ]}
         cancelLabel="Скасувати"
         confirmLabel="Підтвердити перехід"
+      />
+
+      {/* Module Mastered & Next Module Unlocked Celebration Modal */}
+      <ModuleUnlockModal
+        milestone={moduleMilestone}
+        courseSlug={activeCourseSlug}
+        onClose={() => setModuleMilestone(null)}
+        onContinueNext={() => fetchRecommendedTask(activeCourseSlug)}
+        onOpenMentalModel={() => {
+          setActiveTab('mental-model');
+          setMainView('mental-model');
+          setIsDrawerOpen(false);
+        }}
       />
         </>
       }

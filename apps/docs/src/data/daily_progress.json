@@ -16,6 +16,26 @@
           "items": [
             {
               "type": "text",
+              "raw_text": "**Сповіщення про опанування модуля та розблокування наступного рівня (`ModuleUnlockModal`, `SBC-453`, `EP-ST`):**",
+              "subitems": []
+            },
+            {
+              "type": "text",
+              "raw_text": "Створено FSD-фічу [`apps/student/src/features/module-unlock/`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/apps/student/src/features/module-unlock/index.ts): чистий детектор переходу [`detectMilestone.ts`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/apps/student/src/features/module-unlock/model/detectMilestone.ts) (фіксує перетин $P(L_n) \\ge 0.85$ та розблокування залежних вузлів/модулів) і модальне вікно [`ModuleUnlockModal.tsx`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/apps/student/src/features/module-unlock/ui/ModuleUnlockModal.tsx) на базі `@sbc/ui` `<Modal>` із кнопками «Перейти до наступного модуля», «Карта розуміння» та прямим лінком до теорії в `apps/study`.",
+              "subitems": []
+            },
+            {
+              "type": "text",
+              "raw_text": "Додано інлайн-бейдж `Модуль опановано` (`skill-mastered-pill`) у [`PracticeTaskWorkspace.tsx`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/apps/student/src/widgets/practice-workspace/ui/PracticeTaskWorkspace.tsx) та підключено в [`StudentPracticeView.tsx`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/apps/student/src/views/student-practice/ui/StudentPracticeView.tsx).",
+              "subitems": []
+            },
+            {
+              "type": "text",
+              "raw_text": "Перевірено збірку `apps/student` і пройдено Playwright E2E ([`e2e/module-unlock-notification.spec.ts`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/e2e/module-unlock-notification.spec.ts) + `mental-model-map.spec.ts` — **2/2 passed**).",
+              "subitems": []
+            },
+            {
+              "type": "text",
               "raw_text": "**Виправлення контрастності Світлої теми в діагностичних компонентах `@sbc/ui` (`SBC-452`, `EP-SH`):**",
               "subitems": []
             },

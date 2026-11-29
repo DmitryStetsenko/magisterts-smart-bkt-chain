@@ -376,19 +376,30 @@ export const PracticeTaskWorkspace: React.FC<PracticeTaskWorkspaceProps> = ({
               </div>
 
               {evalResult.bktUpdate && (
-                <div className="flex items-center gap-1.5 text-xs font-mono shrink-0">
-                  <span className="text-slate-500">P(L):</span>
-                  <span className="text-slate-400">
-                    {(evalResult.bktUpdate.pMasteryBefore * 100).toFixed(1)}%
-                  </span>
-                  <span className="text-slate-600">➔</span>
-                  <span
-                    className={`font-bold ${
-                      evalResult.bktUpdate.pMasteryChange >= 0 ? 'text-emerald-400' : 'text-rose-400'
-                    }`}
-                  >
-                    {(evalResult.bktUpdate.pMasteryAfter * 100).toFixed(1)}%
-                  </span>
+                <div className="flex items-center gap-2 shrink-0 flex-wrap">
+                  {(evalResult.bktUpdate.isMastered ||
+                    evalResult.bktUpdate.pMasteryAfter >= 0.85) && (
+                    <span
+                      data-testid="skill-mastered-pill"
+                      className="px-2 py-0.5 rounded bg-emerald-950/40 border border-emerald-500/30 text-[11px] font-semibold text-emerald-300"
+                    >
+                      Модуль опановано
+                    </span>
+                  )}
+                  <div className="flex items-center gap-1.5 text-xs font-mono">
+                    <span className="text-slate-500">P(L):</span>
+                    <span className="text-slate-400">
+                      {(evalResult.bktUpdate.pMasteryBefore * 100).toFixed(1)}%
+                    </span>
+                    <span className="text-slate-600">➔</span>
+                    <span
+                      className={`font-bold ${
+                        evalResult.bktUpdate.pMasteryChange >= 0 ? 'text-emerald-400' : 'text-rose-400'
+                      }`}
+                    >
+                      {(evalResult.bktUpdate.pMasteryAfter * 100).toFixed(1)}%
+                    </span>
+                  </div>
                 </div>
               )}
             </div>
