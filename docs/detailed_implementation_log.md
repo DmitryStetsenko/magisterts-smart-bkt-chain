@@ -30,6 +30,14 @@
   5. *Build Next.js Documentation Site* (`npm run build:docs`) — збірка статичного експорту (`output: "export"`, `trailingSlash: true`, `basePath: "/magisterts-smart-bkt-chain"`).
   6. *Upload Artifact & Deploy Pages* (`actions/upload-pages-artifact@v3` + `actions/deploy-pages@v4`).
 
+### 0.1.7.123 Реєстр концепцій платформи та Прикладна концепція `CONCEPT-04` (`SBC-440`)
+- **Задача:** [`SBC-440`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/docs/tasks/registry.md) (зв'язка з `[BACKLOG-12]` / `SBC-439`).
+- **Нові документи:**
+  - [`docs/concepts/README.md`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/docs/concepts/README.md) — єдиний Реєстр Концепцій (`CONCEPT-01`..`CONCEPT-04`) зі статусами життєвого циклу (`ACTIVE_CORE`, `ADOPTED_SPEC`, `IN_DEVELOPMENT`, `R_AND_D_VISION`, `DEPRECATED`) та чіткими правилами відбору ідей із `docs/brainstorm/` до `docs/concepts/`.
+  - [`docs/concepts/cognitive_diagnosis_and_competency_passport.md`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/docs/concepts/cognitive_diagnosis_and_competency_passport.md) — вичищена прикладна концепція (`CONCEPT-04`), що відбирає 5 механізмів із найвищим практичним ROI на базі наявних даних PostgreSQL/Monaco: (1) матриця *Knowing vs Doing* + узгодженість `TRAINING`/`GRADED`, (2) крос-задачний Root Cause Analysis з deep links у `apps/study`, (3) 3-шаровий паспорт «Діагноз за 15 секунд», (4) `Code Execution Diff Evolution` проти хибних підозр, (5) когортний аудит контенту (`SBC-313`), із винесенням стилометрії та рутинних micro-probes за межі v1.
+
+---
+
 ### 0.1.7.122 Концепція Когнітивної Діагностики Пост-Фактум (CDM/MMLA), Цифрового Паспорта Компетентностей та Когортного Аудиту Контенту (`SBC-439`)
 - **Задача:** [`SBC-439`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/docs/tasks/registry.md) (`[BACKLOG-12]`).
 - **Архітектурний документ:** [`docs/brainstorm/24_cognitive_diagnosis_post_processing_and_competency_passport.md`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/docs/brainstorm/24_cognitive_diagnosis_post_processing_and_competency_passport.md).
