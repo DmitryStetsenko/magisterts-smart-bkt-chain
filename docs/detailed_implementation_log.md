@@ -30,6 +30,17 @@
   5. *Build Next.js Documentation Site* (`npm run build:docs`) — збірка статичного експорту (`output: "export"`, `trailingSlash: true`, `basePath: "/magisterts-smart-bkt-chain"`).
   6. *Upload Artifact & Deploy Pages* (`actions/upload-pages-artifact@v3` + `actions/deploy-pages@v4`).
 
+### 0.1.7.128 Аудит внутрішніх ризиків монорепозиторію та технічні запобіжники `CONCEPT-05` (`SBC-445`)
+- **Задача:** [`SBC-445`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/docs/tasks/registry.md) (`[BACKLOG-13]`).
+- **Оновлені документи:** [`docs/backlog/README.md`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/docs/backlog/README.md), [`docs/brainstorm/24_cognitive_diagnosis_post_processing_and_competency_passport.md`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/docs/brainstorm/24_cognitive_diagnosis_post_processing_and_competency_passport.md).
+- **Виявлені обмеження в кодовій базі та додані інваріанти:**
+  1. Виправлено шлях канонічної схеми БД на `packages/database/prisma/schema.prisma` та заплановано додавання до `BktHistory` полів `integrityMode`, `selectedOptionId`, `detectedMisconceptionTags` із безпечними дефолтами.
+  2. Закріплено фільтрацію записів `TeacherReviewStatus.ANNULLED` та спроб до останнього скидання курсу (`COURSE_BKT_RESET` у `StudentActivityLog`) з обов'язковим перерахунком `StudentDiagnosisSnapshot`.
+  3. Закріплено BullMQ debounce (`5–10 с`) і дедуплікацію за `jobId = diagnosis:${studentId}:${courseId}` + детермінований синхронний fallback.
+  4. Закріплено graceful degradation при відсутності дистракторних `misconceptionTag` / `studyUnitUrl` у старих курсах та сувору прив'язку UI-графіки до `--sbc-*` токенів (`SBC-434` / `M-FSD` `SBC-315`).
+
+---
+
 ### 0.1.7.127 Поетапний план реалізації `CONCEPT-05` + `CONCEPT-04` у Продукт-Беклозі (`SBC-444`)
 - **Задача:** [`SBC-444`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/docs/tasks/registry.md) (`[BACKLOG-13]`).
 - **Оновлений документ:** [`docs/backlog/README.md`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/docs/backlog/README.md).

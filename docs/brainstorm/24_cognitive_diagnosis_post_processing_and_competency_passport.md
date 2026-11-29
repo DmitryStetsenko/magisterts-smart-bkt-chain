@@ -229,3 +229,27 @@ flowchart LR
    - час, необхідний викладачу для формування обґрунтованого індивідуального втручання (*«діагноз за 15 секунд»* vs ручний перегляд журналів);
    - частка учнів із виявленим та закритим розривом між теорією і практикою після таргетованої ремедіації у `apps/study`;
    - підвищення індексу дискримінації завдань курсу після усунення виявлених когортним аудитом неоднозначностей.
+
+---
+
+## 🛠️ 9. Аудит Внутрішніх Ризиків Монорепозиторію та Технічні Запобіжники (`Zero-Regression Guardrails`)
+
+Під час перевірки фактичного стану БД ([`packages/database/prisma/schema.prisma`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/packages/database/prisma/schema.prisma)) та черги завдань ([`apps/api/src/adapters/outbound/queue/evaluation-queue.module.ts`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/apps/api/src/adapters/outbound/queue/evaluation-queue.module.ts)) зафіксовано 6 технічних обмежень, які обов'язково враховуються під час імплементації, щоб не створювати внутрішніх збоїв:
+
+1. **Розширення `BktHistory` полями контексту (без зламу існуючих міграцій):**
+   - На поточний момент у `BktHistory` зберігаються `isCorrect`, `pSlipUsed`, `pGuessUsed`, `adjustReasons`, `semanticScore`, `feedbackText`, але відсутні `integrityMode` (режим конкретної спроби `TRAINING | GRADED`), `selectedOptionId` та `detectedMisconceptionTags`.
+   - *Запобіжник:* додати у `packages/database/prisma/schema.prisma` для `BktHistory` поля `integrityMode PracticeIntegrityMode @default(TRAINING)`, `selectedOptionId String?` та `detectedMisconceptionTags String[] @default([])`, щоб старі рядки БД лишалися валідними, а нові формували точну базу пост-обробки.
+2. **Ізоляція анульованих спроб (`ANNULLED`) та скидань курсу (`SBC-276`):**
+   - *Проблема:* якщо пост-обробка агрегуватиме всі історичні рядки підряд, списані/анульовані викладачем спроби (`TeacherReviewStatus.ANNULLED`) або спроби до скидання стану курсу (`COURSE_BKT_RESET`) спотворять «Ментальну модель» та ланцюги доміно.
+   - *Запобіжник:* доменний агрегатор зобов'язаний виключати записи з `teacherReviewStatus = ANNULLED`, брати події лише **після** останнього скидання курсу в `StudentActivityLog` і тригерити перерахунок `StudentDiagnosisSnapshot` при кожному анулюванні або скиданні.
+3. **Запобігання «шторму перерахунків» у `BullMQ` (Debounce & Deduplication):**
+   - *Проблема:* серія з 10 швидких спроб за 1–2 хвилини при наївному запуску воркера та LLM на кожен `submit` перевантажить БД і спричинить зайві витрати токенів.
+   - *Запобіжник:* ставити фонові завдання `diagnosis-post-process` із затримкою `5–10 с` та єдиним `jobId = diagnosis:${studentId}:${courseId}` (дедуплікація в Redis), а LLM-NLG запускати лише по завершенню сесії/модуля із детермінованим синхронним fallback у разі недоступності черги.
+4. **Плавна деградація (`Graceful Degradation`) на курсах із неповними метаданими:**
+   - Модель `Task` уже містить `taskType`, `options`, `misconceptions`, `studyUnitUrl`, `difficulty`, `topic`, `subConcept`, але старі авторські тести можуть не мати заповнених `misconceptionTag` на дистракторах або `studyUnitUrl`.
+   - *Запобіжник:* за відсутності дистракторних тегів пост-процесор не падає й продовжує будувати Профіль мислення, $K_{\text{cons}}$ та групування помилок за `topic`/`subConcept`.
+5. **Сумісність із Світлою темою (`SBC-434`) та стандартом `M-FSD` (`SBC-315`):**
+   - *Запобіжник:* усі 4 блоки візуалізації будуються у `packages/ui/src/shared/ui/` виключно на CSS-токенах `--sbc-*` без жорстких кольорів (`text-white`, `bg-slate-900`) та без «матрьошки» рамок.
+6. **Єдина канонічна Prisma-схема:**
+   - Усі зміни БД вносяться виключно в [`packages/database/prisma/schema.prisma`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/packages/database/prisma/schema.prisma) (без створення локальних дублікатів у `apps/api/prisma`).
+

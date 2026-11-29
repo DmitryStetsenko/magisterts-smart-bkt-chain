@@ -16,6 +16,21 @@
           "items": [
             {
               "type": "text",
+              "raw_text": "**Аудит внутрішніх ризиків та технічні запобіжники впровадження `CONCEPT-05` (`SBC-445`):**",
+              "subitems": []
+            },
+            {
+              "type": "text",
+              "raw_text": "Проведено аудит [`packages/database/prisma/schema.prisma`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/packages/database/prisma/schema.prisma) та [`evaluation-queue.module.ts`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/apps/api/src/adapters/outbound/queue/evaluation-queue.module.ts).",
+              "subitems": []
+            },
+            {
+              "type": "text",
+              "raw_text": "Зафіксовано 6 технічних інваріантів (`Zero-Regression Guardrails`) у [`docs/backlog/README.md`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/docs/backlog/README.md) (`[BACKLOG-13]`) і [`docs/brainstorm/24_cognitive_diagnosis_post_processing_and_competency_passport.md`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/docs/brainstorm/24_cognitive_diagnosis_post_processing_and_competency_passport.md) (розділ 9): розширення `BktHistory` (`integrityMode`, `selectedOptionId`, `detectedMisconceptionTags`), фільтрація `ANNULLED` та спроб до `COURSE_BKT_RESET`, BullMQ debounce/deduplication (`jobId`), graceful degradation без `misconceptionTag`, сумісність зі Світлою темою (`--sbc-*`) та єдиний шлях `packages/database/prisma/schema.prisma`.",
+              "subitems": []
+            },
+            {
+              "type": "text",
               "raw_text": "**Поетапний план реалізації `CONCEPT-05` + `CONCEPT-04` у продукт-беклозі (`SBC-444`, `[BACKLOG-13]`):**",
               "subitems": []
             },

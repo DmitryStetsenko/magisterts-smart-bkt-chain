@@ -244,7 +244,7 @@
   - **ЕТАП 1 — Пост-обробка та візуалізація в межах ОДНОГО курсу (`SESSION → MODULE → COURSE`):**
     - *Фаза 1.1 (Контракти & БД):*
       1. Додати всі DTO (`DiagnosisScope`, `ModalityCoverageDto`, `StudentThinkingProfileDto`, `MentalModelNodeDto`, `PrerequisiteDominoChainDto`, `CourseEvolutionTrajectoryDto`, `CrossCourseCognitiveSignatureDto`, `StudentMentalModelReportDto`) у `packages/types` та перевірити `npm run build:types`.
-      2. Додати модель `StudentDiagnosisSnapshot` (`studentId`, `courseId`, `scope`, `scopeTargetId`, `payloadJson`, `confidenceLevel`, `updatedAt`) та за потреби знімки прогонів `TaskExecutionSnapshot` (`RUN_CODE` у Monaco) до `apps/api/prisma/schema.prisma` + міграція БД.
+      2. Додати модель `StudentDiagnosisSnapshot` (`studentId`, `courseId`, `scope`, `scopeTargetId`, `payloadJson`, `confidenceLevel`, `updatedAt`), розширити `BktHistory` полями контексту (`integrityMode`, `selectedOptionId`, `detectedMisconceptionTags`) та (за потреби) додати `TaskExecutionSnapshot` (`RUN_CODE` у Monaco) у канонічній схемі **`packages/database/prisma/schema.prisma`** + міграція БД.
     - *Фаза 1.2 (Чисте доменне ядро `apps/api/src/domain/diagnosis/` + Jest Unit Tests):*
       1. `thinking-profile.analyzer.ts`: розрахунок `ModalityCoverageDto`, 6 осей ($P_{\text{decl}}/P_{\text{proc}}$, $K_{\text{cons}}$, `STABLE_FOCUS`/`FATIGUE_DROP`/`WARM_UP_LAG`, `ITERATIVE_REFINEMENT`/`TRIAL_AND_ERROR`, дельта `TRAINING/GRADED`) та `Sample Size Confidence Guard`.
       2. `mental-model.analyzer.ts`: кластеризація дистракторів за `misconceptionTag`, класифікація збоїв (`SYNTAX` / `EDGE_CASE` / `CONCEPTUAL`), визначення стану вузлів (`CONSOLIDATED` / `FRAGILE` / `DISTORTED` / `UNFORMED`) та 360° тріангуляція.
@@ -267,5 +267,11 @@
     - *Фаза 2.2 (UI Міжкурсового портрета & Синергія з `SBC-313`):*
       1. Секція міжкурсового портрета студента в `apps/teacher` та `apps/student` (активується при $\ge 2$ курсах).
       2. Інтеграція `CohortItemAnalyzer` («Детектор параграфів підручника» + індекс дискримінації $D$) із лінтером курсів `SBC-313` (`[BACKLOG-1]`) у `apps/admin` + E2E-тестування.
+- **Технічні інваріанти та запобіжники впровадження (`Zero-Regression Guardrails`, `SBC-445`):**
+  1. *Контекст спроби у `BktHistory`:* у `packages/database/prisma/schema.prisma` обов'язково додати поля `integrityMode PracticeIntegrityMode @default(TRAINING)`, `selectedOptionId String?` та `detectedMisconceptionTags String[] @default([])` (щоб не втрачати старі записи і коректно рахувати дистрактори та дельту `TRAINING/GRADED`).
+  2. *Фільтрація `ANNULLED` та скидань курсу (`SBC-276`):* агрегатор відкидає записи з `teacherReviewStatus = ANNULLED`, обмежує вибірку подіями після останнього `COURSE_BKT_RESET` у `StudentActivityLog` і тригерить перерахунок снепшота при анулюванні або скиданні.
+  3. *BullMQ debounce & graceful fallback:* черга `diagnosis-post-process` використовує затримку `5–10 с` із дедуплікацією за `jobId = diagnosis:${studentId}:${courseId}` проти шторму запитів; якщо снепшота ще немає або Redis недоступний — спрацьовує детермінований fallback-розрахунок.
+  4. *Плавна деградація без метаданих:* якщо у старих тестах не заповнені `misconceptionTag` чи `studyUnitUrl`, діагностика не падає й продовжує працювати по `topic`/`subConcept` і `difficulty`.
+  5. *Контрастність та `M-FSD`:* усі діагностичні UI-компоненти в `packages/ui/src/shared/ui/` будуються виключно на `--sbc-*` токенах без рамок-матрьошок (`SBC-434` / `SBC-315`).
 
 
