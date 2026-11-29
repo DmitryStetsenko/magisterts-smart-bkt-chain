@@ -273,5 +273,6 @@
   3. *BullMQ debounce & graceful fallback:* черга `diagnosis-post-process` використовує затримку `5–10 с` із дедуплікацією за `jobId = diagnosis:${studentId}:${courseId}` проти шторму запитів; якщо снепшота ще немає або Redis недоступний — спрацьовує детермінований fallback-розрахунок.
   4. *Плавна деградація без метаданих:* якщо у старих тестах не заповнені `misconceptionTag` чи `studyUnitUrl`, діагностика не падає й продовжує працювати по `topic`/`subConcept` і `difficulty`.
   5. *Контрастність та `M-FSD`:* усі діагностичні UI-компоненти в `packages/ui/src/shared/ui/` будуються виключно на `--sbc-*` токенах без рамок-матрьошок (`SBC-434` / `SBC-315`).
+  6. *Політика скидання прогресу (`Progress Reset Semantics`):* при `reset-skill` додатково видаляти `TelemetrySession` цієї навички, а при будь-якому `reset` обов'язково очищувати/перераховувати `StudentDiagnosisSnapshot` (та ставити перерахунок `CROSS_COURSE` у BullMQ). Реалізувати два режими: `remediation` за замовчуванням (перед `deleteMany` записує компактний знімок `archiveBeforeReset` у `StudentActivityLog.payload`, без нової таблиці, для відстеження ефекту повернення в `apps/study` на таймлайні еволюції) та `?mode=hard` (стерильне очищення включно з архівом для демо та E2E).
 
 

@@ -120,6 +120,49 @@
           ]
         },
         {
+          "title": "0.1.7.129 Протокол скидання прогресу (`Progress Reset Semantics`) у зв'язці з пост-обробкою та портретом (`SBC-446`)",
+          "level": 3,
+          "paragraphs": [],
+          "code_blocks": [],
+          "items": [
+            {
+              "type": "text",
+              "raw_text": "**Задача:** [`SBC-446`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/docs/tasks/registry.md) (`[BACKLOG-13]`).",
+              "subitems": []
+            },
+            {
+              "type": "text",
+              "raw_text": "**Оновлені документи:** [`docs/brainstorm/24_cognitive_diagnosis_post_processing_and_competency_passport.md`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/docs/brainstorm/24_cognitive_diagnosis_post_processing_and_competency_passport.md) (розділ 10), [`docs/concepts/05_thinking_profile_and_mental_model.md`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/docs/concepts/05_thinking_profile_and_mental_model.md) (розділ 10), [`docs/backlog/README.md`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/docs/backlog/README.md) (Правило 6).",
+              "subitems": []
+            },
+            {
+              "type": "text",
+              "raw_text": "**Зміст архітектурного рішення:**",
+              "subitems": []
+            },
+            {
+              "type": "text",
+              "raw_text": "Виявлено в `bkt.controller.ts`, що `reset-skill` та `reset/:studentId` виконують фізичне видалення `Submission`, `BktHistory`, `BktState`, причому `reset-skill` залишає сирітські `TelemetrySession`.",
+              "subitems": []
+            },
+            {
+              "type": "text",
+              "raw_text": "Закріплено синхронне очищення/перерахунок `StudentDiagnosisSnapshot` (та фоновий перерахунок `CROSS_COURSE` у BullMQ) + очищення `TelemetrySession` у `reset-skill`.",
+              "subitems": []
+            },
+            {
+              "type": "text",
+              "raw_text": "Зафіксовано два режими: `remediation` за замовчуванням (перед `deleteMany` пише компактний знімок `archiveBeforeReset` у `StudentActivityLog.payload` без створення нової таблиці БД — для збереження доказів перепроходження *Round #1 $\\rightarrow$ Study $\\rightarrow$ Round #2*) та `?mode=hard` (стерильне видалення для Demo й E2E-тестів).",
+              "subitems": []
+            },
+            {
+              "type": "text",
+              "raw_text": "---",
+              "subitems": []
+            }
+          ]
+        },
+        {
           "title": "0.1.7.128 Аудит внутрішніх ризиків монорепозиторію та технічні запобіжники `CONCEPT-05` (`SBC-445`)",
           "level": 3,
           "paragraphs": [],

@@ -243,7 +243,8 @@
 | **SBC-442** | `Docs` | `BKT` | upgrade CONCEPT-05 with modality-adaptive matrix and 3-tier session-module-course hierarchy | 2026-11-29 | `4a19d6d` |
 | **SBC-443** | `Docs` | `BKT` | expand CONCEPT-05 to 4-tier architecture with single-course visualization and cross-course portfolio | 2026-11-29 | `e393d4c` |
 | **SBC-444** | `Task` | `BKT` | detail phased micro-step implementation plan for CONCEPT-05 and CONCEPT-04 in product backlog | 2026-11-29 | `f58ac18` |
-| **SBC-445** | `Docs` | `BKT` | document zero-regression technical guardrails for CONCEPT-05 in backlog and brainstorm 24 | 2026-11-29 | `pending` |
+| **SBC-445** | `Docs` | `BKT` | document zero-regression technical guardrails for CONCEPT-05 in backlog and brainstorm 24 | 2026-11-29 | `41e1cd4` |
+| **SBC-446** | `Docs` | `BKT` | specify progress reset semantics (remediation archive vs hard wipe) across brainstorm, CONCEPT-05 and backlog | 2026-11-29 | `pending` |
 
 ---
 

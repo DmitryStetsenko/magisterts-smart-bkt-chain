@@ -30,6 +30,16 @@
   5. *Build Next.js Documentation Site* (`npm run build:docs`) — збірка статичного експорту (`output: "export"`, `trailingSlash: true`, `basePath: "/magisterts-smart-bkt-chain"`).
   6. *Upload Artifact & Deploy Pages* (`actions/upload-pages-artifact@v3` + `actions/deploy-pages@v4`).
 
+### 0.1.7.129 Протокол скидання прогресу (`Progress Reset Semantics`) у зв'язці з пост-обробкою та портретом (`SBC-446`)
+- **Задача:** [`SBC-446`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/docs/tasks/registry.md) (`[BACKLOG-13]`).
+- **Оновлені документи:** [`docs/brainstorm/24_cognitive_diagnosis_post_processing_and_competency_passport.md`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/docs/brainstorm/24_cognitive_diagnosis_post_processing_and_competency_passport.md) (розділ 10), [`docs/concepts/05_thinking_profile_and_mental_model.md`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/docs/concepts/05_thinking_profile_and_mental_model.md) (розділ 10), [`docs/backlog/README.md`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/docs/backlog/README.md) (Правило 6).
+- **Зміст архітектурного рішення:**
+  1. Виявлено в `bkt.controller.ts`, що `reset-skill` та `reset/:studentId` виконують фізичне видалення `Submission`, `BktHistory`, `BktState`, причому `reset-skill` залишає сирітські `TelemetrySession`.
+  2. Закріплено синхронне очищення/перерахунок `StudentDiagnosisSnapshot` (та фоновий перерахунок `CROSS_COURSE` у BullMQ) + очищення `TelemetrySession` у `reset-skill`.
+  3. Зафіксовано два режими: `remediation` за замовчуванням (перед `deleteMany` пише компактний знімок `archiveBeforeReset` у `StudentActivityLog.payload` без створення нової таблиці БД — для збереження доказів перепроходження *Round #1 $\rightarrow$ Study $\rightarrow$ Round #2*) та `?mode=hard` (стерильне видалення для Demo й E2E-тестів).
+
+---
+
 ### 0.1.7.128 Аудит внутрішніх ризиків монорепозиторію та технічні запобіжники `CONCEPT-05` (`SBC-445`)
 - **Задача:** [`SBC-445`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/docs/tasks/registry.md) (`[BACKLOG-13]`).
 - **Оновлені документи:** [`docs/backlog/README.md`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/docs/backlog/README.md), [`docs/brainstorm/24_cognitive_diagnosis_post_processing_and_competency_passport.md`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/docs/brainstorm/24_cognitive_diagnosis_post_processing_and_competency_passport.md).

@@ -16,6 +16,20 @@
           "items": [
             {
               "type": "text",
+              "raw_text": "**Специфікація механізму скидання прогресу (`Reset Semantics`) для пост-обробки та портрета (`SBC-446`):**",
+              "subitems": []
+            },
+            {
+              "type": "text",
+              "raw_text": "Проведено аудит `reset-skill` і `reset/:studentId` у [`bkt.controller.ts`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/apps/api/src/adapters/inbound/http/bkt.controller.ts#L1076-L1240) та зафіксовано дворежимну модель скидання (`remediation` з архівом `archiveBeforeReset` у `StudentActivityLog.payload` vs стерильний `?mode=hard` для E2E/Demo, з прибиранням сирітських `TelemetrySession` та перерахунком `StudentDiagnosisSnapshot` / `CROSS_COURSE`):",
+              "subitems": [
+                "у [`docs/brainstorm/24`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/docs/brainstorm/24_cognitive_diagnosis_post_processing_and_competency_passport.md) (розділ 10: проблематика + 3 правила рішення),",
+                "у [`05_thinking_profile_and_mental_model.md`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/docs/concepts/05_thinking_profile_and_mental_model.md) (розділ 10: специфікація поведінки механізму скидання),",
+                "у [`docs/backlog/README.md`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/docs/backlog/README.md) (`[BACKLOG-13]`, Правило 6 у `Zero-Regression Guardrails`)."
+              ]
+            },
+            {
+              "type": "text",
               "raw_text": "**Аудит внутрішніх ризиків та технічні запобіжники впровадження `CONCEPT-05` (`SBC-445`):**",
               "subitems": []
             },

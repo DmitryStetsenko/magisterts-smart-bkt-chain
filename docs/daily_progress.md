@@ -5,6 +5,11 @@
 ## 📅 29 листопада 2026 року
 
 ### ✅ Що зроблено за день:
+- **Специфікація механізму скидання прогресу (`Reset Semantics`) для пост-обробки та портрета (`SBC-446`):**
+  - Проведено аудит `reset-skill` і `reset/:studentId` у [`bkt.controller.ts`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/apps/api/src/adapters/inbound/http/bkt.controller.ts#L1076-L1240) та зафіксовано дворежимну модель скидання (`remediation` з архівом `archiveBeforeReset` у `StudentActivityLog.payload` vs стерильний `?mode=hard` для E2E/Demo, з прибиранням сирітських `TelemetrySession` та перерахунком `StudentDiagnosisSnapshot` / `CROSS_COURSE`):
+    - у [`docs/brainstorm/24`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/docs/brainstorm/24_cognitive_diagnosis_post_processing_and_competency_passport.md) (розділ 10: проблематика + 3 правила рішення),
+    - у [`05_thinking_profile_and_mental_model.md`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/docs/concepts/05_thinking_profile_and_mental_model.md) (розділ 10: специфікація поведінки механізму скидання),
+    - у [`docs/backlog/README.md`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/docs/backlog/README.md) (`[BACKLOG-13]`, Правило 6 у `Zero-Regression Guardrails`).
 - **Аудит внутрішніх ризиків та технічні запобіжники впровадження `CONCEPT-05` (`SBC-445`):**
   - Проведено аудит [`packages/database/prisma/schema.prisma`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/packages/database/prisma/schema.prisma) та [`evaluation-queue.module.ts`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/apps/api/src/adapters/outbound/queue/evaluation-queue.module.ts).
   - Зафіксовано 6 технічних інваріантів (`Zero-Regression Guardrails`) у [`docs/backlog/README.md`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/docs/backlog/README.md) (`[BACKLOG-13]`) і [`docs/brainstorm/24_cognitive_diagnosis_post_processing_and_competency_passport.md`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/docs/brainstorm/24_cognitive_diagnosis_post_processing_and_competency_passport.md) (розділ 9): розширення `BktHistory` (`integrityMode`, `selectedOptionId`, `detectedMisconceptionTags`), фільтрація `ANNULLED` та спроб до `COURSE_BKT_RESET`, BullMQ debounce/deduplication (`jobId`), graceful degradation без `misconceptionTag`, сумісність зі Світлою темою (`--sbc-*`) та єдиний шлях `packages/database/prisma/schema.prisma`.

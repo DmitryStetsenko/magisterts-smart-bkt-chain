@@ -253,3 +253,24 @@ flowchart LR
 6. **Єдина канонічна Prisma-схема:**
    - Усі зміни БД вносяться виключно в [`packages/database/prisma/schema.prisma`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/packages/database/prisma/schema.prisma) (без створення локальних дублікатів у `apps/api/prisma`).
 
+---
+
+## 🔄 10. Проблематика Скидання Прогресу (`Reset`) та Гібридна Модель Збереження Сліду Ремедіації
+
+Під час аналізу [`bkt.controller.ts`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/apps/api/src/adapters/inbound/http/bkt.controller.ts#L1076-L1240) виявлено критичну взаємодію між існуючим механізмом скидання стану студента та новою підсистемою пост-обробки:
+
+### 10.1. Суть проблеми
+У поточній реалізації обидва сценарії скидання (`POST /bkt/reset-skill` та `POST /bkt/reset/:studentId?courseSlug=...`) виконують **фізичне видалення (`deleteMany`)** таблиць `Submission`, `BktHistory` і `BktState` (а курсовий скидання також очищує `TelemetrySession`), залишаючи лише подію `STUDENT_SKILL_RESET` або `TEACHER_MODULE_REVOKED` у незмінному аудит-лозі [`StudentActivityLog`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/packages/database/prisma/schema.prisma#L389-L408).
+
+Це породжує два ризики:
+1. **Технічний розсинхрон («завислий кеш» та сирітські сесії):** якщо під час скидання не очищувати кеш пост-обробки (`StudentDiagnosisSnapshot`), у викладача й учня відображатиметься старий діагностичний портрет при обнуленому BKT ($P(L_n) = 0.1$). Окрім того, `reset-skill` наразі залишає `TelemetrySession` без відповідних `BktHistory`.
+2. **Концептуальна втрата історії ремедіації:** коли учень натискає «Скинути навичку й повернутися до теорії» (`SELF_REMEDIATION_TO_THEORY`), а згодом перепроходить її успішно — фізичне видалення `BktHistory` стирає доказ того, що перша ітерація завершилася прогалиною, а після повернення до `apps/study` відбулося якісне виправлення ментальної моделі.
+
+### 10.2. Запропонована гібридна архітектура з 3 правил (без нових таблиць БД)
+1. **Чесне обнулення поточної карти (`SESSION` / `MODULE` / `COURSE`):** при будь-якому скиданні кеш `StudentDiagnosisSnapshot` для скинутих сутностей видаляється/перераховується, `TelemetrySession` у `reset-skill` теж чиститься, а для `CROSS_COURSE` ставиться фоновий перерахунок у BullMQ. Поточна карта завжди на 100% відповідає актуальному стану $P(L_n)$.
+2. **Легковагий архів раунду у `StudentActivityLog.payload` (`archiveBeforeReset`):** без створення нової таблиці БД — перед `deleteMany` у `payload` подій `STUDENT_SKILL_RESET` та `TEACHER_MODULE_REVOKED` зберігається компактне зведення стану на момент скидання (`pMastery`, `attemptsCount`, `dominantMisconceptions`, `knowingVsDoingGap`). Це дає змогу на таймлайні еволюції та в науковому експерименті бачити ланцюг *«Раунд #1 (`DISTORTED`) $\rightarrow$ Ремедіація у `apps/study` $\rightarrow$ Раунд #2 (`CONSOLIDATED`)»*.
+3. **Два чіткі режими через `?mode=remediation | hard`:**
+   - `remediation` *(за замовчуванням для навчання/перездач)*: обнуляє поточні таблиці BKT та снепшоти, зберігаючи архівний маркер раунду в `StudentActivityLog`.
+   - `hard` *(для Demo та Playwright E2E-тестів)*: виконує повне стерильне очищення включно з архівними маркерами `StudentActivityLog` по курсу/учню.
+
+
