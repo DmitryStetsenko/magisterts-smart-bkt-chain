@@ -7,6 +7,7 @@ import { ThinkingProfileMatrix } from './ThinkingProfileMatrix';
 import { MentalModelDagMap } from './MentalModelDagMap';
 import { DominoChainAlert } from './DominoChainAlert';
 import { ModuleEvolutionChart } from './ModuleEvolutionChart';
+import { CrossCoursePortfolioSection } from './CrossCoursePortfolioPanel';
 
 export interface StudentMentalModelPanelProps {
   report: StudentMentalModelReportDto | null;
@@ -22,6 +23,7 @@ export interface StudentMentalModelPanelProps {
 const SCOPE_OPTIONS: Array<{ value: DiagnosisScope; label: string }> = [
   { value: 'COURSE', label: 'Весь курс' },
   { value: 'SESSION', label: 'Остання сесія' },
+  { value: 'CROSS_COURSE', label: 'Міжкурсовий портрет' },
 ];
 
 /**
@@ -134,6 +136,12 @@ export const StudentMentalModelPanel: React.FC<StudentMentalModelPanelProps> = (
             profile={report.thinkingProfile}
             variant={variant}
           />
+
+          {report.crossCourseSignature && (
+            <CrossCoursePortfolioSection
+              signature={report.crossCourseSignature}
+            />
+          )}
 
           <MentalModelDagMap
             nodes={report.mentalModelNodes}
