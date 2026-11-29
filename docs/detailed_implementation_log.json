@@ -120,6 +120,49 @@
           ]
         },
         {
+          "title": "0.1.7.125 Розширення `CONCEPT-05`: Модальна гнучкість та трирівнева піраміда пост-обробки `Сесія → Модуль → Весь курс` (`SBC-442`)",
+          "level": 3,
+          "paragraphs": [],
+          "code_blocks": [],
+          "items": [
+            {
+              "type": "text",
+              "raw_text": "**Задача:** [`SBC-442`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/docs/tasks/registry.md) (розвиток `SBC-441` / `[BACKLOG-13]`).",
+              "subitems": []
+            },
+            {
+              "type": "text",
+              "raw_text": "**Оновлений документ:** [`docs/concepts/05_thinking_profile_and_mental_model.md`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/docs/concepts/05_thinking_profile_and_mental_model.md).",
+              "subitems": []
+            },
+            {
+              "type": "text",
+              "raw_text": "**Ключові доопрацювання специфікації:**",
+              "subitems": []
+            },
+            {
+              "type": "text",
+              "raw_text": "**Ієрархічна архітектура `Map-Reduce` (`SESSION | MODULE | COURSE`):** усунуто ризик перевантаження LLM та БД при аналізі великих курсів — рівень курсу агрегує готові стислі вектори модулів замість 500+ сирих спроб.",
+              "subitems": []
+            },
+            {
+              "type": "text",
+              "raw_text": "**Матриця незалежності від окремих модальностей (`ModalityCoverageDto`):** зафіксовано чіткий контракт роботи пост-обробки окремо на `CHOICE only` (дистрактори + $K_{\\text{cons}}$ + крива сесії), `CODE only` (збої VM + `RUN_CODE`), `TEXT_ESSAY only` (концептуальна аргументація), `CHOICE + CODE` та повному міксі без вимоги обов'язковості есе.",
+              "subitems": []
+            },
+            {
+              "type": "text",
+              "raw_text": "**Макро-інсайти модуля та всього курсу:** 360° тріангуляція (`Recognition × Execution × Articulation`) для виявлення ілюзії компетентності, крос-модульний пошук першопричини вздовж графу передумов (`PrerequisiteDominoChainDto` / `Origin Gap`) та траєкторія еволюції учня по курсу (`CourseEvolutionTrajectoryDto`: зближення *Knowing/Doing*, зростання автономності `GRADED/TRAINING`, автоматизація синтаксису).",
+              "subitems": []
+            },
+            {
+              "type": "text",
+              "raw_text": "---",
+              "subitems": []
+            }
+          ]
+        },
+        {
           "title": "0.1.7.124 Концепція `CONCEPT-05`: «Профіль мислення та ментальна модель учня» на основі пост-обробки відповідей (`SBC-441`)",
           "level": 3,
           "paragraphs": [],

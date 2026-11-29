@@ -9,7 +9,7 @@
 
 | ID | Jira Key | Пріоритет | Статус | Цільовий компонент / модуль | Короткий опис задачі |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **`[BACKLOG-13]`** | `SBC-441` | 🟠 **P2 (High)** | `PROPOSED` | `apps/api`, `packages/types`, `apps/teacher`, `apps/student` | **Пост-обробка відповідей: 6-вісний «Профіль мислення» ($P_{\text{decl}}/P_{\text{proc}}$, $K_{\text{cons}}$, крива втоми/розкачки, стратегія корекції, автономність) + «Ментальна модель» (`CONSOLIDATED/FRAGILE/DISTORTED/UNFORMED`) + `Sample Size Confidence Guard` (`CONCEPT-05`)** |
+| **`[BACKLOG-13]`** | `SBC-441` | 🟠 **P2 (High)** | `PROPOSED` | `apps/api`, `packages/types`, `apps/teacher`, `apps/student` | **Ієрархічна пост-обробка (`Сесія -> Модуль -> Курс`): 6-вісний «Профіль мислення» ($K_{\text{cons}}$, крива втоми/розкачки, еволюція в часі) + «Ментальна модель» (360° тріангуляція, «Ефект доміно» за DAG) + адаптивність до будь-якої модальності (`CONCEPT-05`, `SBC-442`)** |
 | **`[BACKLOG-12]`** | `SBC-439` | 🟠 **P2 (High)** | `PROPOSED` | `apps/api`, `packages/types`, `packages/ui`, `apps/*` | **Асинхронний контур Когнітивної Діагностики Пост-Фактум (CDM/MMLA): Матриця «Знаю vs Вмію», Профіль Блума, Root Cause Misconception Graph, 3-шаровий «Цифровий паспорт компетентностей», Профіль втоми та Когортний аудит контенту (див. `docs/brainstorm/24`)** |
 | **`[BACKLOG-11]`** | `SBC-434` | ⚪ **P1 (Critical)** | `DONE` | `packages/ui`, `apps/study`, `apps/student`, `apps/teacher`, `apps/admin` | **Повний аудит і адаптація контрастності Світлої Теми (WCAG AA/AAA): усунення нечитабельних `text-white`, світлих акцентів `text-*-200/300/400/500`, темних `bg-*-950/*` та перемикання Monaco** |
 | **`[BACKLOG-10]`** | `SBC-315` | ⚪ **P1 (Critical)** | `DONE` | `packages/ui`, `apps/*` | **Канонічний `M-FSD` Shared UI-Kit (`Button`, `Modal`, `ConfirmModal`, `Badge`, `Tooltip`, `DropdownSelect`) у `@sbc/ui`, міграція всіх порталів та повна декомпозиція view-монолітів у `views/` і `widgets/`** |
@@ -231,14 +231,14 @@
   4. **Профіль втоми (`FatigueProfiler`) та Когортний аудит контенту:** відстеження динаміки $P(S)$ у межах сесії, «Детектор параграфів підручника» та індекс дискримінації $D$ завдань у синергії з `SBC-313` (`[BACKLOG-1]`).
   5. **Верифікація авторства без стилометрії:** аналіз послідовності прогонів коду (`Code Execution Diff Evolution`) та точкові 10-сек `Post-Submit Micro-Probes` виключно для `Test-Out` (`SBC-311`) або аномалій у `GRADED`.
 
-### 🧩 [BACKLOG-13] (SBC-441) Пост-обробка відповідей: 6-вісний «Профіль мислення» та «Ментальна модель учня» (`CONCEPT-05`)
+### 🧩 [BACKLOG-13] (SBC-441, SBC-442) Ієрархічна пост-обробка відповідей: 6-вісний «Профіль мислення» та «Ментальна модель учня» (`CONCEPT-05`)
 - **Пріоритет:** 🟠 **Пріоритет №2 (High)**
 - **Статус:** `PROPOSED` (специфікація [`05_thinking_profile_and_mental_model.md`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/docs/concepts/05_thinking_profile_and_mental_model.md))
 - **Цільові пакети та застосунки:** `packages/types`, `apps/api/src/domain/diagnosis/`, `apps/teacher`, `apps/student`, `apps/study`.
 - **Ключовий задум:**
-  Асинхронна реконструкція двох вимірів за підсумками завершеної сесії / тесту:
+  Ієрархічна асинхронна реконструкція за пірамідою **`Сесія -> Модуль -> Весь курс`** (`Map-Reduce`), незалежна від окремого типу завдань (`ModalityCoverageDto` — працює на тестах only, коді only, есе only та повному міксі):
   1. **Профіль мислення (6 осей):** $P_{\text{decl}}$ vs $P_{\text{proc}}$, індекс узгодженості $K_{\text{cons}}$ (`Pass_Hard && Fail_Easy`), темпоральна динаміка (`STABLE_FOCUS` / `FATIGUE_DROP` / `WARM_UP_LAG`), стратегія відновлення після помилок (`ITERATIVE_REFINEMENT` vs `TRIAL_AND_ERROR`), дельта автономності `TRAINING` vs `GRADED` та адаптивна підказка стилю.
-  2. **Ментальна модель (4 стани вузлів):** `CONSOLIDATED`, `FRAGILE`, `DISTORTED` (кластеризація дистракторів за `misconceptionTag`), `UNFORMED` + розділення збоїв на `SYNTAX` / `EDGE_CASE` / `CONCEPTUAL` та опціональний гібридний LLM batch-аналіз пакету помилок.
+  2. **Ментальна модель & Макро-інсайти:** 4 стани вузлів (`CONSOLIDATED`, `FRAGILE`, `DISTORTED`, `UNFORMED`), **360° тріангуляція** на рівні модуля (`Recognition × Execution × Articulation`), **крос-модульний «Ефект доміно»** по графу знань (`Origin Gap`), **крива еволюції учня по курсу** (`CourseEvolutionTrajectoryDto`) та опціональний гібридний LLM batch-аналіз поверх модульних векторів.
   3. **Захист достовірності:** шкала `Sample Size Confidence Guard` ($N < 5 \rightarrow \text{INSUFFICIENT\_DATA}$, $5 \le N < 10 \rightarrow \text{PRELIMINARY\_SIGNAL}$, $N \ge 10 \rightarrow \text{CONFIDENT\_PROFILE}$).
 
 

@@ -30,6 +30,16 @@
   5. *Build Next.js Documentation Site* (`npm run build:docs`) — збірка статичного експорту (`output: "export"`, `trailingSlash: true`, `basePath: "/magisterts-smart-bkt-chain"`).
   6. *Upload Artifact & Deploy Pages* (`actions/upload-pages-artifact@v3` + `actions/deploy-pages@v4`).
 
+### 0.1.7.125 Розширення `CONCEPT-05`: Модальна гнучкість та трирівнева піраміда пост-обробки `Сесія → Модуль → Весь курс` (`SBC-442`)
+- **Задача:** [`SBC-442`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/docs/tasks/registry.md) (розвиток `SBC-441` / `[BACKLOG-13]`).
+- **Оновлений документ:** [`docs/concepts/05_thinking_profile_and_mental_model.md`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/docs/concepts/05_thinking_profile_and_mental_model.md).
+- **Ключові доопрацювання специфікації:**
+  1. **Ієрархічна архітектура `Map-Reduce` (`SESSION | MODULE | COURSE`):** усунуто ризик перевантаження LLM та БД при аналізі великих курсів — рівень курсу агрегує готові стислі вектори модулів замість 500+ сирих спроб.
+  2. **Матриця незалежності від окремих модальностей (`ModalityCoverageDto`):** зафіксовано чіткий контракт роботи пост-обробки окремо на `CHOICE only` (дистрактори + $K_{\text{cons}}$ + крива сесії), `CODE only` (збої VM + `RUN_CODE`), `TEXT_ESSAY only` (концептуальна аргументація), `CHOICE + CODE` та повному міксі без вимоги обов'язковості есе.
+  3. **Макро-інсайти модуля та всього курсу:** 360° тріангуляція (`Recognition × Execution × Articulation`) для виявлення ілюзії компетентності, крос-модульний пошук першопричини вздовж графу передумов (`PrerequisiteDominoChainDto` / `Origin Gap`) та траєкторія еволюції учня по курсу (`CourseEvolutionTrajectoryDto`: зближення *Knowing/Doing*, зростання автономності `GRADED/TRAINING`, автоматизація синтаксису).
+
+---
+
 ### 0.1.7.124 Концепція `CONCEPT-05`: «Профіль мислення та ментальна модель учня» на основі пост-обробки відповідей (`SBC-441`)
 - **Задача:** [`SBC-441`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/docs/tasks/registry.md) (`[BACKLOG-13]`).
 - **Специфікація:** [`docs/concepts/05_thinking_profile_and_mental_model.md`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/docs/concepts/05_thinking_profile_and_mental_model.md) (додано до [`docs/concepts/README.md`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/docs/concepts/README.md)).
