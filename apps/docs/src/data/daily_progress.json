@@ -16,6 +16,21 @@
           "items": [
             {
               "type": "text",
+              "raw_text": "**Розширення `CONCEPT-05` до 4-рівневої архітектури та специфікації візуалізації (`SBC-443`):**",
+              "subitems": []
+            },
+            {
+              "type": "text",
+              "raw_text": "Перероблено [`05_thinking_profile_and_mental_model.md`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/docs/concepts/05_thinking_profile_and_mental_model.md): додано детальну специфікацію **Етапу 1 (Візуальна карта студента в межах 1 курсу)** — 4 блоки за стандартом `M-FSD` (Профіль мислення, Семантична карта станів вузлів DAG, Підсвічений «Ланцюг доміно», Таймлайн еволюції) з розведенням UI для `apps/teacher` та `apps/student`.",
+              "subitems": []
+            },
+            {
+              "type": "text",
+              "raw_text": "Додано **Рівень 4 — Міжкурсовий портрет (`CROSS_COURSE` / Етап 2)** поверх звітів 2+ курсів: `CrossCourseCognitiveSignatureDto` (відокремлення предмета від когнітивного почерку, `Meta-Learning Transfer`, мапа сильних модальностей і механізм старіння даних `Time Decay` $\\exp(-\\lambda \\Delta t)$).",
+              "subitems": []
+            },
+            {
+              "type": "text",
               "raw_text": "**Оновлення концепції `CONCEPT-05` до ієрархічної та модально-незалежної архітектури (`SBC-442`):**",
               "subitems": []
             },

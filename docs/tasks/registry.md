@@ -240,7 +240,8 @@
 | **SBC-439** | `Task` | `BKT` | conceptualize non-blocking cognitive diagnosis post-processing, competency passport and cohort content audit | 2026-11-29 | `0e3634d` |
 | **SBC-440** | `Docs` | `BKT` | establish platform concepts registry and adopt pragmatic CONCEPT-04 cognitive diagnosis specification | 2026-11-29 | `f71f67e` |
 | **SBC-441** | `Story` | `BKT` | define CONCEPT-05 post-session thinking profile and student mental model reconstruction specification | 2026-11-29 | `5bba425` |
-| **SBC-442** | `Docs` | `BKT` | upgrade CONCEPT-05 with modality-adaptive matrix and 3-tier session-module-course hierarchy | 2026-11-29 | `pending` |
+| **SBC-442** | `Docs` | `BKT` | upgrade CONCEPT-05 with modality-adaptive matrix and 3-tier session-module-course hierarchy | 2026-11-29 | `4a19d6d` |
+| **SBC-443** | `Docs` | `BKT` | expand CONCEPT-05 to 4-tier architecture with single-course visualization and cross-course portfolio | 2026-11-29 | `pending` |
 
 ---
 

@@ -30,6 +30,15 @@
   5. *Build Next.js Documentation Site* (`npm run build:docs`) — збірка статичного експорту (`output: "export"`, `trailingSlash: true`, `basePath: "/magisterts-smart-bkt-chain"`).
   6. *Upload Artifact & Deploy Pages* (`actions/upload-pages-artifact@v3` + `actions/deploy-pages@v4`).
 
+### 0.1.7.126 Фіналізація 4-рівневої концепції `CONCEPT-05`: Візуальна карта курсу (Етап 1) та Міжкурсовий портрет студента (Етап 2) (`SBC-443`)
+- **Задача:** [`SBC-443`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/docs/tasks/registry.md) (`[BACKLOG-13]`).
+- **Оновлений документ:** [`docs/concepts/05_thinking_profile_and_mental_model.md`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/docs/concepts/05_thinking_profile_and_mental_model.md).
+- **Архітектурні доповнення:**
+  1. **Етап 1 — Візуалізація в рамках одного курсу (`M-FSD` / `@sbc/ui`):** 4-блоковий інтерфейс карти студента (двовісний профіль *Knowing vs Doing* + гістограма Старт/Середина/Фініш, кольорово-семантична карта вузлів DAG `CONSOLIDATED`/`FRAGILE`/`DISTORTED`/`UNFORMED`, підсвітка ланцюга доміно з кнопкою в `apps/study` та таймлайн еволюції) із розділенням ролей `apps/teacher` та `apps/student`.
+  2. **Етап 2 — Рівень 4 `CROSS_COURSE` (`CrossCourseCognitiveSignatureDto`):** надпредметний портрет поверх збережених карт різних курсів — відокремлення специфіки дисципліни від індивідуального ритму мислення, вимірювання `Meta-Learning Transfer`, мапа сильних модальностей (`ALGORITHMIC_PRACTICAL` / `CONCEPTUAL_ANALYTICAL` / `VERBAL_REASONING`) та експоненційний `Time Decay` ($\exp(-\lambda \Delta t)$) для захисту зростаючого студента від застарілих помилок.
+
+---
+
 ### 0.1.7.125 Розширення `CONCEPT-05`: Модальна гнучкість та трирівнева піраміда пост-обробки `Сесія → Модуль → Весь курс` (`SBC-442`)
 - **Задача:** [`SBC-442`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/docs/tasks/registry.md) (розвиток `SBC-441` / `[BACKLOG-13]`).
 - **Оновлений документ:** [`docs/concepts/05_thinking_profile_and_mental_model.md`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/docs/concepts/05_thinking_profile_and_mental_model.md).
