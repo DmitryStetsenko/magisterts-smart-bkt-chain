@@ -31,15 +31,15 @@ const CONFIDENCE_META: Record<
   INSUFFICIENT_DATA: {
     label: 'Мало даних (N < 5)',
     toneClass:
-      'text-[var(--sbc-text-muted,#909090)] bg-[var(--sbc-bg-subtle,#262626)]',
+      'text-[var(--sbc-text-muted,#909090)] bg-[var(--sbc-bg-subtle,#262626)] border border-[var(--sbc-border-subtle,#2b2b2b)]',
   },
   PRELIMINARY_SIGNAL: {
     label: 'Попередній сигнал',
-    toneClass: 'text-amber-700 dark:text-amber-300 bg-amber-500/10',
+    toneClass: 'text-amber-300 bg-amber-950/40 border border-amber-500/30',
   },
   CONFIDENT_PROFILE: {
     label: 'Надійний профіль',
-    toneClass: 'text-emerald-700 dark:text-emerald-300 bg-emerald-500/10',
+    toneClass: 'text-emerald-300 bg-emerald-950/40 border border-emerald-500/30',
   },
 };
 
@@ -205,19 +205,19 @@ export const ThinkingProfileMatrix: React.FC<ThinkingProfileMatrixProps> = ({
           {/* Глибина за Блумом */}
           {profile.bloomDepth && (
             <div className="pt-1 grid grid-cols-3 gap-2 text-[11px]">
-              <div className="py-1.5 px-2 rounded bg-[var(--sbc-bg-subtle,#262626)]">
+              <div className="py-1.5 px-2 rounded bg-[var(--sbc-bg-surface,#1f1f1f)] border border-[var(--sbc-border-subtle,#2b2b2b)]">
                 <div className="text-[var(--sbc-text-tertiary,#6e6e6e)]">Easy</div>
                 <div className="font-mono font-semibold text-[var(--sbc-text-primary,#cccccc)]">
                   {toPct(profile.bloomDepth.rememberUnderstand)}
                 </div>
               </div>
-              <div className="py-1.5 px-2 rounded bg-[var(--sbc-bg-subtle,#262626)]">
+              <div className="py-1.5 px-2 rounded bg-[var(--sbc-bg-surface,#1f1f1f)] border border-[var(--sbc-border-subtle,#2b2b2b)]">
                 <div className="text-[var(--sbc-text-tertiary,#6e6e6e)]">Medium</div>
                 <div className="font-mono font-semibold text-[var(--sbc-text-primary,#cccccc)]">
                   {toPct(profile.bloomDepth.apply)}
                 </div>
               </div>
-              <div className="py-1.5 px-2 rounded bg-[var(--sbc-bg-subtle,#262626)]">
+              <div className="py-1.5 px-2 rounded bg-[var(--sbc-bg-surface,#1f1f1f)] border border-[var(--sbc-border-subtle,#2b2b2b)]">
                 <div className="text-[var(--sbc-text-tertiary,#6e6e6e)]">Hard</div>
                 <div className="font-mono font-semibold text-[var(--sbc-text-primary,#cccccc)]">
                   {toPct(profile.bloomDepth.analyzeEvaluate)}
@@ -240,7 +240,7 @@ export const ThinkingProfileMatrix: React.FC<ThinkingProfileMatrixProps> = ({
           </div>
 
           {/* 3-стовпчикова міні-гістограма */}
-          <div className="flex items-end gap-3 h-14 px-3 py-2 rounded-lg bg-[var(--sbc-bg-subtle,#262626)]">
+          <div className="flex items-end gap-3 h-14 px-3 py-2 rounded-lg bg-[var(--sbc-bg-surface,#1f1f1f)] border border-[var(--sbc-border-subtle,#2b2b2b)]">
             {(['Старт', 'Середина', 'Фініш'] as const).map((label, idx) => (
               <div key={label} className="flex-1 flex flex-col items-center gap-1 h-full justify-end">
                 <div className="w-full max-w-[36px] flex-1 flex items-end">
@@ -267,7 +267,7 @@ export const ThinkingProfileMatrix: React.FC<ThinkingProfileMatrixProps> = ({
 
           {/* Ключові індикатори процесу */}
           <div className="grid grid-cols-2 gap-2 text-[11px]">
-            <div className="py-1.5 px-2.5 rounded bg-[var(--sbc-bg-subtle,#262626)]">
+            <div className="py-1.5 px-2.5 rounded bg-[var(--sbc-bg-surface,#1f1f1f)] border border-[var(--sbc-border-subtle,#2b2b2b)]">
               <div className="text-[var(--sbc-text-tertiary,#6e6e6e)] flex items-center gap-1">
                 <ShieldCheck className="w-3 h-3" /> Узгодженість K
               </div>
@@ -276,7 +276,7 @@ export const ThinkingProfileMatrix: React.FC<ThinkingProfileMatrixProps> = ({
               </div>
             </div>
 
-            <div className="py-1.5 px-2.5 rounded bg-[var(--sbc-bg-subtle,#262626)]">
+            <div className="py-1.5 px-2.5 rounded bg-[var(--sbc-bg-surface,#1f1f1f)] border border-[var(--sbc-border-subtle,#2b2b2b)]">
               <div className="text-[var(--sbc-text-tertiary,#6e6e6e)] flex items-center gap-1">
                 <Zap className="w-3 h-3" /> Робота над помилками
               </div>
@@ -285,7 +285,7 @@ export const ThinkingProfileMatrix: React.FC<ThinkingProfileMatrixProps> = ({
               </div>
             </div>
 
-            <div className="py-1.5 px-2.5 rounded bg-[var(--sbc-bg-subtle,#262626)]">
+            <div className="py-1.5 px-2.5 rounded bg-[var(--sbc-bg-surface,#1f1f1f)] border border-[var(--sbc-border-subtle,#2b2b2b)]">
               <div className="text-[var(--sbc-text-tertiary,#6e6e6e)] flex items-center gap-1">
                 <Sparkles className="w-3 h-3" /> Темп взаємодії
               </div>
@@ -295,7 +295,7 @@ export const ThinkingProfileMatrix: React.FC<ThinkingProfileMatrixProps> = ({
             </div>
 
             {variant === 'teacher' && (
-              <div className="py-1.5 px-2.5 rounded bg-[var(--sbc-bg-subtle,#262626)]">
+              <div className="py-1.5 px-2.5 rounded bg-[var(--sbc-bg-surface,#1f1f1f)] border border-[var(--sbc-border-subtle,#2b2b2b)]">
                 <div className="text-[var(--sbc-text-tertiary,#6e6e6e)] flex items-center gap-1">
                   <TrendingDown className="w-3 h-3" /> Δ TRAINING / GRADED
                 </div>

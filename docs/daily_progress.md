@@ -5,6 +5,9 @@
 ## 📅 29 листопада 2026 року
 
 ### ✅ Що зроблено за день:
+- **Виправлення контрастності Світлої теми в діагностичних компонентах `@sbc/ui` (`SBC-452`, `EP-SH`):**
+  - Усунено проблему блідих жовто-салатових пігулок у Світлій темі (Tailwind v4 `dark:` спрацьовував за `prefers-color-scheme: dark` ОС і перекривав `light-theme.css`).
+  - У [`packages/ui/src/shared/ui/diagnosis/`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/packages/ui/src/shared/ui/diagnosis/index.ts) прибрано `dark:text-*-300`, використано стандартні класи (`text-*-300`, `bg-*-950/*`), які автоматично перетворюються через `light-theme.css` у WCAG AAA контрастні відтінки, та переведено картки вузлів і метрик на `--sbc-bg-surface` із `--sbc-border-subtle`; підтверджено збірками й E2E.
 - **Реалізація Фази 1.5 `[BACKLOG-13]` (`CONCEPT-05`): Інтеграція карти студента у `apps/teacher` & `apps/student` + Наскрізний E2E (`SBC-451`, `EP-ST` / `EP-TC`):**
   - Створено портальні віджети [`StudentMentalModelWidget.tsx`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/apps/teacher/src/widgets/student-mental-model/ui/StudentMentalModelWidget.tsx) у `apps/teacher` (4-та вкладка *«Ментальна модель»* у `StudentAnalyticsWorkspace`) та [`StudentMentalModelTabContent.tsx`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/apps/student/src/widgets/student-mental-model/ui/StudentMentalModelTabContent.tsx) у `apps/student` (рейковий таб *«Моя карта розуміння курсу»* у `StudentPracticeView`), з коректним редіректом лінків у `apps/study` через `resolveStudyUrl`.
   - У [`bkt.controller.ts`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/apps/api/src/adapters/inbound/http/bkt.controller.ts) підключено автоматичне фіксування `TaskExecutionSnapshot` при проходженні `CODE`-завдань (`SyntaxError` / `ReferenceError` / `TypeError` / `AssertionError`, кількість тестів).

@@ -65,7 +65,7 @@ export const ModuleEvolutionChart: React.FC<ModuleEvolutionChartProps> = ({
           return (
             <div
               key={m.moduleId}
-              className="px-3 py-2 rounded-lg bg-[var(--sbc-bg-subtle,#262626)]/70 space-y-1.5"
+              className="px-3 py-2 rounded-lg bg-[var(--sbc-bg-surface,#1f1f1f)] border border-[var(--sbc-border-subtle,#2b2b2b)] space-y-1.5"
             >
               <div className="flex items-center justify-between text-xs">
                 <span className="font-medium text-[var(--sbc-text-primary,#cccccc)]">
@@ -81,13 +81,13 @@ export const ModuleEvolutionChart: React.FC<ModuleEvolutionChartProps> = ({
               </div>
 
               <div className="grid grid-cols-2 gap-2">
-                <div className="h-1.5 rounded-full bg-[var(--sbc-bg-root,#181818)] overflow-hidden">
+                <div className="h-1.5 rounded-full bg-[var(--sbc-bg-subtle,#262626)] overflow-hidden">
                   <div
                     className="h-full bg-sky-500 rounded-full"
                     style={{ width: `${declPct ?? 0}%` }}
                   />
                 </div>
-                <div className="h-1.5 rounded-full bg-[var(--sbc-bg-root,#181818)] overflow-hidden">
+                <div className="h-1.5 rounded-full bg-[var(--sbc-bg-subtle,#262626)] overflow-hidden">
                   <div
                     className="h-full bg-emerald-500 rounded-full"
                     style={{ width: `${procPct ?? 0}%` }}

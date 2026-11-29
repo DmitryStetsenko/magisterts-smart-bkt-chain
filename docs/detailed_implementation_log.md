@@ -30,6 +30,16 @@
   5. *Build Next.js Documentation Site* (`npm run build:docs`) — збірка статичного експорту (`output: "export"`, `trailingSlash: true`, `basePath: "/magisterts-smart-bkt-chain"`).
   6. *Upload Artifact & Deploy Pages* (`actions/upload-pages-artifact@v3` + `actions/deploy-pages@v4`).
 
+### 0.1.7.135 Виправлення контрастності Світлої теми у компонентах Ментальної моделі `@sbc/ui` (`SBC-452`)
+- **Задача:** [`SBC-452`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/docs/tasks/registry.md) (`EP-SH`).
+- **Першопричина:** у Tailwind CSS v4 префікс `dark:` реагував на системну тему ОС (`prefers-color-scheme: dark`) замість класу `html.dark`, перекриваючи `light-theme.css` і перетворюючи пігулки `FRAGILE` / `CONSOLIDATED` / `DominoChainAlert` на світло-жовті та світло-м'ятні на білому тлі.
+- **Виправлення (`packages/ui/src/shared/ui/diagnosis/`):**
+  - Замінено `text-*-700 dark:text-*-300` і `bg-*-500/10` на семантичні `text-*-300`, `bg-*-950/*` та `border-*-500/*` (автоматичний мапінг `html:not(.dark)` у `light-theme.css`).
+  - Переведено картки вузлів (`MentalModelDagMap`), метрик (`ThinkingProfileMatrix`) і таймлайну (`ModuleEvolutionChart`) на `bg-[var(--sbc-bg-surface)]` із чіткою тонкою межею `border-[var(--sbc-border-subtle)]`.
+- **Верифікація:** `tsc --noEmit` (`@sbc/ui`), `next build` (`teacher`, `student`) та `e2e/mental-model-map.spec.ts` — passed.
+
+---
+
 ### 0.1.7.134 Фаза 1.5 `[BACKLOG-13]`: Повна інтеграція карти студента в `apps/teacher` і `apps/student`, `TaskExecutionSnapshot` та E2E верифікація (`SBC-451`)
 - **Задача:** [`SBC-451`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/docs/tasks/registry.md) (`[BACKLOG-13]` Етап 1 завершено, `EP-ST` / `EP-TC`).
 - **Реалізовані зміни:**

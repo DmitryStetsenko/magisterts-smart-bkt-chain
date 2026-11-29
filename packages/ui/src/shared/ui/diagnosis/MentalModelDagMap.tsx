@@ -36,21 +36,21 @@ const STATE_CONFIG: Record<
     label: 'CONSOLIDATED',
     studentLabel: 'Стійке володіння',
     dotClass: 'bg-emerald-500',
-    pillClass: 'text-emerald-700 dark:text-emerald-300 bg-emerald-500/10',
+    pillClass: 'text-emerald-300 bg-emerald-950/40 border border-emerald-500/30',
     Icon: CheckCircle2,
   },
   FRAGILE: {
     label: 'FRAGILE',
     studentLabel: 'Варто закріпити',
     dotClass: 'bg-amber-500',
-    pillClass: 'text-amber-700 dark:text-amber-300 bg-amber-500/10',
+    pillClass: 'text-amber-300 bg-amber-950/40 border border-amber-500/30',
     Icon: HelpCircle,
   },
   DISTORTED: {
     label: 'DISTORTED',
     studentLabel: 'Типова неточність',
     dotClass: 'bg-rose-500',
-    pillClass: 'text-rose-700 dark:text-rose-300 bg-rose-500/10',
+    pillClass: 'text-rose-300 bg-rose-950/40 border border-rose-500/30',
     Icon: AlertCircle,
   },
   UNFORMED: {
@@ -58,7 +58,7 @@ const STATE_CONFIG: Record<
     studentLabel: 'Ще формується',
     dotClass: 'bg-zinc-400',
     pillClass:
-      'text-[var(--sbc-text-muted,#909090)] bg-[var(--sbc-bg-subtle,#262626)]',
+      'text-[var(--sbc-text-muted,#909090)] bg-[var(--sbc-bg-subtle,#262626)] border border-[var(--sbc-border-subtle,#2b2b2b)]',
     Icon: CircleDashed,
   },
 };
@@ -130,10 +130,10 @@ export const MentalModelDagMap: React.FC<MentalModelDagMapProps> = ({
               onClick={() =>
                 setSelectedKey(isSelected ? null : node.conceptKey)
               }
-              className={`text-left px-3 py-2.5 rounded-lg transition-colors cursor-pointer ${
+              className={`text-left px-3 py-2.5 rounded-lg border transition-colors cursor-pointer ${
                 isSelected
-                  ? 'bg-[var(--sbc-bg-subtle,#262626)] ring-1 ring-indigo-500/50'
-                  : 'bg-[var(--sbc-bg-subtle,#262626)]/70 hover:bg-[var(--sbc-bg-subtle,#262626)]'
+                  ? 'bg-[var(--sbc-bg-surface,#1f1f1f)] border-indigo-500/60 ring-1 ring-indigo-500/40'
+                  : 'bg-[var(--sbc-bg-surface,#1f1f1f)] border-[var(--sbc-border-subtle,#2b2b2b)] hover:border-[var(--sbc-border-strong,#333333)]'
               }`}
             >
               <div className="flex items-start justify-between gap-2">
@@ -166,7 +166,7 @@ export const MentalModelDagMap: React.FC<MentalModelDagMapProps> = ({
 
       {/* Деталізація кластерів дистракторів/оман обраного вузла */}
       {selectedNode && (
-        <div className="px-3 py-2.5 rounded-lg bg-[var(--sbc-bg-subtle,#262626)] space-y-2 text-xs">
+        <div className="px-3 py-2.5 rounded-lg bg-[var(--sbc-bg-surface,#1f1f1f)] border border-[var(--sbc-border-subtle,#2b2b2b)] space-y-2 text-xs">
           <div className="flex items-center justify-between">
             <span className="font-semibold text-[var(--sbc-text-primary,#cccccc)]">
               {selectedNode.label}
@@ -186,7 +186,7 @@ export const MentalModelDagMap: React.FC<MentalModelDagMapProps> = ({
                 {selectedNode.misconceptionClusters.map((c) => (
                   <div
                     key={c.tag}
-                    className="inline-flex items-center gap-2 px-2 py-1 rounded bg-rose-500/10 text-rose-700 dark:text-rose-300 text-[11px]"
+                    className="inline-flex items-center gap-2 px-2 py-1 rounded bg-rose-950/35 border border-rose-500/25 text-rose-300 text-[11px]"
                   >
                     <span className="font-mono font-semibold">{c.tag}</span>
                     <span>×{c.occurrences}</span>

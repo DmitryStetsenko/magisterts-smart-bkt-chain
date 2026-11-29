@@ -120,7 +120,7 @@ export const StudentMentalModelPanel: React.FC<StudentMentalModelPanelProps> = (
                         onOpenStudyLink(link.url);
                       }
                     }}
-                    className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-indigo-500/10 text-indigo-700 dark:text-indigo-300 text-[11px] font-medium hover:underline"
+                    className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-indigo-950/30 border border-indigo-500/25 text-indigo-300 text-[11px] font-medium hover:underline"
                   >
                     <BookOpen className="w-3 h-3" />
                     {link.title}

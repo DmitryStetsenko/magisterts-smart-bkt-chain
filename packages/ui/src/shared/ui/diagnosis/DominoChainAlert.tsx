@@ -35,14 +35,14 @@ export const DominoChainAlert: React.FC<DominoChainAlertProps> = ({
         {chains.slice(0, 2).map((chain) => (
           <div
             key={chain.originConceptKey}
-            className="px-3 py-2.5 rounded-lg bg-amber-500/10 space-y-1.5"
+            className="px-3 py-2.5 rounded-lg bg-amber-950/30 border border-amber-500/25 space-y-1.5"
           >
             <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
               <div className="flex flex-wrap items-center gap-1.5 font-medium text-[var(--sbc-text-primary,#cccccc)]">
-                <span className="font-mono font-semibold text-amber-700 dark:text-amber-300">
+                <span className="font-mono font-semibold text-amber-300">
                   {chain.originConceptKey}
                 </span>
-                <ArrowRight className="w-3.5 h-3.5 text-amber-500 shrink-0" />
+                <ArrowRight className="w-3.5 h-3.5 text-amber-400 shrink-0" />
                 <span className="text-[11px] font-mono text-[var(--sbc-text-muted,#909090)]">
                   {chain.affectedDownstreamConcepts.join(', ')}
                 </span>
@@ -57,7 +57,7 @@ export const DominoChainAlert: React.FC<DominoChainAlertProps> = ({
                       onOpenStudyLink(chain.recommendedStudyUrl);
                     }
                   }}
-                  className="inline-flex items-center gap-1 text-[11px] font-semibold text-amber-700 dark:text-amber-300 hover:underline"
+                  className="inline-flex items-center gap-1 text-[11px] font-semibold text-amber-300 hover:underline"
                 >
                   <BookOpen className="w-3 h-3" /> Повторити базу
                 </a>
