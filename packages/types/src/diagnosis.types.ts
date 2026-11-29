@@ -169,3 +169,59 @@ export interface StudentMentalModelReportDto {
   rootCauseSummary: string;
   nextStudyLinks: Array<{ title: string; url: string }>;
 }
+
+/**
+ * Результат когортного аудиту окремої компетенції та параграфа підручника (`CohortItemAnalyzer`)
+ */
+export interface CohortSkillAuditDto {
+  skillId: string;
+  skillSlug: string;
+  skillTitle: string;
+  moduleId?: string;
+  moduleTitle?: string;
+  studyUnitUrl?: string;
+  totalStudents: number;
+  totalAttempts: number;
+  passRate: number;
+  avgPMastery: number;
+  dominantMisconceptions: Array<{ tag: string; count: number; share: number }>;
+  studyUnitAlert: 'EFFECTIVE' | 'LOW_CLARITY_PARAGRAPH' | 'INSUFFICIENT_DATA';
+}
+
+/**
+ * Психометричний аудит окремого завдання (індекс дискримінації D та калібрування складності)
+ */
+export interface CohortTaskDiscriminationDto {
+  taskId: string;
+  title: string;
+  taskType: string;
+  difficulty: string;
+  skillSlug: string;
+  attemptsCount: number;
+  passRate: number;
+  discriminationIndexD: number | null;
+  qualityFlag:
+    | 'VALID'
+    | 'TOO_EASY'
+    | 'TOO_HARD'
+    | 'POOR_DISCRIMINATION'
+    | 'INVERTED_DISCRIMINATION'
+    | 'INSUFFICIENT_DATA';
+  recommendation: string;
+}
+
+/**
+ * Повний звіт когортного аудиту контенту курсу (`CONCEPT-04` / `BACKLOG-13` Етап 2)
+ */
+export interface CohortCourseAuditReportDto {
+  courseId: string;
+  courseSlug: string;
+  courseTitle: string;
+  generatedAt: string;
+  studentsAnalyzed: number;
+  totalAttemptsAnalyzed: number;
+  summaryHealthScore: number;
+  skillAudits: CohortSkillAuditDto[];
+  taskAudits: CohortTaskDiscriminationDto[];
+  topAlerts: string[];
+}
