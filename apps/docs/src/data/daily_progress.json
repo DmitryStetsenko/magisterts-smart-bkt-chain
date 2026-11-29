@@ -16,6 +16,16 @@
           "items": [
             {
               "type": "text",
+              "raw_text": "**Компактний безрамковий рефакторинг хроніки дій (`StudentActivityTimelineWidget`, `SBC-454`, `EP-TC`):**",
+              "subitems": []
+            },
+            {
+              "type": "text",
+              "raw_text": "Перероблено [`StudentActivityTimelineWidget.tsx`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/apps/teacher/src/features/analytics/ui/StudentActivityTimelineWidget.tsx) за стандартом безрамкового дизайну (Правило 7): видалено громіздкі картки, рамки й вертикальну лінію з точками, переведено журнал на компактні однорядкові рядки через `divide-y`, скорочено довгі UUID, виведено дельту `deltaL` і архівний `archiveBeforeReset` та забезпечено контрастність у Світлій темі (`--sbc-*`).",
+              "subitems": []
+            },
+            {
+              "type": "text",
               "raw_text": "**Сповіщення про опанування модуля та розблокування наступного рівня (`ModuleUnlockModal`, `SBC-453`, `EP-ST`):**",
               "subitems": []
             },

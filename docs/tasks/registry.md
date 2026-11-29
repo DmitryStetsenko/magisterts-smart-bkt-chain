@@ -251,7 +251,8 @@
 | **SBC-450** | `Story` | `SH` | build M-FSD @sbc/ui diagnosis primitives (ThinkingProfileMatrix, MentalModelDagMap, DominoChainAlert, ModuleEvolutionChart, StudentMentalModelPanel) | 2026-11-29 | `c020634` |
 | **SBC-451** | `Story` | `ST` | integrate StudentMentalModelPanel in Teacher & Student portals, log CODE execution snapshots and verify Playwright E2E | 2026-11-29 | `99e5883` |
 | **SBC-452** | `Fix` | `SH` | fix light theme WCAG contrast and Tailwind v4 OS dark override in @sbc/ui diagnosis components | 2026-11-29 | `357b06a` |
-| **SBC-453** | `Story` | `ST` | add celebratory ModuleUnlockModal, unlocked module links and mastered pill on BKT threshold crossing in Student Portal | 2026-11-29 | `pending` |
+| **SBC-453** | `Story` | `ST` | add celebratory ModuleUnlockModal, unlocked module links and mastered pill on BKT threshold crossing in Student Portal | 2026-11-29 | `96796ab` |
+| **SBC-454** | `Refactor` | `TC` | refactor StudentActivityTimelineWidget to compact borderless stream matching Rule 7 and light theme contrast | 2026-11-29 | `pending` |
 
 ---
 

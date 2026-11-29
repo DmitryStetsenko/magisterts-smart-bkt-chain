@@ -30,6 +30,17 @@
   5. *Build Next.js Documentation Site* (`npm run build:docs`) — збірка статичного експорту (`output: "export"`, `trailingSlash: true`, `basePath: "/magisterts-smart-bkt-chain"`).
   6. *Upload Artifact & Deploy Pages* (`actions/upload-pages-artifact@v3` + `actions/deploy-pages@v4`).
 
+### 0.1.7.137 Компактний безрамковий рефакторинг `StudentActivityTimelineWidget` у `apps/teacher` (`SBC-454`)
+- **Задача:** [`SBC-454`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/docs/tasks/registry.md) (`EP-TC`).
+- **Оновлений файл:** [`StudentActivityTimelineWidget.tsx`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/apps/teacher/src/features/analytics/ui/StudentActivityTimelineWidget.tsx).
+- **Зміни:**
+  - Прибрано рамочні картки (`border rounded-xl p-3`) та громіздкий вертикальний трек із кружками; події переведено на щільний список `divide-y divide-[var(--sbc-border-subtle)]` (`py-1.5 px-1.5`), що вміщує ~3× більше логів на екрані.
+  - Замінено довгі технічні UUID (`taskId`, `skillId`) на компактні `#8-char` або назви задач; додано підтримку `payload.deltaL` та відображення `archiveBeforeReset` для подій скидання.
+  - Повністю вирівняно під Світлу і Темну теми (`--sbc-text-*`, `--sbc-bg-subtle`, без `text-white` чи зашитих темних фонів).
+- **Верифікація:** `next build` (`apps/teacher`) та Playwright E2E `mental-model-map.spec.ts` — passed.
+
+---
+
 ### 0.1.7.136 Сповіщення про опанування модуля та розблокування наступних розділів у `apps/student` (`SBC-453`)
 - **Задача:** [`SBC-453`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/docs/tasks/registry.md) (`EP-ST`).
 - **Реалізовані зміни:**

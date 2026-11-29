@@ -120,6 +120,54 @@
           ]
         },
         {
+          "title": "0.1.7.137 Компактний безрамковий рефакторинг `StudentActivityTimelineWidget` у `apps/teacher` (`SBC-454`)",
+          "level": 3,
+          "paragraphs": [],
+          "code_blocks": [],
+          "items": [
+            {
+              "type": "text",
+              "raw_text": "**Задача:** [`SBC-454`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/docs/tasks/registry.md) (`EP-TC`).",
+              "subitems": []
+            },
+            {
+              "type": "text",
+              "raw_text": "**Оновлений файл:** [`StudentActivityTimelineWidget.tsx`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/apps/teacher/src/features/analytics/ui/StudentActivityTimelineWidget.tsx).",
+              "subitems": []
+            },
+            {
+              "type": "text",
+              "raw_text": "**Зміни:**",
+              "subitems": []
+            },
+            {
+              "type": "text",
+              "raw_text": "Прибрано рамочні картки (`border rounded-xl p-3`) та громіздкий вертикальний трек із кружками; події переведено на щільний список `divide-y divide-[var(--sbc-border-subtle)]` (`py-1.5 px-1.5`), що вміщує ~3× більше логів на екрані.",
+              "subitems": []
+            },
+            {
+              "type": "text",
+              "raw_text": "Замінено довгі технічні UUID (`taskId`, `skillId`) на компактні `#8-char` або назви задач; додано підтримку `payload.deltaL` та відображення `archiveBeforeReset` для подій скидання.",
+              "subitems": []
+            },
+            {
+              "type": "text",
+              "raw_text": "Повністю вирівняно під Світлу і Темну теми (`--sbc-text-*`, `--sbc-bg-subtle`, без `text-white` чи зашитих темних фонів).",
+              "subitems": []
+            },
+            {
+              "type": "text",
+              "raw_text": "**Верифікація:** `next build` (`apps/teacher`) та Playwright E2E `mental-model-map.spec.ts` — passed.",
+              "subitems": []
+            },
+            {
+              "type": "text",
+              "raw_text": "---",
+              "subitems": []
+            }
+          ]
+        },
+        {
           "title": "0.1.7.136 Сповіщення про опанування модуля та розблокування наступних розділів у `apps/student` (`SBC-453`)",
           "level": 3,
           "paragraphs": [],
