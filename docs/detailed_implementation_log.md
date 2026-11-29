@@ -30,6 +30,18 @@
   5. *Build Next.js Documentation Site* (`npm run build:docs`) — збірка статичного експорту (`output: "export"`, `trailingSlash: true`, `basePath: "/magisterts-smart-bkt-chain"`).
   6. *Upload Artifact & Deploy Pages* (`actions/upload-pages-artifact@v3` + `actions/deploy-pages@v4`).
 
+### 0.1.7.131 Фаза 1.2 `[BACKLOG-13]`: Доменні аналізатори пост-обробки (`apps/api/src/domain/diagnosis/`) та збереження контексту `BktHistory` (`SBC-448`)
+- **Задача:** [`SBC-448`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/docs/tasks/registry.md) (`[BACKLOG-13]` Фаза 1.2, `EP-BKT`).
+- **Реалізовані модулі:**
+  1. [`thinking-profile.analyzer.ts`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/apps/api/src/domain/diagnosis/thinking-profile.analyzer.ts): ігнорування анульованих спроб (`ANNULLED`), оцінка `ModalityCoverageDto` без обов'язковості есе, $P_{\text{decl}}$ vs $P_{\text{proc}}$, вектор Блума (`EASY`/`MEDIUM`/`HARD`), $K_{\text{cons}}$ (інверсії `Pass_Hard && Fail_Easy`), крива сесії (`STABLE_FOCUS` / `FATIGUE_DROP` / `WARM_UP_LAG`), стратегія корекції по `RUN_CODE`, дельта `TRAINING/GRADED`, `Sample Size Confidence Guard`.
+  2. [`mental-model.analyzer.ts`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/apps/api/src/domain/diagnosis/mental-model.analyzer.ts): кластери дистракторів за `misconceptionTag`, `DominantErrorLayer` (`SYNTAX` / `EDGE_CASE` / `CONCEPTUAL`), 4 стани вузлів (`CONSOLIDATED`, `FRAGILE`, `DISTORTED`, `UNFORMED`), 360° крос-модальна перевірка.
+  3. [`course-macro.analyzer.ts`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/apps/api/src/domain/diagnosis/course-macro.analyzer.ts): BFS-виявлення крос-модульних ланцюгів доміно (`Origin Gap`) уздовж `SkillDependency` та розрахунок `CourseEvolutionTrajectoryDto`.
+  4. [`diagnosis-report.builder.ts`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/apps/api/src/domain/diagnosis/diagnosis-report.builder.ts): збірка звіту, формування детермінованого `rootCauseSummary` і `nextStudyLinks`, безпечна фільтрація `projectForStudent`.
+  5. [`bkt.controller.ts`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/apps/api/src/adapters/inbound/http/bkt.controller.ts): запис `integrityMode`, `selectedOptionId`, `detectedMisconceptionTags` у `bktHistory.create` та видалення `telemetrySession` у `reset-skill`.
+- **Верифікація:** `nest build` та `jest` — **16/16 test suites, 88/88 tests passed**.
+
+---
+
 ### 0.1.7.130 Фаза 1.1 `[BACKLOG-13]`: Контракти `@sbc/types` (`diagnosis.types.ts`), Prisma-схема діагностичних снепшотів та контекстних полів `BktHistory` (`SBC-447`)
 - **Задача:** [`SBC-447`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/docs/tasks/registry.md) (`[BACKLOG-13]` Фаза 1.1, `EP-SH`).
 - **Реалізовані зміни:**

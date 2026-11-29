@@ -489,7 +489,20 @@ export class BktController {
 
     bktResult = calcResult;
 
-    // Save BKT History entry
+    const effectiveMode = ((bktState as any).activeMode || 'TRAINING') as PracticeIntegrityMode;
+    const matchedMisconceptionTags: string[] = [];
+    if (detectedMisconception?.id) {
+      matchedMisconceptionTags.push(detectedMisconception.id);
+    }
+    if (Array.isArray(semanticDetails?.detectedMisconceptions)) {
+      for (const tag of semanticDetails.detectedMisconceptions) {
+        if (typeof tag === 'string' && tag.trim() && !matchedMisconceptionTags.includes(tag.trim())) {
+          matchedMisconceptionTags.push(tag.trim());
+        }
+      }
+    }
+
+    // Save BKT History entry (with CONCEPT-05 contextual fields)
     await this.prisma.bktHistory.create({
       data: {
         userId: user.id,
@@ -504,7 +517,10 @@ export class BktController {
         semanticScore: semanticScore ?? null,
         feedbackText: feedback,
         teacherReviewStatus,
-      },
+        integrityMode: effectiveMode as any,
+        selectedOptionId: dto.selectedOptionId ?? null,
+        detectedMisconceptionTags: matchedMisconceptionTags,
+      } as any,
     });
 
     this.telemetryGateway.notifyStudentSubmission({
@@ -1108,6 +1124,13 @@ export class BktController {
       where: {
         userId: targetUserId,
         skillId: dto.skillId,
+      },
+    });
+
+    await this.prisma.telemetrySession.deleteMany({
+      where: {
+        userId: targetUserId,
+        taskId: { in: taskIds },
       },
     });
 

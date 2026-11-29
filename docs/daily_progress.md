@@ -5,6 +5,10 @@
 ## 📅 29 листопада 2026 року
 
 ### ✅ Що зроблено за день:
+- **Реалізація Фази 1.2 `[BACKLOG-13]` (`CONCEPT-05`): Чисті доменні аналізатори та контекст `BktHistory` (`SBC-448`, `EP-BKT`):**
+  - Створено доменний модуль [`apps/api/src/domain/diagnosis/`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/apps/api/src/domain/diagnosis/diagnosis-report.builder.ts): `diagnosis.inputs.ts`, `thinking-profile.analyzer.ts` (6 осей, $K_{\text{cons}}$, `FATIGUE_DROP` / `WARM_UP_LAG`, `ITERATIVE_REFINEMENT` / `TRIAL_AND_ERROR`, `Sample Size Confidence Guard`), `mental-model.analyzer.ts` (кластеризація дистракторів, `SYNTAX` / `EDGE_CASE` / `CONCEPTUAL`, 4 стани вузлів і 360° тріангуляція), `course-macro.analyzer.ts` («Ефект доміно» по `SkillDependency` DAG і траєкторія по модулях) та `diagnosis-report.builder.ts` (детермінований `rootCauseSummary` + `projectForStudent`).
+  - Оновлено [`bkt.controller.ts`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/apps/api/src/adapters/inbound/http/bkt.controller.ts): збереження `integrityMode`, `selectedOptionId` і `detectedMisconceptionTags` у `bktHistory.create`, а також очищення сирітських `telemetrySession` у `reset-skill` (Правило 6).
+  - Пройдено 100% юніт-тестів (`16 suites / 88 tests passed`, включно з 4 новими `.spec.ts`).
 - **Реалізація Фази 1.1 `[BACKLOG-13]` (`CONCEPT-05`) + Синхронізація `[BACKLOG-7]` (`SBC-447`, `EP-SH`):**
   - Синхронізовано статус `[BACKLOG-7]` у зведеній таблиці [`docs/backlog/README.md`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/docs/backlog/README.md#L17) (`TBD / IN_PROGRESS` $\rightarrow$ `SBC-347 / DONE`).
   - Створено файл контрактів [`packages/types/src/diagnosis.types.ts`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/packages/types/src/diagnosis.types.ts) із повним набором DTO (`DiagnosisScope`, `ModalityCoverageDto`, `BloomDepthVectorDto`, `StudentThinkingProfileDto`, `MentalModelNodeDto`, `PrerequisiteDominoChainDto`, `CourseEvolutionTrajectoryDto`, `CrossCourseCognitiveSignatureDto`, `ArchiveBeforeResetDto`, `StudentMentalModelReportDto`), реекспортовано в `index.ts`, зібрано `@sbc/types`.

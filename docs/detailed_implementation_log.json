@@ -120,6 +120,59 @@
           ]
         },
         {
+          "title": "0.1.7.131 Фаза 1.2 `[BACKLOG-13]`: Доменні аналізатори пост-обробки (`apps/api/src/domain/diagnosis/`) та збереження контексту `BktHistory` (`SBC-448`)",
+          "level": 3,
+          "paragraphs": [],
+          "code_blocks": [],
+          "items": [
+            {
+              "type": "text",
+              "raw_text": "**Задача:** [`SBC-448`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/docs/tasks/registry.md) (`[BACKLOG-13]` Фаза 1.2, `EP-BKT`).",
+              "subitems": []
+            },
+            {
+              "type": "text",
+              "raw_text": "**Реалізовані модулі:**",
+              "subitems": []
+            },
+            {
+              "type": "text",
+              "raw_text": "[`thinking-profile.analyzer.ts`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/apps/api/src/domain/diagnosis/thinking-profile.analyzer.ts): ігнорування анульованих спроб (`ANNULLED`), оцінка `ModalityCoverageDto` без обов'язковості есе, $P_{\\text{decl}}$ vs $P_{\\text{proc}}$, вектор Блума (`EASY`/`MEDIUM`/`HARD`), $K_{\\text{cons}}$ (інверсії `Pass_Hard && Fail_Easy`), крива сесії (`STABLE_FOCUS` / `FATIGUE_DROP` / `WARM_UP_LAG`), стратегія корекції по `RUN_CODE`, дельта `TRAINING/GRADED`, `Sample Size Confidence Guard`.",
+              "subitems": []
+            },
+            {
+              "type": "text",
+              "raw_text": "[`mental-model.analyzer.ts`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/apps/api/src/domain/diagnosis/mental-model.analyzer.ts): кластери дистракторів за `misconceptionTag`, `DominantErrorLayer` (`SYNTAX` / `EDGE_CASE` / `CONCEPTUAL`), 4 стани вузлів (`CONSOLIDATED`, `FRAGILE`, `DISTORTED`, `UNFORMED`), 360° крос-модальна перевірка.",
+              "subitems": []
+            },
+            {
+              "type": "text",
+              "raw_text": "[`course-macro.analyzer.ts`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/apps/api/src/domain/diagnosis/course-macro.analyzer.ts): BFS-виявлення крос-модульних ланцюгів доміно (`Origin Gap`) уздовж `SkillDependency` та розрахунок `CourseEvolutionTrajectoryDto`.",
+              "subitems": []
+            },
+            {
+              "type": "text",
+              "raw_text": "[`diagnosis-report.builder.ts`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/apps/api/src/domain/diagnosis/diagnosis-report.builder.ts): збірка звіту, формування детермінованого `rootCauseSummary` і `nextStudyLinks`, безпечна фільтрація `projectForStudent`.",
+              "subitems": []
+            },
+            {
+              "type": "text",
+              "raw_text": "[`bkt.controller.ts`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/apps/api/src/adapters/inbound/http/bkt.controller.ts): запис `integrityMode`, `selectedOptionId`, `detectedMisconceptionTags` у `bktHistory.create` та видалення `telemetrySession` у `reset-skill`.",
+              "subitems": []
+            },
+            {
+              "type": "text",
+              "raw_text": "**Верифікація:** `nest build` та `jest` — **16/16 test suites, 88/88 tests passed**.",
+              "subitems": []
+            },
+            {
+              "type": "text",
+              "raw_text": "---",
+              "subitems": []
+            }
+          ]
+        },
+        {
           "title": "0.1.7.130 Фаза 1.1 `[BACKLOG-13]`: Контракти `@sbc/types` (`diagnosis.types.ts`), Prisma-схема діагностичних снепшотів та контекстних полів `BktHistory` (`SBC-447`)",
           "level": 3,
           "paragraphs": [],
