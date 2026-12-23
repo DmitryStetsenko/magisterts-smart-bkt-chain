@@ -30,6 +30,17 @@
   5. *Build Next.js Documentation Site* (`npm run build:docs`) — збірка статичного експорту (`output: "export"`, `trailingSlash: true`, `basePath: "/magisterts-smart-bkt-chain"`).
   6. *Upload Artifact & Deploy Pages* (`actions/upload-pages-artifact@v3` + `actions/deploy-pages@v4`).
 
+### 0.1.7.140 Реліз магістерської роботи V-16.0: інтеграція технічного опису V-3.2 та узгодження за зауваженнями керівника (`EP-MS`)
+- **Епік:** `EP-MS` (Магістерська робота 122 «Комп'ютерні науки»).
+- **Скрипт збірки та артефакти:** [`MAGISTER/scripts/build_v16_0.py`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/MAGISTER/scripts/build_v16_0.py), [`V-16.0-Магістерська_робота_122.docx`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/MAGISTER/KN/RELEASE/V-16.0-Магістерська_робота_122.docx), [`V-16.0-CHANGELOG.md`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/MAGISTER/KN/RELEASE/V-16.0-CHANGELOG.md).
+- **Технічні деталі релізу:**
+  1. **Ізоляція замороженого фрагмента:** на рівні XML збережено 276 непорожніх абзаців `Розділу 2` та `Розділу 3.1–3.4` без жодної модифікації, а також 23 формули `<m:oMath>` і `word/comments.xml`.
+  2. **Інтеграція `V-3.2-Технічна_документація_застосунку.docx`:** у `Розділ 3` після `3.4` додано підрозділ `3.5` (реалізація `BktEngine`, `BktController`, `TelemetryGateway`, `TaskSequencer`, AI API, порталів `apps/study`, `apps/student`, `apps/teacher`, `apps/admin` із вбудованими 14 скріншотами `Рисунок 3.1`–`3.14`) та `3.6` (`EventLogger`, числові інваріанти й модульне тестування Jest, `Лістинг 3.5`).
+  3. **Редакційні правки:** скорочено `ВСТУП` (5 завдань, магістерська новизна), додано блок апробації на IICTE-2026 і позицію `49` у бібліографію (Стеценко Д. В., С. 87–90), додано `ДЕКЛАРУВАННЯ ВИКОРИСТАННЯ ШТУЧНОГО ІНТЕЛЕКТУ` (текст та програмування) на базі `Приклад декларування ШІ.docx`, узгоджено `ЗАГАЛЬНІ ВИСНОВКИ` та `ЗМІСТ`.
+  4. **Верифікація:** `FROZEN CHECK PASSED (276/276)`, `AI cliches: []`, `Media: 14`, `Words: 13 917` (~79.5 стор.).
+
+---
+
 ### 0.1.7.139 Фінальна синхронізація дворівневої документації та реєстру концепцій (`SBC-460`)
 - **Задача:** [`SBC-460`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/docs/tasks/registry.md) (`EP-INF`).
 - **Зміни:**
