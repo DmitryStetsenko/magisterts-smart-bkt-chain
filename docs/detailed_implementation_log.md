@@ -30,6 +30,13 @@
   5. *Build Next.js Documentation Site* (`npm run build:docs`) — збірка статичного експорту (`output: "export"`, `trailingSlash: true`, `basePath: "/magisterts-smart-bkt-chain"`).
   6. *Upload Artifact & Deploy Pages* (`actions/upload-pages-artifact@v3` + `actions/deploy-pages@v4`).
 
+### 0.1.7.143 Реліз магістерської роботи V-16.3: пропорційні ширини стовпців у таблицях (`EP-MS`)
+- **Епік:** `EP-MS`.
+- **Файли:** [`MAGISTER/scripts/build_v16_3.py`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/MAGISTER/scripts/build_v16_3.py), [`V-16.3-Магістерська_робота_122.docx`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/MAGISTER/KN/RELEASE/V-16.3-Магістерська_робота_122.docx), [`V-16.3-CHANGELOG.md`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/MAGISTER/KN/RELEASE/V-16.3-CHANGELOG.md).
+- **Зміни:** у 11 таблицях основних розділів (`T00`–`T01`, `T03`–`T11`), що мали однакову ширину стовпців, обчислено й встановлено пропорційні ширини (`w:tblGrid`, `w:tcW`, `w:tblLayout="fixed"`) залежно від обсягу тексту заголовків і комірок; `T02` та `T12`–`T18` (`ДОДАТОК А`) уже були пропорційними.
+
+---
+
 ### 0.1.7.142 Реліз магістерської роботи V-16.2: ієрархічні стилі заголовків у Додатку А (`EP-MS`)
 - **Епік:** `EP-MS`.
 - **Файли:** [`MAGISTER/scripts/build_v16_2.py`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/MAGISTER/scripts/build_v16_2.py), [`V-16.2-Магістерська_робота_122.docx`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/MAGISTER/KN/RELEASE/V-16.2-Магістерська_робота_122.docx), [`V-16.2-CHANGELOG.md`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/MAGISTER/KN/RELEASE/V-16.2-CHANGELOG.md).

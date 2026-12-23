@@ -5,6 +5,8 @@
 ## 📅 23 грудня 2026 року
 
 ### ✅ Що зроблено за день:
+- **Реліз магістерської роботи `V-16.3` (`EP-MS`):**
+  - Створено [`MAGISTER/scripts/build_v16_3.py`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/MAGISTER/scripts/build_v16_3.py) і зібрано реліз [`V-16.3-Магістерська_робота_122.docx`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/MAGISTER/KN/RELEASE/V-16.3-Магістерська_робота_122.docx) ([`V-16.3-CHANGELOG.md`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/MAGISTER/KN/RELEASE/V-16.3-CHANGELOG.md)): проведено аудит усіх 19 таблиць і вирівняно ширини стовпців (`w:tblGrid` + `w:tcW` + `fixed`) у 11 таблицях основних розділів (`T00`–`T01`, `T03`–`T11`) пропорційно до обсягу контенту; заморожений текст і стилі `V-3.2` у `ДОДАТОК А` збережено на 100%.
 - **Реліз магістерської роботи `V-16.2` (`EP-MS`):**
   - Створено [`MAGISTER/scripts/build_v16_2.py`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/MAGISTER/scripts/build_v16_2.py) і зібрано реліз [`V-16.2-Магістерська_робота_122.docx`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/MAGISTER/KN/RELEASE/V-16.2-Магістерська_робота_122.docx) ([`V-16.2-CHANGELOG.md`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/MAGISTER/KN/RELEASE/V-16.2-CHANGELOG.md)): у `ДОДАТОК А` всі заголовки розділів оформлено стилем `Heading 2` (4 шт.), а підрозділів — `Heading 3` (19 шт.) для ієрархічної навігації; *«Навчальний простір первинної дидактики»* переведено в `normal` (bold), заморожені `Розділ 2` і `Розділ 3.1–3.4` — 100% збіг (`276/276`).
 - **Реліз магістерської роботи `V-16.1` (`EP-MS`):**

@@ -120,6 +120,34 @@
           ]
         },
         {
+          "title": "0.1.7.143 Реліз магістерської роботи V-16.3: пропорційні ширини стовпців у таблицях (`EP-MS`)",
+          "level": 3,
+          "paragraphs": [],
+          "code_blocks": [],
+          "items": [
+            {
+              "type": "text",
+              "raw_text": "**Епік:** `EP-MS`.",
+              "subitems": []
+            },
+            {
+              "type": "text",
+              "raw_text": "**Файли:** [`MAGISTER/scripts/build_v16_3.py`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/MAGISTER/scripts/build_v16_3.py), [`V-16.3-Магістерська_робота_122.docx`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/MAGISTER/KN/RELEASE/V-16.3-Магістерська_робота_122.docx), [`V-16.3-CHANGELOG.md`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/MAGISTER/KN/RELEASE/V-16.3-CHANGELOG.md).",
+              "subitems": []
+            },
+            {
+              "type": "text",
+              "raw_text": "**Зміни:** у 11 таблицях основних розділів (`T00`–`T01`, `T03`–`T11`), що мали однакову ширину стовпців, обчислено й встановлено пропорційні ширини (`w:tblGrid`, `w:tcW`, `w:tblLayout=\"fixed\"`) залежно від обсягу тексту заголовків і комірок; `T02` та `T12`–`T18` (`ДОДАТОК А`) уже були пропорційними.",
+              "subitems": []
+            },
+            {
+              "type": "text",
+              "raw_text": "---",
+              "subitems": []
+            }
+          ]
+        },
+        {
           "title": "0.1.7.142 Реліз магістерської роботи V-16.2: ієрархічні стилі заголовків у Додатку А (`EP-MS`)",
           "level": 3,
           "paragraphs": [],
