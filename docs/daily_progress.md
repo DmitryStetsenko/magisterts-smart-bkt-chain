@@ -5,6 +5,8 @@
 ## 📅 23 грудня 2026 року
 
 ### ✅ Що зроблено за день:
+- **Реліз магістерської роботи `V-16.2` (`EP-MS`):**
+  - Створено [`MAGISTER/scripts/build_v16_2.py`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/MAGISTER/scripts/build_v16_2.py) і зібрано реліз [`V-16.2-Магістерська_робота_122.docx`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/MAGISTER/KN/RELEASE/V-16.2-Магістерська_робота_122.docx) ([`V-16.2-CHANGELOG.md`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/MAGISTER/KN/RELEASE/V-16.2-CHANGELOG.md)): у `ДОДАТОК А` всі заголовки розділів оформлено стилем `Heading 2` (4 шт.), а підрозділів — `Heading 3` (19 шт.) для ієрархічної навігації; *«Навчальний простір первинної дидактики»* переведено в `normal` (bold), заморожені `Розділ 2` і `Розділ 3.1–3.4` — 100% збіг (`276/276`).
 - **Реліз магістерської роботи `V-16.1` (`EP-MS`):**
   - Створено скрипт [`MAGISTER/scripts/build_v16_1.py`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/MAGISTER/scripts/build_v16_1.py) і зібрано реліз [`V-16.1-Магістерська_робота_122.docx`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/MAGISTER/KN/RELEASE/V-16.1-Магістерська_робота_122.docx) (та [`V-16.1-CHANGELOG.md`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/MAGISTER/KN/RELEASE/V-16.1-CHANGELOG.md)) на базі `V-15.0`.
   - **Збереження замороженої частини:** 100% абзаців перевіреного фрагмента (`Розділ 2` та `Розділ 3.1–3.4`, 276/276 абзаців, включно з ненумерованим акцентом *«Навчальний простір первинної дидактики»*), 23 нативні формули `<m:oMath>` і `word/comments.xml` збережено без змін.

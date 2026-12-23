@@ -120,6 +120,34 @@
           ]
         },
         {
+          "title": "0.1.7.142 Реліз магістерської роботи V-16.2: ієрархічні стилі заголовків у Додатку А (`EP-MS`)",
+          "level": 3,
+          "paragraphs": [],
+          "code_blocks": [],
+          "items": [
+            {
+              "type": "text",
+              "raw_text": "**Епік:** `EP-MS`.",
+              "subitems": []
+            },
+            {
+              "type": "text",
+              "raw_text": "**Файли:** [`MAGISTER/scripts/build_v16_2.py`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/MAGISTER/scripts/build_v16_2.py), [`V-16.2-Магістерська_робота_122.docx`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/MAGISTER/KN/RELEASE/V-16.2-Магістерська_робота_122.docx), [`V-16.2-CHANGELOG.md`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/MAGISTER/KN/RELEASE/V-16.2-CHANGELOG.md).",
+              "subitems": []
+            },
+            {
+              "type": "text",
+              "raw_text": "**Зміни:** у `ДОДАТОК А` (`Heading 1`) розділи `1.`–`4.` отримали стиль `Heading 2`, підрозділи `2.1`–`2.11`, `3.1`–`3.5`, `4.1`–`4.3` — стиль `Heading 3`; ненумерований акцент у `3.3` переведено у `normal` (bold). Верифікація: `FROZEN CHECK PASSED (276/276)`.",
+              "subitems": []
+            },
+            {
+              "type": "text",
+              "raw_text": "---",
+              "subitems": []
+            }
+          ]
+        },
+        {
           "title": "0.1.7.141 Реліз магістерської роботи V-16.1: перенесення повної технічної документації V-3.2 у Додаток А та професійне декларування ШІ (`EP-MS`)",
           "level": 3,
           "paragraphs": [],

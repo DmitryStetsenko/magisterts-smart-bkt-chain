@@ -30,6 +30,13 @@
   5. *Build Next.js Documentation Site* (`npm run build:docs`) — збірка статичного експорту (`output: "export"`, `trailingSlash: true`, `basePath: "/magisterts-smart-bkt-chain"`).
   6. *Upload Artifact & Deploy Pages* (`actions/upload-pages-artifact@v3` + `actions/deploy-pages@v4`).
 
+### 0.1.7.142 Реліз магістерської роботи V-16.2: ієрархічні стилі заголовків у Додатку А (`EP-MS`)
+- **Епік:** `EP-MS`.
+- **Файли:** [`MAGISTER/scripts/build_v16_2.py`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/MAGISTER/scripts/build_v16_2.py), [`V-16.2-Магістерська_робота_122.docx`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/MAGISTER/KN/RELEASE/V-16.2-Магістерська_робота_122.docx), [`V-16.2-CHANGELOG.md`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/MAGISTER/KN/RELEASE/V-16.2-CHANGELOG.md).
+- **Зміни:** у `ДОДАТОК А` (`Heading 1`) розділи `1.`–`4.` отримали стиль `Heading 2`, підрозділи `2.1`–`2.11`, `3.1`–`3.5`, `4.1`–`4.3` — стиль `Heading 3`; ненумерований акцент у `3.3` переведено у `normal` (bold). Верифікація: `FROZEN CHECK PASSED (276/276)`.
+
+---
+
 ### 0.1.7.141 Реліз магістерської роботи V-16.1: перенесення повної технічної документації V-3.2 у Додаток А та професійне декларування ШІ (`EP-MS`)
 - **Епік:** `EP-MS` (Магістерська робота 122 «Комп'ютерні науки»).
 - **Скрипт збірки та артефакти:** [`MAGISTER/scripts/build_v16_1.py`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/MAGISTER/scripts/build_v16_1.py), [`V-16.1-Магістерська_робота_122.docx`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/MAGISTER/KN/RELEASE/V-16.1-Магістерська_робота_122.docx), [`V-16.1-CHANGELOG.md`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/MAGISTER/KN/RELEASE/V-16.1-CHANGELOG.md).
