@@ -16,6 +16,16 @@
           "items": [
             {
               "type": "text",
+              "raw_text": "**Реліз магістерської роботи `V-16.4` (`EP-MS`):**",
+              "subitems": []
+            },
+            {
+              "type": "text",
+              "raw_text": "Створено [`MAGISTER/scripts/build_v16_4.py`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/MAGISTER/scripts/build_v16_4.py) і зібрано реліз [`V-16.4-Магістерська_робота_122.docx`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/MAGISTER/KN/RELEASE/V-16.4-Магістерська_робота_122.docx) ([`V-16.4-CHANGELOG.md`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/MAGISTER/KN/RELEASE/V-16.4-CHANGELOG.md)): виправлено порядок у `ЗМІСТ` (`ЗАГАЛЬНІ ВИСНОВКИ` → `ДЕКЛАРУВАННЯ...` → `СПИСОК...` → `ДОДАТОК А`) і скорочено назву `ДОДАТОК А` для розміщення на одному аркуші; у таблицях захищено мінімальну ширину під найдовше слово (без по-літерних переносів); усі 22 блоки коду по всій роботі приведено до єдиного широкого стилю `V-3.2` (`Consolas 8.5 pt`, `left=0`, `#F8FAFC`, `#0284C7`).",
+              "subitems": []
+            },
+            {
+              "type": "text",
               "raw_text": "**Реліз магістерської роботи `V-16.3` (`EP-MS`):**",
               "subitems": []
             },

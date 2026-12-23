@@ -5,6 +5,8 @@
 ## 📅 23 грудня 2026 року
 
 ### ✅ Що зроблено за день:
+- **Реліз магістерської роботи `V-16.4` (`EP-MS`):**
+  - Створено [`MAGISTER/scripts/build_v16_4.py`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/MAGISTER/scripts/build_v16_4.py) і зібрано реліз [`V-16.4-Магістерська_робота_122.docx`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/MAGISTER/KN/RELEASE/V-16.4-Магістерська_робота_122.docx) ([`V-16.4-CHANGELOG.md`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/MAGISTER/KN/RELEASE/V-16.4-CHANGELOG.md)): виправлено порядок у `ЗМІСТ` (`ЗАГАЛЬНІ ВИСНОВКИ` → `ДЕКЛАРУВАННЯ...` → `СПИСОК...` → `ДОДАТОК А`) і скорочено назву `ДОДАТОК А` для розміщення на одному аркуші; у таблицях захищено мінімальну ширину під найдовше слово (без по-літерних переносів); усі 22 блоки коду по всій роботі приведено до єдиного широкого стилю `V-3.2` (`Consolas 8.5 pt`, `left=0`, `#F8FAFC`, `#0284C7`).
 - **Реліз магістерської роботи `V-16.3` (`EP-MS`):**
   - Створено [`MAGISTER/scripts/build_v16_3.py`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/MAGISTER/scripts/build_v16_3.py) і зібрано реліз [`V-16.3-Магістерська_робота_122.docx`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/MAGISTER/KN/RELEASE/V-16.3-Магістерська_робота_122.docx) ([`V-16.3-CHANGELOG.md`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/MAGISTER/KN/RELEASE/V-16.3-CHANGELOG.md)): проведено аудит усіх 19 таблиць і вирівняно ширини стовпців (`w:tblGrid` + `w:tcW` + `fixed`) у 11 таблицях основних розділів (`T00`–`T01`, `T03`–`T11`) пропорційно до обсягу контенту; заморожений текст і стилі `V-3.2` у `ДОДАТОК А` збережено на 100%.
 - **Реліз магістерської роботи `V-16.2` (`EP-MS`):**

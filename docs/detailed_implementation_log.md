@@ -30,6 +30,13 @@
   5. *Build Next.js Documentation Site* (`npm run build:docs`) — збірка статичного експорту (`output: "export"`, `trailingSlash: true`, `basePath: "/magisterts-smart-bkt-chain"`).
   6. *Upload Artifact & Deploy Pages* (`actions/upload-pages-artifact@v3` + `actions/deploy-pages@v4`).
 
+### 0.1.7.144 Реліз магістерської роботи V-16.4: порядок ЗМІСТУ, захист слів у таблицях та єдиний широкий стиль блоків коду (`EP-MS`)
+- **Епік:** `EP-MS`.
+- **Файли:** [`MAGISTER/scripts/build_v16_4.py`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/MAGISTER/scripts/build_v16_4.py), [`V-16.4-Магістерська_робота_122.docx`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/MAGISTER/KN/RELEASE/V-16.4-Магістерська_робота_122.docx), [`V-16.4-CHANGELOG.md`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/MAGISTER/KN/RELEASE/V-16.4-CHANGELOG.md).
+- **Зміни:** виправлено послідовність у `ЗМІСТ` і скорочено назву `ДОДАТОК А` (без назви платформи); додано обмеження мінімальної ширини стовпців таблиць за найдовшим словом; уніфіковано всі 22 блоки коду по всій роботі до повної ширини (`left=0`, `Consolas 8.5 pt`, `#F8FAFC`, `#CBD5E1`, `#0284C7`). Верифікація: `FROZEN CHECK PASSED (276/276)`.
+
+---
+
 ### 0.1.7.143 Реліз магістерської роботи V-16.3: пропорційні ширини стовпців у таблицях (`EP-MS`)
 - **Епік:** `EP-MS`.
 - **Файли:** [`MAGISTER/scripts/build_v16_3.py`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/MAGISTER/scripts/build_v16_3.py), [`V-16.3-Магістерська_робота_122.docx`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/MAGISTER/KN/RELEASE/V-16.3-Магістерська_робота_122.docx), [`V-16.3-CHANGELOG.md`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/MAGISTER/KN/RELEASE/V-16.3-CHANGELOG.md).
