@@ -16,6 +16,16 @@
           "items": [
             {
               "type": "text",
+              "raw_text": "**Реліз магістерської роботи `V-17.0` (`EP-MS`):**",
+              "subitems": []
+            },
+            {
+              "type": "text",
+              "raw_text": "Створено [`MAGISTER/scripts/build_v17_0.py`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/MAGISTER/scripts/build_v17_0.py) і зібрано чистий фінальний реліз [`V-17.0-Магістерська_робота_122.docx`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/MAGISTER/KN/RELEASE/V-17.0-Магістерська_робота_122.docx) ([`V-17.0-CHANGELOG.md`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/MAGISTER/KN/RELEASE/V-17.0-CHANGELOG.md)): повністю видалено всю історію редагувань і коментарів (`word/comments*.xml`, `commentRangeStart/End/Reference`, `w:ins`/`w:del` та посилання в `rels`/`[Content_Types].xml`); заморожений текст (`276/276`), 14 скріншотів, 19 таблиць і 23 формули `<m:oMath>` збережено.",
+              "subitems": []
+            },
+            {
+              "type": "text",
               "raw_text": "**Реліз магістерської роботи `V-16.6` (`EP-MS`):**",
               "subitems": []
             },

@@ -120,6 +120,34 @@
           ]
         },
         {
+          "title": "0.1.7.147 Реліз магістерської роботи V-17.0: очищення всієї історії редагувань та коментарів (`EP-MS`)",
+          "level": 3,
+          "paragraphs": [],
+          "code_blocks": [],
+          "items": [
+            {
+              "type": "text",
+              "raw_text": "**Епік:** `EP-MS`.",
+              "subitems": []
+            },
+            {
+              "type": "text",
+              "raw_text": "**Файли:** [`MAGISTER/scripts/build_v17_0.py`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/MAGISTER/scripts/build_v17_0.py), [`V-17.0-Магістерська_робота_122.docx`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/MAGISTER/KN/RELEASE/V-17.0-Магістерська_робота_122.docx), [`V-17.0-CHANGELOG.md`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/MAGISTER/KN/RELEASE/V-17.0-CHANGELOG.md).",
+              "subitems": []
+            },
+            {
+              "type": "text",
+              "raw_text": "**Зміни:** видалено `word/comments.xml`, `commentsIds.xml`, `commentsExtensible.xml`, `commentsExtended.xml`, очищено `document.xml.rels` та `[Content_Types].xml`, видалено всі `w:commentRangeStart`, `w:commentRangeEnd`, `w:commentReference` і розгорнуто будь-які `w:ins`/`w:del`. Верифікація: `Comment files in zip: []`, `FROZEN CHECK PASSED (276/276)`.",
+              "subitems": []
+            },
+            {
+              "type": "text",
+              "raw_text": "---",
+              "subitems": []
+            }
+          ]
+        },
+        {
           "title": "0.1.7.146 Реліз магістерської роботи V-16.6: точність посилання на IICTE-2026 та усунення висячих рядків (`EP-MS`)",
           "level": 3,
           "paragraphs": [],

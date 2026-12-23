@@ -30,6 +30,13 @@
   5. *Build Next.js Documentation Site* (`npm run build:docs`) — збірка статичного експорту (`output: "export"`, `trailingSlash: true`, `basePath: "/magisterts-smart-bkt-chain"`).
   6. *Upload Artifact & Deploy Pages* (`actions/upload-pages-artifact@v3` + `actions/deploy-pages@v4`).
 
+### 0.1.7.147 Реліз магістерської роботи V-17.0: очищення всієї історії редагувань та коментарів (`EP-MS`)
+- **Епік:** `EP-MS`.
+- **Файли:** [`MAGISTER/scripts/build_v17_0.py`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/MAGISTER/scripts/build_v17_0.py), [`V-17.0-Магістерська_робота_122.docx`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/MAGISTER/KN/RELEASE/V-17.0-Магістерська_робота_122.docx), [`V-17.0-CHANGELOG.md`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/MAGISTER/KN/RELEASE/V-17.0-CHANGELOG.md).
+- **Зміни:** видалено `word/comments.xml`, `commentsIds.xml`, `commentsExtensible.xml`, `commentsExtended.xml`, очищено `document.xml.rels` та `[Content_Types].xml`, видалено всі `w:commentRangeStart`, `w:commentRangeEnd`, `w:commentReference` і розгорнуто будь-які `w:ins`/`w:del`. Верифікація: `Comment files in zip: []`, `FROZEN CHECK PASSED (276/276)`.
+
+---
+
 ### 0.1.7.146 Реліз магістерської роботи V-16.6: точність посилання на IICTE-2026 та усунення висячих рядків (`EP-MS`)
 - **Епік:** `EP-MS`.
 - **Файли:** [`MAGISTER/scripts/build_v16_6.py`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/MAGISTER/scripts/build_v16_6.py), [`V-16.6-Магістерська_робота_122.docx`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/MAGISTER/KN/RELEASE/V-16.6-Магістерська_робота_122.docx), [`V-16.6-CHANGELOG.md`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/MAGISTER/KN/RELEASE/V-16.6-CHANGELOG.md).

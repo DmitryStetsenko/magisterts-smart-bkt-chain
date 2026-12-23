@@ -5,6 +5,8 @@
 ## 📅 23 грудня 2026 року
 
 ### ✅ Що зроблено за день:
+- **Реліз магістерської роботи `V-17.0` (`EP-MS`):**
+  - Створено [`MAGISTER/scripts/build_v17_0.py`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/MAGISTER/scripts/build_v17_0.py) і зібрано чистий фінальний реліз [`V-17.0-Магістерська_робота_122.docx`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/MAGISTER/KN/RELEASE/V-17.0-Магістерська_робота_122.docx) ([`V-17.0-CHANGELOG.md`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/MAGISTER/KN/RELEASE/V-17.0-CHANGELOG.md)): повністю видалено всю історію редагувань і коментарів (`word/comments*.xml`, `commentRangeStart/End/Reference`, `w:ins`/`w:del` та посилання в `rels`/`[Content_Types].xml`); заморожений текст (`276/276`), 14 скріншотів, 19 таблиць і 23 формули `<m:oMath>` збережено.
 - **Реліз магістерської роботи `V-16.6` (`EP-MS`):**
   - Створено [`MAGISTER/scripts/build_v16_6.py`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/MAGISTER/scripts/build_v16_6.py) і зібрано реліз [`V-16.6-Магістерська_робота_122.docx`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/MAGISTER/KN/RELEASE/V-16.6-Магістерська_робота_122.docx) ([`V-16.6-CHANGELOG.md`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/MAGISTER/KN/RELEASE/V-16.6-CHANGELOG.md)): уточнено посилання на апробацію IICTE-2026 `[49]` у `ЗАГАЛЬНИХ ВИСНОВКАХ` (прибрано з пункту 5 про `RMSE`/`AUC-ROC`/блокчейн і прив’язано до теоретичної моделі), укомпактовано `ЗАГАЛЬНІ ВИСНОВКИ` та `СПИСОК ВИКОРИСТАНИХ ДЖЕРЕЛ` (`line_spacing=1.4`, `keep_together`, `widow_control`) для усунення висячих 1–2 рядків на новій сторінці.
 - **Реліз магістерської роботи `V-16.5` та оновлення `THESIS_RULES.md` (`EP-MS`):**
