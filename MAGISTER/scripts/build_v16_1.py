@@ -385,6 +385,15 @@ def build():
     # 6. Append full V-3.2 technical documentation as ДОДАТОК А
     append_appendix_a(doc)
 
+    # Change 'Навчальний простір первинної дидактики' from Heading 2 to normal (bold)
+    # so it does not appear as a separate subsection in Google Docs / Word outline,
+    # without changing a single character of its text.
+    for p in doc.paragraphs:
+        if p.text.strip() == "Навчальний простір первинної дидактики":
+            p.style = "normal"
+            for r in p.runs:
+                set_run_font(r, size_pt=14, bold=True)
+
     # 7. Clean up remaining AI cliche in Section 1.1 (outside frozen zone)
     for p in doc.paragraphs:
         if "Стрімкий розвиток генеративного штучного інтелекту" in p.text:
