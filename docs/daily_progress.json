@@ -16,6 +16,21 @@
           "items": [
             {
               "type": "text",
+              "raw_text": "**Реліз магістерської роботи `V-16.5` та оновлення `THESIS_RULES.md` (`EP-MS`):**",
+              "subitems": []
+            },
+            {
+              "type": "text",
+              "raw_text": "Створено [`MAGISTER/scripts/build_v16_5.py`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/MAGISTER/scripts/build_v16_5.py) і зібрано реліз [`V-16.5-Магістерська_робота_122.docx`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/MAGISTER/KN/RELEASE/V-16.5-Магістерська_робота_122.docx) ([`V-16.5-CHANGELOG.md`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/MAGISTER/KN/RELEASE/V-16.5-CHANGELOG.md)): приведено **всі 94 абзаци лістингів коду** (включно з `Лістинг 2.2`) до єдиного широкого стилю `V-3.2` (`Consolas 8.5 pt`, `left=0`, `#F8FAFC`, `#CBD5E1`, `#0284C7`); у всіх 19 таблицях прибрано `Justify` (шапка та короткі дані — по центру, текстові описи — по лівому краю, вертикальне центрування).",
+              "subitems": []
+            },
+            {
+              "type": "text",
+              "raw_text": "У [`MAGISTER/THESIS_RULES.md`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/MAGISTER/THESIS_RULES.md) зафіксовано стандарти оформлення таблиць, лістингів коду, `ЗМІСТУ` та додатків.",
+              "subitems": []
+            },
+            {
+              "type": "text",
               "raw_text": "**Реліз магістерської роботи `V-16.4` (`EP-MS`):**",
               "subitems": []
             },

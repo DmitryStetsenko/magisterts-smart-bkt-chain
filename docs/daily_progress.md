@@ -5,6 +5,9 @@
 ## 📅 23 грудня 2026 року
 
 ### ✅ Що зроблено за день:
+- **Реліз магістерської роботи `V-16.5` та оновлення `THESIS_RULES.md` (`EP-MS`):**
+  - Створено [`MAGISTER/scripts/build_v16_5.py`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/MAGISTER/scripts/build_v16_5.py) і зібрано реліз [`V-16.5-Магістерська_робота_122.docx`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/MAGISTER/KN/RELEASE/V-16.5-Магістерська_робота_122.docx) ([`V-16.5-CHANGELOG.md`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/MAGISTER/KN/RELEASE/V-16.5-CHANGELOG.md)): приведено **всі 94 абзаци лістингів коду** (включно з `Лістинг 2.2`) до єдиного широкого стилю `V-3.2` (`Consolas 8.5 pt`, `left=0`, `#F8FAFC`, `#CBD5E1`, `#0284C7`); у всіх 19 таблицях прибрано `Justify` (шапка та короткі дані — по центру, текстові описи — по лівому краю, вертикальне центрування).
+  - У [`MAGISTER/THESIS_RULES.md`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/MAGISTER/THESIS_RULES.md) зафіксовано стандарти оформлення таблиць, лістингів коду, `ЗМІСТУ` та додатків.
 - **Реліз магістерської роботи `V-16.4` (`EP-MS`):**
   - Створено [`MAGISTER/scripts/build_v16_4.py`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/MAGISTER/scripts/build_v16_4.py) і зібрано реліз [`V-16.4-Магістерська_робота_122.docx`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/MAGISTER/KN/RELEASE/V-16.4-Магістерська_робота_122.docx) ([`V-16.4-CHANGELOG.md`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/MAGISTER/KN/RELEASE/V-16.4-CHANGELOG.md)): виправлено порядок у `ЗМІСТ` (`ЗАГАЛЬНІ ВИСНОВКИ` → `ДЕКЛАРУВАННЯ...` → `СПИСОК...` → `ДОДАТОК А`) і скорочено назву `ДОДАТОК А` для розміщення на одному аркуші; у таблицях захищено мінімальну ширину під найдовше слово (без по-літерних переносів); усі 22 блоки коду по всій роботі приведено до єдиного широкого стилю `V-3.2` (`Consolas 8.5 pt`, `left=0`, `#F8FAFC`, `#0284C7`).
 - **Реліз магістерської роботи `V-16.3` (`EP-MS`):**

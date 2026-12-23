@@ -30,6 +30,13 @@
   5. *Build Next.js Documentation Site* (`npm run build:docs`) — збірка статичного експорту (`output: "export"`, `trailingSlash: true`, `basePath: "/magisterts-smart-bkt-chain"`).
   6. *Upload Artifact & Deploy Pages* (`actions/upload-pages-artifact@v3` + `actions/deploy-pages@v4`).
 
+### 0.1.7.145 Реліз магістерської роботи V-16.5: уніфікація всіх лістингів (включно з Лістинг 2.2), вирівнювання таблиць та оновлення THESIS_RULES.md (`EP-MS`)
+- **Епік:** `EP-MS`.
+- **Файли:** [`MAGISTER/scripts/build_v16_5.py`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/MAGISTER/scripts/build_v16_5.py), [`V-16.5-Магістерська_робота_122.docx`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/MAGISTER/KN/RELEASE/V-16.5-Магістерська_робота_122.docx), [`V-16.5-CHANGELOG.md`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/MAGISTER/KN/RELEASE/V-16.5-CHANGELOG.md), [`MAGISTER/THESIS_RULES.md`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/MAGISTER/THESIS_RULES.md).
+- **Зміни:** виявлено й переведено до єдиного стилю всі 94 абзаци лістингів коду (зокрема `Лістинг 2.2`, який раніше був у `Courier New` без рамки); у всіх 19 таблицях прибрано `JUSTIFY` (шапка й короткі числові/кодові колонки `<= 28` символів — `CENTER`, описи — `LEFT`, вертикально `center`); правила закріплено в `THESIS_RULES.md`. Верифікація: `FROZEN CHECK PASSED (276/276)`, `Code paragraphs without 0284C7: []`, `Table cells with JUSTIFY: 0`.
+
+---
+
 ### 0.1.7.144 Реліз магістерської роботи V-16.4: порядок ЗМІСТУ, захист слів у таблицях та єдиний широкий стиль блоків коду (`EP-MS`)
 - **Епік:** `EP-MS`.
 - **Файли:** [`MAGISTER/scripts/build_v16_4.py`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/MAGISTER/scripts/build_v16_4.py), [`V-16.4-Магістерська_робота_122.docx`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/MAGISTER/KN/RELEASE/V-16.4-Магістерська_робота_122.docx), [`V-16.4-CHANGELOG.md`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/MAGISTER/KN/RELEASE/V-16.4-CHANGELOG.md).
