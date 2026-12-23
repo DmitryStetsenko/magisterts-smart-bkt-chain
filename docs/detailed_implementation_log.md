@@ -30,6 +30,13 @@
   5. *Build Next.js Documentation Site* (`npm run build:docs`) — збірка статичного експорту (`output: "export"`, `trailingSlash: true`, `basePath: "/magisterts-smart-bkt-chain"`).
   6. *Upload Artifact & Deploy Pages* (`actions/upload-pages-artifact@v3` + `actions/deploy-pages@v4`).
 
+### 0.1.7.146 Реліз магістерської роботи V-16.6: точність посилання на IICTE-2026 та усунення висячих рядків (`EP-MS`)
+- **Епік:** `EP-MS`.
+- **Файли:** [`MAGISTER/scripts/build_v16_6.py`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/MAGISTER/scripts/build_v16_6.py), [`V-16.6-Магістерська_робота_122.docx`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/MAGISTER/KN/RELEASE/V-16.6-Магістерська_робота_122.docx), [`V-16.6-CHANGELOG.md`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/MAGISTER/KN/RELEASE/V-16.6-CHANGELOG.md).
+- **Зміни:** у `ЗАГАЛЬНИХ ВИСНОВКАХ` прибрано некоректну прив’язку `[49]` до пункту 5 (`RMSE`/`AUC-ROC`/газ) і перенесено до теоретико-модельної частини; укомпактовано `ЗАГАЛЬНІ ВИСНОВКИ` та нормалізовано інтервал (`1.4`) і `keep_together` у `СПИСКУ ВИКОРИСТАНИХ ДЖЕРЕЛ` для усунення перенесення 2 останніх рядків на окремий аркуш. Верифікація: `FROZEN CHECK PASSED (276/276)`.
+
+---
+
 ### 0.1.7.145 Реліз магістерської роботи V-16.5: уніфікація всіх лістингів (включно з Лістинг 2.2), вирівнювання таблиць та оновлення THESIS_RULES.md (`EP-MS`)
 - **Епік:** `EP-MS`.
 - **Файли:** [`MAGISTER/scripts/build_v16_5.py`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/MAGISTER/scripts/build_v16_5.py), [`V-16.5-Магістерська_робота_122.docx`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/MAGISTER/KN/RELEASE/V-16.5-Магістерська_робота_122.docx), [`V-16.5-CHANGELOG.md`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/MAGISTER/KN/RELEASE/V-16.5-CHANGELOG.md), [`MAGISTER/THESIS_RULES.md`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/MAGISTER/THESIS_RULES.md).

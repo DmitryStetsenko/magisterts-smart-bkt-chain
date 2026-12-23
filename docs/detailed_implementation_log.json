@@ -120,6 +120,34 @@
           ]
         },
         {
+          "title": "0.1.7.146 Реліз магістерської роботи V-16.6: точність посилання на IICTE-2026 та усунення висячих рядків (`EP-MS`)",
+          "level": 3,
+          "paragraphs": [],
+          "code_blocks": [],
+          "items": [
+            {
+              "type": "text",
+              "raw_text": "**Епік:** `EP-MS`.",
+              "subitems": []
+            },
+            {
+              "type": "text",
+              "raw_text": "**Файли:** [`MAGISTER/scripts/build_v16_6.py`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/MAGISTER/scripts/build_v16_6.py), [`V-16.6-Магістерська_робота_122.docx`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/MAGISTER/KN/RELEASE/V-16.6-Магістерська_робота_122.docx), [`V-16.6-CHANGELOG.md`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/MAGISTER/KN/RELEASE/V-16.6-CHANGELOG.md).",
+              "subitems": []
+            },
+            {
+              "type": "text",
+              "raw_text": "**Зміни:** у `ЗАГАЛЬНИХ ВИСНОВКАХ` прибрано некоректну прив’язку `[49]` до пункту 5 (`RMSE`/`AUC-ROC`/газ) і перенесено до теоретико-модельної частини; укомпактовано `ЗАГАЛЬНІ ВИСНОВКИ` та нормалізовано інтервал (`1.4`) і `keep_together` у `СПИСКУ ВИКОРИСТАНИХ ДЖЕРЕЛ` для усунення перенесення 2 останніх рядків на окремий аркуш. Верифікація: `FROZEN CHECK PASSED (276/276)`.",
+              "subitems": []
+            },
+            {
+              "type": "text",
+              "raw_text": "---",
+              "subitems": []
+            }
+          ]
+        },
+        {
           "title": "0.1.7.145 Реліз магістерської роботи V-16.5: уніфікація всіх лістингів (включно з Лістинг 2.2), вирівнювання таблиць та оновлення THESIS_RULES.md (`EP-MS`)",
           "level": 3,
           "paragraphs": [],

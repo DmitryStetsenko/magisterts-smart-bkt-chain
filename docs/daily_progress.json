@@ -16,6 +16,16 @@
           "items": [
             {
               "type": "text",
+              "raw_text": "**Реліз магістерської роботи `V-16.6` (`EP-MS`):**",
+              "subitems": []
+            },
+            {
+              "type": "text",
+              "raw_text": "Створено [`MAGISTER/scripts/build_v16_6.py`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/MAGISTER/scripts/build_v16_6.py) і зібрано реліз [`V-16.6-Магістерська_робота_122.docx`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/MAGISTER/KN/RELEASE/V-16.6-Магістерська_робота_122.docx) ([`V-16.6-CHANGELOG.md`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/MAGISTER/KN/RELEASE/V-16.6-CHANGELOG.md)): уточнено посилання на апробацію IICTE-2026 `[49]` у `ЗАГАЛЬНИХ ВИСНОВКАХ` (прибрано з пункту 5 про `RMSE`/`AUC-ROC`/блокчейн і прив’язано до теоретичної моделі), укомпактовано `ЗАГАЛЬНІ ВИСНОВКИ` та `СПИСОК ВИКОРИСТАНИХ ДЖЕРЕЛ` (`line_spacing=1.4`, `keep_together`, `widow_control`) для усунення висячих 1–2 рядків на новій сторінці.",
+              "subitems": []
+            },
+            {
+              "type": "text",
               "raw_text": "**Реліз магістерської роботи `V-16.5` та оновлення `THESIS_RULES.md` (`EP-MS`):**",
               "subitems": []
             },
