@@ -89,7 +89,7 @@ def insert_heading1_before(anchor_p, text, page_break=True):
     pf.alignment = WD_ALIGN_PARAGRAPH.CENTER
     pf.page_break_before = page_break
     r = p.add_run(text)
-    set_run_font(r, size_pt=14, bold=True)
+    set_run_font(r, size_pt=14, bold=True, color=RGBColor(0, 0, 0))
     return p
 
 

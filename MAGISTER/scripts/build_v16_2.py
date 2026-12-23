@@ -39,7 +39,7 @@ def append_appendix_a_with_headings(doc):
     pf_app.line_spacing = 1.5
     pf_app.alignment = WD_ALIGN_PARAGRAPH.CENTER
     pf_app.page_break_before = True
-    v161.set_run_font(p_app.add_run("ДОДАТОК А"), size_pt=14, bold=True)
+    v161.set_run_font(p_app.add_run("ДОДАТОК А"), size_pt=14, bold=True, color=RGBColor(0, 0, 0))
 
     p_sub = doc.add_paragraph()
     pf_sub = p_sub.paragraph_format
@@ -118,7 +118,7 @@ def append_appendix_a_with_headings(doc):
                 pf.line_spacing = 1.5
                 pf.alignment = WD_ALIGN_PARAGRAPH.LEFT
                 pf.keep_with_next = True
-                v161.set_run_font(p_new.add_run(txt), size_pt=14, bold=True)
+                v161.set_run_font(p_new.add_run(txt), size_pt=14, bold=True, color=RGBColor(0, 0, 0))
             elif style_name.startswith("Heading"):
                 p_new.style = "Heading 3"
                 pf = p_new.paragraph_format
@@ -128,7 +128,7 @@ def append_appendix_a_with_headings(doc):
                 pf.line_spacing = 1.5
                 pf.alignment = WD_ALIGN_PARAGRAPH.LEFT
                 pf.keep_with_next = True
-                v161.set_run_font(p_new.add_run(txt), size_pt=14, bold=True)
+                v161.set_run_font(p_new.add_run(txt), size_pt=14, bold=True, color=RGBColor(0, 0, 0))
             elif is_code:
                 pf = p_new.paragraph_format
                 pf.first_line_indent = Cm(0)
