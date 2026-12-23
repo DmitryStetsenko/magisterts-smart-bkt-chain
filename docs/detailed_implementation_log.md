@@ -30,6 +30,17 @@
   5. *Build Next.js Documentation Site* (`npm run build:docs`) — збірка статичного експорту (`output: "export"`, `trailingSlash: true`, `basePath: "/magisterts-smart-bkt-chain"`).
   6. *Upload Artifact & Deploy Pages* (`actions/upload-pages-artifact@v3` + `actions/deploy-pages@v4`).
 
+### 0.1.7.141 Реліз магістерської роботи V-16.1: перенесення повної технічної документації V-3.2 у Додаток А та професійне декларування ШІ (`EP-MS`)
+- **Епік:** `EP-MS` (Магістерська робота 122 «Комп'ютерні науки»).
+- **Скрипт збірки та артефакти:** [`MAGISTER/scripts/build_v16_1.py`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/MAGISTER/scripts/build_v16_1.py), [`V-16.1-Магістерська_робота_122.docx`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/MAGISTER/KN/RELEASE/V-16.1-Магістерська_робота_122.docx), [`V-16.1-CHANGELOG.md`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/MAGISTER/KN/RELEASE/V-16.1-CHANGELOG.md).
+- **Технічні деталі релізу:**
+  1. **Повернення Розділу 3 до замороженого стану:** прибрано тимчасові `3.5–3.6`; `Розділ 2` та `Розділ 3.1–3.4` збігаються на 100% (276/276 абзаців) із `Магістерська Стеценко (частина на перевірку).docx`, збережено 23 `<m:oMath>` та `word/comments.xml`.
+  2. **`ДОДАТОК А`:** повністю інтегровано `V-3.2-Технічна_документація_застосунку.docx` (усі розділи, 7 таблиць, лістинги, 14 скріншотів) після списку джерел із посиланнями `(див. додаток А)` у Вступі, Висновках до розділу 3 та Загальних висновках.
+  3. **Декларування ШІ від першої особи:** описано використання виключно екосистеми **Google Gemini** (*Antigravity* + *Google Gemini API*) із розмежуванням продукту та інженерної практики (типізація TypeScript, контроль перевикористання, `Jest`/`Playwright`, логування, реєстри компонентів, декомпозиція і нумерація задач у Jira `[SBC-XXX][EP-YYY]`).
+  4. **Верифікація:** `FROZEN CHECK PASSED (276/276)`, `AI cliches: []`, `Tables: 19`, `Media: 14`, `Words: 19 512` (~111.5 стор.).
+
+---
+
 ### 0.1.7.140 Реліз магістерської роботи V-16.0: інтеграція технічного опису V-3.2 та узгодження за зауваженнями керівника (`EP-MS`)
 - **Епік:** `EP-MS` (Магістерська робота 122 «Комп'ютерні науки»).
 - **Скрипт збірки та артефакти:** [`MAGISTER/scripts/build_v16_0.py`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/MAGISTER/scripts/build_v16_0.py), [`V-16.0-Магістерська_робота_122.docx`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/MAGISTER/KN/RELEASE/V-16.0-Магістерська_робота_122.docx), [`V-16.0-CHANGELOG.md`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/MAGISTER/KN/RELEASE/V-16.0-CHANGELOG.md).
