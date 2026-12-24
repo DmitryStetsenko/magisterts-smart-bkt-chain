@@ -30,6 +30,13 @@
   5. *Build Next.js Documentation Site* (`npm run build:docs`) — збірка статичного експорту (`output: "export"`, `trailingSlash: true`, `basePath: "/magisterts-smart-bkt-chain"`).
   6. *Upload Artifact & Deploy Pages* (`actions/upload-pages-artifact@v3` + `actions/deploy-pages@v4`).
 
+### 0.1.7.148 Реліз магістерської роботи V-17.1: додано опубліковану статтю [50] зі збірника ФКНМФЕ 2026 (`EP-MS`)
+- **Епік:** `EP-MS`.
+- **Файли:** [`MAGISTER/scripts/build_v17_1.py`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/MAGISTER/scripts/build_v17_1.py), [`V-17.1-Магістерська_робота_122.docx`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/MAGISTER/KN/RELEASE/V-17.1-Магістерська_робота_122.docx), [`V-17.1-CHANGELOG.md`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/MAGISTER/KN/RELEASE/V-17.1-CHANGELOG.md).
+- **Зміни:** до `СПИСКУ ВИКОРИСТАНИХ ДЖЕРЕЛ` додано статтю позицією `50` (Стеценко Д. В., *Збірник наукових праць ФКНМФЕ ПНПУ*, 2026, С. 128–129); оновлено `ВСТУП` (50 джерел, стаття `[50]` + тези IICTE-2026 `[49]`) та `ЗАГАЛЬНІ ВИСНОВКИ`; збережено чистий XML без коментарів/правок (`Comment files: []`, `FROZEN CHECK PASSED 276/276`).
+
+---
+
 ### 0.1.7.147 Реліз магістерської роботи V-17.0: очищення всієї історії редагувань та коментарів (`EP-MS`)
 - **Епік:** `EP-MS`.
 - **Файли:** [`MAGISTER/scripts/build_v17_0.py`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/MAGISTER/scripts/build_v17_0.py), [`V-17.0-Магістерська_робота_122.docx`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/MAGISTER/KN/RELEASE/V-17.0-Магістерська_робота_122.docx), [`V-17.0-CHANGELOG.md`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/MAGISTER/KN/RELEASE/V-17.0-CHANGELOG.md).
