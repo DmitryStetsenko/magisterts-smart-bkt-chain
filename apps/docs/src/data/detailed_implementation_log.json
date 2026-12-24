@@ -120,7 +120,7 @@
           ]
         },
         {
-          "title": "0.1.7.148 Реліз магістерської роботи V-17.1: додано опубліковану статтю [50] зі збірника ФКНМФЕ 2026 (`EP-MS`)",
+          "title": "0.1.7.148 Фіналізація релізу магістерської роботи V-17.0 (об’єднання з V-17.1 та видалення V-17.1) (`EP-MS`)",
           "level": 3,
           "paragraphs": [],
           "code_blocks": [],
@@ -132,12 +132,12 @@
             },
             {
               "type": "text",
-              "raw_text": "**Файли:** [`MAGISTER/scripts/build_v17_1.py`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/MAGISTER/scripts/build_v17_1.py), [`V-17.1-Магістерська_робота_122.docx`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/MAGISTER/KN/RELEASE/V-17.1-Магістерська_робота_122.docx), [`V-17.1-CHANGELOG.md`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/MAGISTER/KN/RELEASE/V-17.1-CHANGELOG.md).",
+              "raw_text": "**Файли:** [`V-17.0-Магістерська_робота_122.docx`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/MAGISTER/KN/RELEASE/V-17.0-Магістерська_робота_122.docx), [`V-17.0-CHANGELOG.md`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/MAGISTER/KN/RELEASE/V-17.0-CHANGELOG.md).",
               "subitems": []
             },
             {
               "type": "text",
-              "raw_text": "**Зміни:** до `СПИСКУ ВИКОРИСТАНИХ ДЖЕРЕЛ` додано статтю позицією `50` (Стеценко Д. В., *Збірник наукових праць ФКНМФЕ ПНПУ*, 2026, С. 128–129); оновлено `ВСТУП` (50 джерел, стаття `[50]` + тези IICTE-2026 `[49]`) та `ЗАГАЛЬНІ ВИСНОВКИ`; збережено чистий XML без коментарів/правок (`Comment files: []`, `FROZEN CHECK PASSED 276/276`).",
+              "raw_text": "**Зміни:** автор зберіг фінальну версію зі змінами `V-17.1` (додана стаття `[50]` зі збірника ФКНМФЕ 2026, `50` джерел, без коментарів і ревізій) та правками верстки під іменем `V-17.0-Магістерська_робота_122.docx`; проміжні файли релізу `V-17.1` видалено. Верифікація: `745` абзаців, `19` таблиць, `14` медіа, `23` `<m:oMath>`, `comments: []`.",
               "subitems": []
             },
             {

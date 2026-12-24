@@ -16,22 +16,17 @@
           "items": [
             {
               "type": "text",
-              "raw_text": "**Реліз магістерської роботи `V-17.1` (`EP-MS`):**",
+              "raw_text": "**Фіналізація релізу магістерської роботи `V-17.0` (`EP-MS`):**",
               "subitems": []
             },
             {
               "type": "text",
-              "raw_text": "Створено [`MAGISTER/scripts/build_v17_1.py`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/MAGISTER/scripts/build_v17_1.py) і зібрано реліз [`V-17.1-Магістерська_робота_122.docx`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/MAGISTER/KN/RELEASE/V-17.1-Магістерська_робота_122.docx) ([`V-17.1-CHANGELOG.md`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/MAGISTER/KN/RELEASE/V-17.1-CHANGELOG.md)) на базі чистого `V-17.0`.",
+              "raw_text": "Зафіксовано оновлений користувачем фінальний реліз [`V-17.0-Магістерська_робота_122.docx`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/MAGISTER/KN/RELEASE/V-17.0-Магістерська_робота_122.docx) (об’єднано зміни з `V-17.1` — стаття `[50]` зі збірника [`Збірник ФКНМФЕ 2026.pdf`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/MAGISTER/KN/docs/Збірник%20ФКНМФЕ%202026.pdf) + тези IICTE-2026 `[49]` + фінальні правки верстки), видалено проміжні файли `V-17.1`.",
               "subitems": []
             },
             {
               "type": "text",
-              "raw_text": "Додано опубліковану статтю зі збірника [`Збірник ФКНМФЕ 2026.pdf`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/MAGISTER/KN/docs/Збірник%20ФКНМФЕ%202026.pdf) (с. 128–129) позицією **`[50]`** до `СПИСКУ ВИКОРИСТАНИХ ДЖЕРЕЛ` (`50` найменувань, міжрядковий інтервал `1.35` і `keep_together` проти висячих рядків), а також оновлено `ВСТУП` (*Апробація результатів роботи та публікації*: стаття `[50]` + тези IICTE-2026 `[49]`) і `ЗАГАЛЬНІ ВИСНОВКИ`.",
-              "subitems": []
-            },
-            {
-              "type": "text",
-              "raw_text": "Верифікація: заморожений текст (`276/276` абзаців) без змін, коментарі та історія редагувань відсутні (`Comment files: []`).",
+              "raw_text": "Верифікація: 745 непорожніх абзаців (100% текстова відповідність), 19 таблиць, 14 скріншотів, 23 формули `<m:oMath>`, коментарі та історія редагувань відсутні (`comments: []`).",
               "subitems": []
             }
           ]
