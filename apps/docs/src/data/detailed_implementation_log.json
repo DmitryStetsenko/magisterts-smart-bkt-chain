@@ -120,6 +120,34 @@
           ]
         },
         {
+          "title": "0.1.7.149 Реліз магістерської роботи V-17.2: реорганізація на 4 розділи + 2 додатки, зв’язні висновки та заміна тире (`EP-MS`)",
+          "level": 3,
+          "paragraphs": [],
+          "code_blocks": [],
+          "items": [
+            {
+              "type": "text",
+              "raw_text": "**Епік:** `EP-MS`.",
+              "subitems": []
+            },
+            {
+              "type": "text",
+              "raw_text": "**Файли:** [`MAGISTER/scripts/patch_v17_1.py`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/MAGISTER/scripts/patch_v17_1.py), [`MAGISTER/scripts/reorganize_v17_1.py`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/MAGISTER/scripts/reorganize_v17_1.py), [`V-17.2-Магістерська_робота_122.docx`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/MAGISTER/KN/RELEASE/V-17.2-Магістерська_робота_122.docx), [`V-17.2-CHANGELOG.md`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/MAGISTER/KN/RELEASE/V-17.2-CHANGELOG.md), [`MAGISTER/THESIS_RULES.md`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/MAGISTER/THESIS_RULES.md).",
+              "subitems": []
+            },
+            {
+              "type": "text",
+              "raw_text": "**Зміни:** прибрано 6 дублюючих заголовків, замінено всі 87 довгих тире (`—` → `–`); `РОЗДІЛ 5` перенесено в `3.5`, `V-3.2` переведено в `РОЗДІЛ 4` (`4.1`–`4.4`), процес розробки перенесено в `ДОДАТОК А`, декларування ШІ — в `ДОДАТОК Б`; `Висновки до розділу 3` та `4` сформовано зв’язним абзацним текстом; оновлено `ЗМІСТ` та `THESIS_RULES.md`. Верифікація: `FROZEN CHECK PASSED (276/276)`.",
+              "subitems": []
+            },
+            {
+              "type": "text",
+              "raw_text": "---",
+              "subitems": []
+            }
+          ]
+        },
+        {
           "title": "0.1.7.148 Фіналізація релізу магістерської роботи V-17.0 (об’єднання з V-17.1 та видалення V-17.1) (`EP-MS`)",
           "level": 3,
           "paragraphs": [],

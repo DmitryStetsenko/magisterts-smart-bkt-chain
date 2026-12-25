@@ -2,6 +2,48 @@
   "project_title": "📅 Журнал розробки та прогресу проєкту (Daily Progress Log)",
   "sections": [
     {
+      "title": "📅 25 грудня 2026 року",
+      "level": 2,
+      "paragraphs": [],
+      "code_blocks": [],
+      "items": [],
+      "subsections": [
+        {
+          "title": "✅ Що зроблено за день:",
+          "level": 3,
+          "paragraphs": [],
+          "code_blocks": [],
+          "items": [
+            {
+              "type": "text",
+              "raw_text": "**Реліз магістерської роботи `V-17.2` та оновлення `THESIS_RULES.md` (`EP-MS`):**",
+              "subitems": []
+            },
+            {
+              "type": "text",
+              "raw_text": "Створено [`MAGISTER/scripts/patch_v17_1.py`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/MAGISTER/scripts/patch_v17_1.py) та [`MAGISTER/scripts/reorganize_v17_1.py`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/MAGISTER/scripts/reorganize_v17_1.py), зібрано реліз [`V-17.2-Магістерська_робота_122.docx`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/MAGISTER/KN/RELEASE/V-17.2-Магістерська_робота_122.docx) ([`V-17.2-CHANGELOG.md`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/MAGISTER/KN/RELEASE/V-17.2-CHANGELOG.md)).",
+              "subitems": []
+            },
+            {
+              "type": "text",
+              "raw_text": "Видалено 6 дублюючих заголовків, усі 87 довгих тире (`—`) замінено на звичайні (`–`).",
+              "subitems": []
+            },
+            {
+              "type": "text",
+              "raw_text": "Реорганізовано структуру на 4 розділи та 2 додатки: колишній `РОЗДІЛ 5` став підрозділом `3.5` (зі згадкою `додатка А`), колишній `ДОДАТОК А` (`V-3.2`) став `РОЗДІЛОМ 4` (`4.1`–`4.4`), колишній `РОЗДІЛ 4` перенесено у `ДОДАТОК А`, а `ДЕКЛАРУВАННЯ ВИКОРИСТАННЯ ШТУЧНОГО ІНТЕЛЕКТУ` — у `ДОДАТОК Б` (зі згадкою у `ВСТУПІ`).",
+              "subitems": []
+            },
+            {
+              "type": "text",
+              "raw_text": "`Висновки до розділу 3` і `Висновки до розділу 4` переведено у зв’язний абзацний текст без списків; у [`MAGISTER/THESIS_RULES.md`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/MAGISTER/THESIS_RULES.md) закріплено правила оформлення додатків без `Heading`-підзаголовків та зв’язних висновків до розділів.",
+              "subitems": []
+            }
+          ]
+        }
+      ]
+    },
+    {
       "title": "📅 24 грудня 2026 року",
       "level": 2,
       "paragraphs": [],

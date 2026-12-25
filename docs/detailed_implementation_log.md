@@ -30,6 +30,13 @@
   5. *Build Next.js Documentation Site* (`npm run build:docs`) — збірка статичного експорту (`output: "export"`, `trailingSlash: true`, `basePath: "/magisterts-smart-bkt-chain"`).
   6. *Upload Artifact & Deploy Pages* (`actions/upload-pages-artifact@v3` + `actions/deploy-pages@v4`).
 
+### 0.1.7.149 Реліз магістерської роботи V-17.2: реорганізація на 4 розділи + 2 додатки, зв’язні висновки та заміна тире (`EP-MS`)
+- **Епік:** `EP-MS`.
+- **Файли:** [`MAGISTER/scripts/patch_v17_1.py`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/MAGISTER/scripts/patch_v17_1.py), [`MAGISTER/scripts/reorganize_v17_1.py`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/MAGISTER/scripts/reorganize_v17_1.py), [`V-17.2-Магістерська_робота_122.docx`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/MAGISTER/KN/RELEASE/V-17.2-Магістерська_робота_122.docx), [`V-17.2-CHANGELOG.md`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/MAGISTER/KN/RELEASE/V-17.2-CHANGELOG.md), [`MAGISTER/THESIS_RULES.md`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/MAGISTER/THESIS_RULES.md).
+- **Зміни:** прибрано 6 дублюючих заголовків, замінено всі 87 довгих тире (`—` → `–`); `РОЗДІЛ 5` перенесено в `3.5`, `V-3.2` переведено в `РОЗДІЛ 4` (`4.1`–`4.4`), процес розробки перенесено в `ДОДАТОК А`, декларування ШІ — в `ДОДАТОК Б`; `Висновки до розділу 3` та `4` сформовано зв’язним абзацним текстом; оновлено `ЗМІСТ` та `THESIS_RULES.md`. Верифікація: `FROZEN CHECK PASSED (276/276)`.
+
+---
+
 ### 0.1.7.148 Фіналізація релізу магістерської роботи V-17.0 (об’єднання з V-17.1 та видалення V-17.1) (`EP-MS`)
 - **Епік:** `EP-MS`.
 - **Файли:** [`V-17.0-Магістерська_робота_122.docx`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/MAGISTER/KN/RELEASE/V-17.0-Магістерська_робота_122.docx), [`V-17.0-CHANGELOG.md`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/MAGISTER/KN/RELEASE/V-17.0-CHANGELOG.md).
