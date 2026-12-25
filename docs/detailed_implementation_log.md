@@ -30,6 +30,13 @@
   5. *Build Next.js Documentation Site* (`npm run build:docs`) — збірка статичного експорту (`output: "export"`, `trailingSlash: true`, `basePath: "/magisterts-smart-bkt-chain"`).
   6. *Upload Artifact & Deploy Pages* (`actions/upload-pages-artifact@v3` + `actions/deploy-pages@v4`).
 
+### 0.1.7.151 Реліз магістерської роботи V-17.4: спрощення Розділу 4 без дворівневих підрозділів та винесення лістингів і тестування у Додаток Г (`EP-MS`)
+- **Епік:** `EP-MS`.
+- **Файли:** [`MAGISTER/scripts/build_v17_4.py`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/MAGISTER/scripts/build_v17_4.py), [`V-17.4-Магістерська_робота_122.docx`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/MAGISTER/KN/RELEASE/V-17.4-Магістерська_робота_122.docx), [`V-17.4-CHANGELOG.md`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/MAGISTER/KN/RELEASE/V-17.4-CHANGELOG.md).
+- **Зміни:** прибрано всі 19 `Heading 3` (`4.2.1–4.4.3`), `РОЗДІЛ 4` зведено до `4.1`–`4.3` + зв’язних `Висновків до розділу 4` (з 14 скріншотами й табл. `4.1`–`4.3`); 16 лістингів коду, REST API (`Г.1`), інваріанти/конфіги (`Г.2`–`Г.3`) та тестування (`Г.4`) винесено в `ДОДАТОК Г` без `Heading`-підзаголовків; оновлено `ВСТУП`, `ЗАГАЛЬНІ ВИСНОВКИ` та `ЗМІСТ`. Верифікація: `FROZEN CHECK PASSED (276/276)`, `19` таблиць.
+
+---
+
 ### 0.1.7.150 Реліз магістерської роботи V-17.3: полегшення підрозділу 3.5 та винесення первинних даних у Додаток В (`EP-MS`)
 - **Епік:** `EP-MS`.
 - **Файли:** [`MAGISTER/scripts/build_v17_3.py`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/MAGISTER/scripts/build_v17_3.py), [`V-17.3-Магістерська_робота_122.docx`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/MAGISTER/KN/RELEASE/V-17.3-Магістерська_робота_122.docx), [`V-17.3-CHANGELOG.md`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/MAGISTER/KN/RELEASE/V-17.3-CHANGELOG.md).
