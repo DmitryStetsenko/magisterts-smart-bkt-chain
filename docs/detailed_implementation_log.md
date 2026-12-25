@@ -30,6 +30,13 @@
   5. *Build Next.js Documentation Site* (`npm run build:docs`) — збірка статичного експорту (`output: "export"`, `trailingSlash: true`, `basePath: "/magisterts-smart-bkt-chain"`).
   6. *Upload Artifact & Deploy Pages* (`actions/upload-pages-artifact@v3` + `actions/deploy-pages@v4`).
 
+### 0.1.7.150 Реліз магістерської роботи V-17.3: полегшення підрозділу 3.5 та винесення первинних даних у Додаток В (`EP-MS`)
+- **Епік:** `EP-MS`.
+- **Файли:** [`MAGISTER/scripts/build_v17_3.py`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/MAGISTER/scripts/build_v17_3.py), [`V-17.3-Магістерська_робота_122.docx`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/MAGISTER/KN/RELEASE/V-17.3-Магістерська_робота_122.docx), [`V-17.3-CHANGELOG.md`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/MAGISTER/KN/RELEASE/V-17.3-CHANGELOG.md).
+- **Зміни:** прибрано підрозділи `3.5.1–3.5.4` у `3.5` (залишено методику, головні результати, табл. `3.2` та `3.3`); винесено 18-рядкову таблицю параметрів BKT (`В.1`), формули `RMSE`/`MAE`, кейс-стаді (`В.2`) та деталізацію газу (`В.3`) у `ДОДАТОК В` без `Heading`-підзаголовків; оновлено `ВСТУП` та `ЗМІСТ`. Верифікація: `FROZEN CHECK PASSED (276/276)`, `19` таблиць.
+
+---
+
 ### 0.1.7.149 Реліз магістерської роботи V-17.2: реорганізація на 4 розділи + 2 додатки, зв’язні висновки та заміна тире (`EP-MS`)
 - **Епік:** `EP-MS`.
 - **Файли:** [`MAGISTER/scripts/patch_v17_1.py`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/MAGISTER/scripts/patch_v17_1.py), [`MAGISTER/scripts/reorganize_v17_1.py`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/MAGISTER/scripts/reorganize_v17_1.py), [`V-17.2-Магістерська_робота_122.docx`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/MAGISTER/KN/RELEASE/V-17.2-Магістерська_робота_122.docx), [`V-17.2-CHANGELOG.md`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/MAGISTER/KN/RELEASE/V-17.2-CHANGELOG.md), [`MAGISTER/THESIS_RULES.md`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/MAGISTER/THESIS_RULES.md).

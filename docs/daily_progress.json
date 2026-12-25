@@ -16,6 +16,26 @@
           "items": [
             {
               "type": "text",
+              "raw_text": "**Реліз магістерської роботи `V-17.3` (`EP-MS`):**",
+              "subitems": []
+            },
+            {
+              "type": "text",
+              "raw_text": "Створено [`MAGISTER/scripts/build_v17_3.py`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/MAGISTER/scripts/build_v17_3.py) і зібрано реліз [`V-17.3-Магістерська_робота_122.docx`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/MAGISTER/KN/RELEASE/V-17.3-Магістерська_робота_122.docx) ([`V-17.3-CHANGELOG.md`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/MAGISTER/KN/RELEASE/V-17.3-CHANGELOG.md)).",
+              "subitems": []
+            },
+            {
+              "type": "text",
+              "raw_text": "Полегшено підрозділ `3.5`: прибрано внутрішні підрозділи `3.5.1–3.5.4`, залишено головний виклад і дві зведені таблиці (`3.2`, `3.3`).",
+              "subitems": []
+            },
+            {
+              "type": "text",
+              "raw_text": "Створено `ДОДАТОК В` (*Первинні дані та деталізовані результати експериментального дослідження*, без `Heading`-підзаголовків), куди винесено 18-рядкову таблицю параметрів BKT (`В.1`), формули метрик `RMSE`/`MAE`, 5-кроковий кейс-стаді (`В.2`) та деталізацію газу Polygon PoS (`В.3`); оновлено `ВСТУП` та `ЗМІСТ`. Верифікація: `FROZEN CHECK PASSED (276/276)`, `19` таблиць.",
+              "subitems": []
+            },
+            {
+              "type": "text",
               "raw_text": "**Реліз магістерської роботи `V-17.2` та оновлення `THESIS_RULES.md` (`EP-MS`):**",
               "subitems": []
             },

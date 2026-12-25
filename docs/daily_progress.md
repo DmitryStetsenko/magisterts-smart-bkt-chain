@@ -5,6 +5,10 @@
 ## 📅 25 грудня 2026 року
 
 ### ✅ Що зроблено за день:
+- **Реліз магістерської роботи `V-17.3` (`EP-MS`):**
+  - Створено [`MAGISTER/scripts/build_v17_3.py`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/MAGISTER/scripts/build_v17_3.py) і зібрано реліз [`V-17.3-Магістерська_робота_122.docx`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/MAGISTER/KN/RELEASE/V-17.3-Магістерська_робота_122.docx) ([`V-17.3-CHANGELOG.md`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/MAGISTER/KN/RELEASE/V-17.3-CHANGELOG.md)).
+  - Полегшено підрозділ `3.5`: прибрано внутрішні підрозділи `3.5.1–3.5.4`, залишено головний виклад і дві зведені таблиці (`3.2`, `3.3`).
+  - Створено `ДОДАТОК В` (*Первинні дані та деталізовані результати експериментального дослідження*, без `Heading`-підзаголовків), куди винесено 18-рядкову таблицю параметрів BKT (`В.1`), формули метрик `RMSE`/`MAE`, 5-кроковий кейс-стаді (`В.2`) та деталізацію газу Polygon PoS (`В.3`); оновлено `ВСТУП` та `ЗМІСТ`. Верифікація: `FROZEN CHECK PASSED (276/276)`, `19` таблиць.
 - **Реліз магістерської роботи `V-17.2` та оновлення `THESIS_RULES.md` (`EP-MS`):**
   - Створено [`MAGISTER/scripts/patch_v17_1.py`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/MAGISTER/scripts/patch_v17_1.py) та [`MAGISTER/scripts/reorganize_v17_1.py`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/MAGISTER/scripts/reorganize_v17_1.py), зібрано реліз [`V-17.2-Магістерська_робота_122.docx`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/MAGISTER/KN/RELEASE/V-17.2-Магістерська_робота_122.docx) ([`V-17.2-CHANGELOG.md`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/MAGISTER/KN/RELEASE/V-17.2-CHANGELOG.md)).
   - Видалено 6 дублюючих заголовків, усі 87 довгих тире (`—`) замінено на звичайні (`–`).
