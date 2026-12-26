@@ -23,7 +23,7 @@ def get_section_3():
 - 1. Основи DOM | `KC_DOM_STYLE` | Алгоритмічна зміна CSS-стилів та класів (`classList.add`, `classList.toggle`) | `KC_DOM_SELECT`;
 - 2. Обробка подій | `KC_EVENT_CLICK` | Реєстрація та обробка кліку мишею (`addEventListener`) | `KC_DOM_SELECT`;
 - 2. Обробка подій | `KC_EVENT_INPUT` | Зчитування та валідація тексту форми (`event.target.value`) | `KC_EVENT_CLICK`;
-- 3. Розгалуження | `KC_LOGIC_IF` | Умовні конструкції перевірки (`if...else`, логічні оператори `&&`, `||`) | `KC_EVENT_INPUT`;
+- 3. Розгалуження | `KC_LOGIC_IF` | Умовні конструкції перевірки (`if...else`, логічні оператори `&&`, `!`) | `KC_EVENT_INPUT`;
 - 3. Розгалуження | `KC_LOGIC_SWITCH` | Множинний вибір та обробка станів радіокнопок і перемикачів | `KC_LOGIC_IF`;
 - 4. Списки та масиви | `KC_ARRAY_BASIC` | Ініціалізація масивів об'єктів та маніпуляція колекціями даних | `KC_DOM_SELECT`;
 - 4. Списки та масиви | `KC_ARRAY_RENDER` | Динамічна генерація DOM-вузлів із масиву через ітератори (`forEach`) | `KC_ARRAY_BASIC`;

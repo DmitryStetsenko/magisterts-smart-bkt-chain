@@ -218,22 +218,33 @@ def render_real_table(doc, raw_table_text):
     set_table_borders(table)
 
     # Пропорційні ширини стовпчиків (загальна робоча ширина аркуша 170 мм)
-    col_widths = []
-    if len(headers) == 5:
-        # 30 + 35 + 35 + 35 + 35 = 170 мм
-        col_widths = [Mm(30), Mm(35), Mm(35), Mm(35), Mm(35)]
-    elif len(headers) == 6:
-        # Для 6-колонкових таблиць (табл. 4.1): 20 + 55 + 24 + 23 + 24 + 24 = 170 мм
-        col_widths = [Mm(20), Mm(55), Mm(24), Mm(23), Mm(24), Mm(24)]
-    elif len(headers) == 4:
-        # 42 + 42 + 43 + 43 = 170 мм
-        col_widths = [Mm(42), Mm(42), Mm(43), Mm(43)]
-    elif len(headers) == 7:
-        # Для 7-колонкових таблиць: 28 + 22 + 24 + 24 + 26 + 22 + 24 = 170 мм
-        col_widths = [Mm(28), Mm(22), Mm(24), Mm(24), Mm(26), Mm(22), Mm(24)]
+    # Розрахунок пропорційно до обсягу тексту з мінімумом під найдовше слово в стовпці
+    n_cols = len(headers)
+    total_mm = 170.0
+    col_avg_len = []
+    col_min_mm = []
+    for c_idx in range(n_cols):
+        col_texts = [headers[c_idx]] + [r[c_idx] for r in data_rows if c_idx < len(r)]
+        clean_texts = [re.sub(r'`', '', t) for t in col_texts]
+        avg_l = sum(len(t) for t in clean_texts) / max(1, len(clean_texts))
+        max_word = max((len(w) for t in clean_texts for w in t.split()), default=4)
+        # ~2.0 мм на символ для 10pt шрифту + 5 мм на внутрішні поля комірки
+        min_w = max(18.0, min(58.0, max_word * 2.0 + 5.0))
+        col_avg_len.append(max(4.0, avg_l))
+        col_min_mm.append(min_w)
+
+    if sum(col_min_mm) >= total_mm:
+        scale = total_mm / sum(col_min_mm)
+        raw_widths = [w * scale for w in col_min_mm]
     else:
-        w = 170.0 / len(headers)
-        col_widths = [Mm(w) for _ in headers]
+        rem_mm = total_mm - sum(col_min_mm)
+        sum_avg = sum(col_avg_len)
+        raw_widths = [col_min_mm[i] + rem_mm * (col_avg_len[i] / sum_avg) for i in range(n_cols)]
+
+    col_widths = [Mm(round(w, 1)) for w in raw_widths]
+
+    # Визначаємо короткі числові/індикаторні колонки для центрування
+    is_short_col = [col_avg_len[i] <= 14.0 for i in range(n_cols)]
 
     # Заповнюємо шапку (Header row)
     hdr_cells = table.rows[0].cells
@@ -253,10 +264,7 @@ def render_real_table(doc, raw_table_text):
         p.paragraph_format.line_spacing = 1.15
         p.paragraph_format.space_before = Pt(3)
         p.paragraph_format.space_after = Pt(3)
-        run = p.add_run(clean_inline_math(title))
-        run.bold = True
-        run.font.name = 'Times New Roman'
-        run.font.size = Pt(10.5)
+        add_formatted_runs(p, clean_inline_math(title), font_name='Times New Roman', size_pt=10.5, bold=True)
 
     # Заповнюємо дані (Data rows)
     for r_idx, row_data in enumerate(data_rows):
@@ -275,13 +283,11 @@ def render_real_table(doc, raw_table_text):
             p.paragraph_format.line_spacing = 1.15
             p.paragraph_format.space_before = Pt(2)
             p.paragraph_format.space_after = Pt(2)
-            if c_idx == 0:
-                p.alignment = WD_ALIGN_PARAGRAPH.LEFT
+            if c_idx > 0 and is_short_col[c_idx]:
+                p.alignment = WD_ALIGN_PARAGRAPH.CENTER
             else:
-                p.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
-            run = p.add_run(val)
-            run.font.name = 'Times New Roman'
-            run.font.size = Pt(10.0)
+                p.alignment = WD_ALIGN_PARAGRAPH.LEFT
+            add_formatted_runs(p, val, font_name='Times New Roman', size_pt=10.0)
 
     # Відступ після таблиці
     p_after = doc.add_paragraph()
@@ -296,20 +302,20 @@ def render_code_block(doc, code_text):
     """
     p = doc.add_paragraph()
     p.paragraph_format.first_line_indent = Mm(0)
-    p.paragraph_format.left_indent = Mm(12.5) # відступ блоку 1.25 см
-    p.paragraph_format.right_indent = Mm(10.0)
+    p.paragraph_format.left_indent = Mm(0)
+    p.paragraph_format.right_indent = Mm(0)
     p.paragraph_format.space_before = Pt(6)
     p.paragraph_format.space_after = Pt(6)
-    p.paragraph_format.line_spacing = 1.0 # одинарний інтервал
-    
+    p.paragraph_format.line_spacing = 1.1
+
     # Очищуємо теги [Код: ...]
     clean_code = re.sub(r'^\[Код:\s*', '', code_text.strip())
     clean_code = re.sub(r'\]$', '', clean_code).strip()
-    
+
     run = p.add_run(clean_code)
     run.font.name = 'Consolas'
-    run.font.size = Pt(9.0)
-    run.font.color.rgb = RGBColor(15, 23, 42) # темно-синій/вугільний колір шрифту коду
+    run.font.size = Pt(8.5)
+    run.font.color.rgb = RGBColor(0, 0, 0)
 
     # Додаємо світло-сіре тло та тонку рамку
     pPr = p._p.get_or_add_pPr()

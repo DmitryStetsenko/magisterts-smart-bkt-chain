@@ -428,11 +428,10 @@ _INLINE_SUB_RE = re.compile(
 )
 
 
-def add_formatted_runs(p, text: str, font_name: str = "Times New Roman", size_pt: int = 14, bold: bool = False):
-    """
-    Додає текст у параграф Word, перетворюючи математичні індекси X_sub / X_{sub}
-    у справжні підрядкові індекси Word (subscript=True).
-    """
+_INLINE_CODE_RE = re.compile(r'`([^`]+)`')
+
+
+def _add_math_runs(p, text: str, font_name: str, size_pt: int, bold: bool):
     pos = 0
     for m in _INLINE_SUB_RE.finditer(text):
         if m.start() > pos:
@@ -461,3 +460,23 @@ def add_formatted_runs(p, text: str, font_name: str = "Times New Roman", size_pt
         r.font.name = font_name
         r.font.size = Pt(size_pt)
         r.bold = bold
+
+
+def add_formatted_runs(p, text: str, font_name: str = "Times New Roman", size_pt: float = 14, bold: bool = False):
+    """
+    Додає текст у параграф Word:
+    - прибирає markdown-бектіки `code` і форматує інлайн-код шрифтом Consolas;
+    - перетворює математичні індекси X_sub / X_{sub} у справжні підрядкові індекси Word.
+    """
+    pos = 0
+    for m in _INLINE_CODE_RE.finditer(text):
+        if m.start() > pos:
+            _add_math_runs(p, text[pos:m.start()], font_name, size_pt, bold)
+        r_code = p.add_run(m.group(1))
+        r_code.font.name = "Consolas"
+        r_code.font.size = Pt(max(8.5, size_pt - 1.5))
+        r_code.bold = bold
+        pos = m.end()
+
+    if pos < len(text):
+        _add_math_runs(p, text[pos:], font_name, size_pt, bold)
