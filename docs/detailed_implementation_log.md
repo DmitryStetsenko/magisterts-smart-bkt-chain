@@ -5961,3 +5961,16 @@ eferenceAnswer, критерії options.keywords (microtask|мікротаск|
   - У [`DrawerSection.tsx`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/packages/ui/src/drawer/DrawerSection.tsx) змінено значення за замовчуванням `defaultOpen = false`.
   - Узгоджено єдину політику «1 головний цільовий блок відкритий на вкладку, решта згорнуті (`+`)» у [`UserProfileDrawer.tsx`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/packages/ui/src/drawer/UserProfileDrawer.tsx), `apps/study` ([`StudyAppClient.tsx`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/apps/study/src/components/StudyAppClient.tsx)), `apps/student` ([`StudentPortalApp.tsx`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/apps/student/src/components/StudentPortalApp.tsx)), `apps/teacher` ([`page.tsx`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/apps/teacher/src/app/page.tsx)) та `apps/admin` ([`page.tsx`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/apps/admin/src/app/page.tsx)).
   - Зафіксовано у [`.agents/AGENTS.md`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/.agents/AGENTS.md) (Правило 7.7) та адаптовано E2E-тест [`e2e/course-and-modules.spec.ts`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/e2e/course-and-modules.spec.ts).
+
+## 2026-12-26 — Магістерська робота 014 («Середня освіта (Інформатика)»): Структурне доопрацювання, публікації та Додаток А (`[EP-MS]`)
+- **Бібліографія та апробація (`MAGISTER/INFORMATICA/sections/bibliography.py`, `intro_conclusions.py`):**
+  - Додано позиції `[41]` (матеріали конференції IICTE-2026, Полтава, 26–27 листоп. 2026 р., с. 87–90) та `[42]` (збірник наукових праць ФКНМФЕ ПНПУ імені В. Г. Короленка, 2026, с. 128–129) за ДСТУ 8302:2015.
+  - Оновлено підрозділи «Апробація результатів дослідження», «Публікації» та «Структура та обсяг роботи» у `get_intro_content()`, а також усунено небажане стилістичне кліше у `get_conclusions_content()`.
+- **Висновки до розділів (`MAGISTER/INFORMATICA/sections/section_1.py` – `section_5.py`):**
+  - Додано підсумкові висновки в кінці кожного з п'яти розділів із контекстними посиланнями `[41]`, `[42]` та логічними містками до наступних розділів.
+- **Додаток А та підтримка в генераторі (`intro_conclusions.py`, `generate_full_text.py`, `MAGISTER/scripts/generate_docx.py`):**
+  - Реалізовано `get_appendix_a()` (`type: "appendix"`, `title: "ДОДАТОК А"`, `subtitle: "ДЕКЛАРУВАННЯ ВИКОРИСТАННЯ ШТУЧНОГО ІНТЕЛЕКТУ"`) із фокусом на методико-педагогічному дослідженні та лаконічним згадуванням середовища `Smart-BKT-Chain`.
+  - Оновлено `generate_docx.py` для відображення секцій типу `appendix` у `ЗМІСТ` та у тілі документа.
+- **Верифікація:**
+  - Виконано `python MAGISTER/scripts/build_full_spec.py --profile info` та `python MAGISTER/scripts/generate_docx.py --profile info`.
+  - Підтверджено наявність у `Магістерська_робота_014.docx` 293 абзаців, 6 таблиць, 5 висновків до розділів, джерел `[41]`–`[42]` та `ДОДАТКУ А` у ЗМІСТі та тексті.

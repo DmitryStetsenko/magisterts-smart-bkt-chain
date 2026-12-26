@@ -555,12 +555,14 @@ def create_master_thesis_doc(spec_path: str, output_path: str):
         title = sec.get('title')
         if sec_type in ['introductory']:
             continue
-        elif sec_type in ['concluding', 'bibliography']:
+        elif sec_type in ['concluding', 'bibliography', 'appendix']:
             p_t = doc.add_paragraph()
             p_t.paragraph_format.first_line_indent = Mm(0)
             p_t.paragraph_format.space_before = Pt(6)
             p_t.paragraph_format.space_after = Pt(4)
-            p_t.add_run(title).bold = True
+            subtitle = sec.get('subtitle', '')
+            toc_label = f"{title}. {subtitle}" if subtitle else title
+            p_t.add_run(toc_label).bold = True
         else:
             num = sec.get('number', '')
             p_t = doc.add_paragraph()
@@ -652,8 +654,19 @@ def create_master_thesis_doc(spec_path: str, output_path: str):
         title = sec.get('title')
         content = sec.get('content', '')
 
-        if sec_type in ['introductory', 'concluding', 'bibliography']:
+        if sec_type in ['introductory', 'concluding', 'bibliography', 'appendix']:
             add_major_heading(title)
+            subtitle = sec.get('subtitle', '')
+            if subtitle:
+                p_sub_h = doc.add_paragraph()
+                p_sub_h.alignment = WD_ALIGN_PARAGRAPH.CENTER
+                p_sub_h.paragraph_format.first_line_indent = Mm(0)
+                p_sub_h.paragraph_format.space_before = Pt(0)
+                p_sub_h.paragraph_format.space_after = Pt(12)
+                r_sub_h = p_sub_h.add_run(subtitle)
+                r_sub_h.bold = True
+                r_sub_h.font.name = 'Times New Roman'
+                r_sub_h.font.size = Pt(14)
             if content:
                 process_content_blocks(content)
         else:

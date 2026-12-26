@@ -14,7 +14,7 @@ if sections_dir not in sys.path:
     sys.path.insert(0, sections_dir)
 
 # Імпорт модулів розділів із пакету sections
-from sections.intro_conclusions import get_intro_content, get_conclusions_content
+from sections.intro_conclusions import get_intro_content, get_conclusions_content, get_appendix_a
 from sections.section_1 import get_section_1
 from sections.section_2 import get_section_2
 from sections.section_3 import get_section_3
@@ -46,7 +46,8 @@ def get_all_info_thesis_sections(apparatus):
     }
 
     bibliography = get_bibliography_section()
+    appendix_a = get_appendix_a()
 
-    return [intro, sec1, sec2, sec3, sec4, sec5, conclusions, bibliography]
+    return [intro, sec1, sec2, sec3, sec4, sec5, conclusions, bibliography, appendix_a]
 
 

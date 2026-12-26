@@ -20536,6 +20536,70 @@
           ]
         }
       ]
+    },
+    {
+      "title": "2026-12-26 — Магістерська робота 014 («Середня освіта (Інформатика)»): Структурне доопрацювання, публікації та Додаток А (`[EP-MS]`)",
+      "level": 2,
+      "paragraphs": [],
+      "code_blocks": [],
+      "items": [
+        {
+          "type": "text",
+          "raw_text": "**Бібліографія та апробація (`MAGISTER/INFORMATICA/sections/bibliography.py`, `intro_conclusions.py`):**",
+          "subitems": []
+        },
+        {
+          "type": "text",
+          "raw_text": "Додано позиції `[41]` (матеріали конференції IICTE-2026, Полтава, 26–27 листоп. 2026 р., с. 87–90) та `[42]` (збірник наукових праць ФКНМФЕ ПНПУ імені В. Г. Короленка, 2026, с. 128–129) за ДСТУ 8302:2015.",
+          "subitems": []
+        },
+        {
+          "type": "text",
+          "raw_text": "Оновлено підрозділи «Апробація результатів дослідження», «Публікації» та «Структура та обсяг роботи» у `get_intro_content()`, а також усунено небажане стилістичне кліше у `get_conclusions_content()`.",
+          "subitems": []
+        },
+        {
+          "type": "text",
+          "raw_text": "**Висновки до розділів (`MAGISTER/INFORMATICA/sections/section_1.py` – `section_5.py`):**",
+          "subitems": []
+        },
+        {
+          "type": "text",
+          "raw_text": "Додано підсумкові висновки в кінці кожного з п'яти розділів із контекстними посиланнями `[41]`, `[42]` та логічними містками до наступних розділів.",
+          "subitems": []
+        },
+        {
+          "type": "text",
+          "raw_text": "**Додаток А та підтримка в генераторі (`intro_conclusions.py`, `generate_full_text.py`, `MAGISTER/scripts/generate_docx.py`):**",
+          "subitems": []
+        },
+        {
+          "type": "text",
+          "raw_text": "Реалізовано `get_appendix_a()` (`type: \"appendix\"`, `title: \"ДОДАТОК А\"`, `subtitle: \"ДЕКЛАРУВАННЯ ВИКОРИСТАННЯ ШТУЧНОГО ІНТЕЛЕКТУ\"`) із фокусом на методико-педагогічному дослідженні та лаконічним згадуванням середовища `Smart-BKT-Chain`.",
+          "subitems": []
+        },
+        {
+          "type": "text",
+          "raw_text": "Оновлено `generate_docx.py` для відображення секцій типу `appendix` у `ЗМІСТ` та у тілі документа.",
+          "subitems": []
+        },
+        {
+          "type": "text",
+          "raw_text": "**Верифікація:**",
+          "subitems": []
+        },
+        {
+          "type": "text",
+          "raw_text": "Виконано `python MAGISTER/scripts/build_full_spec.py --profile info` та `python MAGISTER/scripts/generate_docx.py --profile info`.",
+          "subitems": []
+        },
+        {
+          "type": "text",
+          "raw_text": "Підтверджено наявність у `Магістерська_робота_014.docx` 293 абзаців, 6 таблиць, 5 висновків до розділів, джерел `[41]`–`[42]` та `ДОДАТКУ А` у ЗМІСТі та тексті.",
+          "subitems": []
+        }
+      ],
+      "subsections": []
     }
   ]
 }
