@@ -295,6 +295,36 @@ def render_real_table(doc, raw_table_text):
     p_after.paragraph_format.space_after = Pt(0)
     p_after.paragraph_format.line_spacing = 1.5
 
+def render_figure(doc, raw_fig_text: str, base_dir: str):
+    """Вставляє зображення по центру та підпис 'Рисунок X.Y - Назва' під ним за ДСТУ."""
+    clean = re.sub(r'^\[Рисунок:\s*', '', raw_fig_text.strip()).rstrip(']')
+    if '|' in clean:
+        img_rel, caption = [x.strip() for x in clean.split('|', 1)]
+    else:
+        img_rel, caption = clean.strip(), ''
+
+    img_path = img_rel if os.path.isabs(img_rel) else os.path.join(base_dir, img_rel)
+    if os.path.exists(img_path):
+        p_img = doc.add_paragraph()
+        p_img.alignment = WD_ALIGN_PARAGRAPH.CENTER
+        p_img.paragraph_format.first_line_indent = Mm(0)
+        p_img.paragraph_format.space_before = Pt(12)
+        p_img.paragraph_format.space_after = Pt(6)
+        p_img.paragraph_format.keep_with_next = True
+        p_img.add_run().add_picture(img_path, width=Mm(160))
+
+    if caption:
+        p_cap = doc.add_paragraph()
+        p_cap.alignment = WD_ALIGN_PARAGRAPH.CENTER
+        p_cap.paragraph_format.first_line_indent = Mm(0)
+        p_cap.paragraph_format.space_before = Pt(0)
+        p_cap.paragraph_format.space_after = Pt(12)
+        p_cap.paragraph_format.line_spacing = 1.5
+        r_cap = p_cap.add_run(caption)
+        r_cap.font.name = 'Times New Roman'
+        r_cap.font.size = Pt(14)
+
+
 def render_code_block(doc, code_text):
     """
     Форматує лістинг вихідного коду за вимогами ДСТУ:
@@ -641,6 +671,12 @@ def create_master_thesis_doc(spec_path: str, output_path: str):
                     render_code_block(doc, full_code_text)
                 else:
                     render_code_block(doc, full_code_text)
+                i += 1
+                continue
+
+            # Якщо блок є рисунком [Рисунок: path | caption]
+            if p_text.startswith('[Рисунок:'):
+                render_figure(doc, p_text, os.path.dirname(os.path.abspath(spec_path)))
                 i += 1
                 continue
 

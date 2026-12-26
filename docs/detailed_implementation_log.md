@@ -5984,3 +5984,7 @@ eferenceAnswer, критерії options.keywords (microtask|мікротаск|
 - **Реліз `V-1.3` (`014 Інформатика` — нормалізація тире та лапок):**
   - Додано `_normalize_typography()` у `MAGISTER/INFORMATICA/generate_full_text.py` та підключено у `MAGISTER/scripts/build_full_spec_info.py`.
   - Замінено `—` → `-` і `«`/`»` → `"` у всьому `thesis_spec.json` та `Магістерська_робота_014.docx` (`em_dash = 0`, `guillemets = 0` у тілі та таблицях).
+- **Реліз `V-1.4` (`014 Інформатика` — Додаток Б із графічними матеріалами):**
+  - Створено `MAGISTER/INFORMATICA/generate_figures.py` (Pillow, 300 DPI) та згенеровано `figures/fig_b1_skill_dag.png` (онтологічний граф пререквізитів) і `figures/fig_b2_experiment_chart.png` (порівняльна гістограма КГ vs ЕГ на констатувальному й контрольному етапах).
+  - Додано `render_figure()` у `MAGISTER/scripts/generate_docx.py` для тегів `[Рисунок: path | caption]`, `get_appendix_b()` у `intro_conclusions.py` та посилання у `section_3.py` і `section_5.py`.
+  - Перезібрано `thesis_spec.json` і `Магістерська_робота_014.docx` (`inline_shapes = 2`, `ДОДАТОК Б` у ЗМІСТі).
