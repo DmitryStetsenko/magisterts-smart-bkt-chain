@@ -5991,3 +5991,6 @@ eferenceAnswer, критерії options.keywords (microtask|мікротаск|
 - **Реліз `V-1.5` (`014 Інформатика` — висновки до розділів `Heading 2` та ЗМІСТ):**
   - У `MAGISTER/INFORMATICA/sections/section_1.py`–`section_5.py` висновки кожного розділу винесено в окремі елементи `subsections` (`number: ""`, `title: "Висновки до розділу X"`) по 2 зв'язні абзаци.
   - У `MAGISTER/scripts/generate_docx.py` оновлено `add_subchapter_heading()` та генерацію `ЗМІСТ` для коректної обробки ненумерованих підрозділів (`Heading 2`).
+- **Реліз `V-1.6` (`014 Інформатика` — усунення дублікатів заголовків та рисунки в основній частині):**
+  - У `MAGISTER/scripts/generate_docx.py` додано відсікання дублюючого заголовного рядка у `sub_content` (`Duplicate H2 = 0`).
+  - Перенесено `Рисунок 3.1` у `section_3.py` (`3.1`) та `Рисунок 5.1` у `section_5.py` (`5.3`), видалено `get_appendix_b()` з `intro_conclusions.py` і `generate_full_text.py`.

@@ -716,6 +716,10 @@ def create_master_thesis_doc(spec_path: str, output_path: str):
                 add_subchapter_heading(sub_num, sub_title)
                 sub_content = sub.get('content', '')
                 if sub_content:
+                    if sub_num:
+                        lines = sub_content.lstrip().splitlines()
+                        if lines and (lines[0].strip().startswith(f"{sub_num}.") or lines[0].strip().startswith(f"{sub_num} ")):
+                            sub_content = "\n".join(lines[1:]).lstrip()
                     process_content_blocks(sub_content)
 
     doc.save(output_path)
