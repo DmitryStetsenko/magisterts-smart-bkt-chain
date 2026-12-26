@@ -30,6 +30,13 @@
   5. *Build Next.js Documentation Site* (`npm run build:docs`) — збірка статичного експорту (`output: "export"`, `trailingSlash: true`, `basePath: "/magisterts-smart-bkt-chain"`).
   6. *Upload Artifact & Deploy Pages* (`actions/upload-pages-artifact@v3` + `actions/deploy-pages@v4`).
 
+### 0.1.7.152 Реліз магістерської роботи V-17.5: додано Висновки до розділу 1 у зв’язному стилі (`EP-MS`)
+- **Епік:** `EP-MS`.
+- **Файли:** [`MAGISTER/scripts/build_v17_5.py`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/MAGISTER/scripts/build_v17_5.py), [`V-17.5-Магістерська_робота_122.docx`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/MAGISTER/KN/RELEASE/V-17.5-Магістерська_робота_122.docx), [`V-17.5-CHANGELOG.md`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/MAGISTER/KN/RELEASE/V-17.5-CHANGELOG.md).
+- **Зміни:** перед `РОЗДІЛ 2` додано `Висновки до розділу 1` (`Heading 2`, 4 зв’язні абзаци без списків, що підсумовують `1.1`–`1.4`), додано рядок у `ЗМІСТ` (`line_spacing=1.22`). Верифікація: `FROZEN CHECK PASSED (276/276)`.
+
+---
+
 ### 0.1.7.151 Реліз магістерської роботи V-17.4: спрощення Розділу 4 без дворівневих підрозділів та винесення лістингів і тестування у Додаток Г (`EP-MS`)
 - **Епік:** `EP-MS`.
 - **Файли:** [`MAGISTER/scripts/build_v17_4.py`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/MAGISTER/scripts/build_v17_4.py), [`V-17.4-Магістерська_робота_122.docx`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/MAGISTER/KN/RELEASE/V-17.4-Магістерська_робота_122.docx), [`V-17.4-CHANGELOG.md`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/MAGISTER/KN/RELEASE/V-17.4-CHANGELOG.md).
