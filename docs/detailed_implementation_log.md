@@ -5981,3 +5981,6 @@ eferenceAnswer, критерії options.keywords (microtask|мікротаск|
   - У `MAGISTER/scripts/omml_utils.py` (`add_formatted_runs`) додано парсинг `` `code` `` із форматуванням шрифтом `Consolas` без сирих бектіків; у `section_3.py` виправлено комірку `KC_LOGIC_IF` (прибрано `||`, що розбивало стовпець).
   - У `MAGISTER/scripts/generate_docx.py` (`render_real_table`) замінено фіксовані/рівні ширини стовпців на динамічний пропорційний розрахунок за довжиною тексту й найдовшим словом (сума `170 мм`), прибрано `JUSTIFY` у комірках (`LEFT` / `CENTER`), а `render_code_block` вирівняно до `THESIS_RULES.md` 3.6 (`left=0`, `right=0`, `Consolas 8.5 pt`, `#000000`, `line_spacing=1.1`).
   - У `MAGISTER/INFORMATICA/sections/intro_conclusions.py` усунено кліше «стрімке поширення».
+- **Реліз `V-1.3` (`014 Інформатика` — нормалізація тире та лапок):**
+  - Додано `_normalize_typography()` у `MAGISTER/INFORMATICA/generate_full_text.py` та підключено у `MAGISTER/scripts/build_full_spec_info.py`.
+  - Замінено `—` → `-` і `«`/`»` → `"` у всьому `thesis_spec.json` та `Магістерська_робота_014.docx` (`em_dash = 0`, `guillemets = 0` у тілі та таблицях).

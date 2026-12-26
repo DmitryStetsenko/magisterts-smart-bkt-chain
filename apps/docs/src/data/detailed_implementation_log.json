@@ -20632,6 +20632,21 @@
           "type": "text",
           "raw_text": "У `MAGISTER/INFORMATICA/sections/intro_conclusions.py` усунено кліше «стрімке поширення».",
           "subitems": []
+        },
+        {
+          "type": "text",
+          "raw_text": "**Реліз `V-1.3` (`014 Інформатика` — нормалізація тире та лапок):**",
+          "subitems": []
+        },
+        {
+          "type": "text",
+          "raw_text": "Додано `_normalize_typography()` у `MAGISTER/INFORMATICA/generate_full_text.py` та підключено у `MAGISTER/scripts/build_full_spec_info.py`.",
+          "subitems": []
+        },
+        {
+          "type": "text",
+          "raw_text": "Замінено `—` → `-` і `«`/`»` → `\"` у всьому `thesis_spec.json` та `Магістерська_робота_014.docx` (`em_dash = 0`, `guillemets = 0` у тілі та таблицях).",
+          "subitems": []
         }
       ],
       "subsections": []

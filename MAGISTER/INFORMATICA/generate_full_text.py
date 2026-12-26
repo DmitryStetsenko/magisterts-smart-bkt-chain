@@ -22,6 +22,16 @@ from sections.section_4 import get_section_4
 from sections.section_5 import get_section_5
 from sections.bibliography import get_bibliography_section
 
+def _normalize_typography(obj):
+    if isinstance(obj, str):
+        return obj.replace("—", "-").replace("«", '"').replace("»", '"')
+    if isinstance(obj, list):
+        return [_normalize_typography(x) for x in obj]
+    if isinstance(obj, dict):
+        return {k: _normalize_typography(v) for k, v in obj.items()}
+    return obj
+
+
 def get_all_info_thesis_sections(apparatus):
     intro = {
         "id": "intro",
@@ -48,6 +58,6 @@ def get_all_info_thesis_sections(apparatus):
     bibliography = get_bibliography_section()
     appendix_a = get_appendix_a()
 
-    return [intro, sec1, sec2, sec3, sec4, sec5, conclusions, bibliography, appendix_a]
+    return _normalize_typography([intro, sec1, sec2, sec3, sec4, sec5, conclusions, bibliography, appendix_a])
 
 

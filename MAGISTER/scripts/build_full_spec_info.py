@@ -105,15 +105,15 @@ def build_info_thesis_spec():
     info_dir = prof['base_dir']
     if info_dir not in sys.path:
         sys.path.insert(0, info_dir)
-    from generate_full_text import get_all_info_thesis_sections
+    from generate_full_text import get_all_info_thesis_sections, _normalize_typography
 
     sections = get_all_info_thesis_sections(researchApparatus)
 
-    full_spec = {
+    full_spec = _normalize_typography({
         "meta": meta,
         "researchApparatus": researchApparatus,
         "sections": sections
-    }
+    })
 
     spec_path = prof['spec_path']
     with open(spec_path, 'w', encoding='utf-8') as f:
