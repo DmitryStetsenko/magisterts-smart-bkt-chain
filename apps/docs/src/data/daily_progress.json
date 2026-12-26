@@ -16,6 +16,16 @@
           "items": [
             {
               "type": "text",
+              "raw_text": "**Реліз магістерської роботи `V-17.7` (`EP-MS`):**",
+              "subitems": []
+            },
+            {
+              "type": "text",
+              "raw_text": "Створено [`MAGISTER/scripts/build_v17_7.py`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/MAGISTER/scripts/build_v17_7.py) і зібрано реліз [`V-17.7-Магістерська_робота_122.docx`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/MAGISTER/KN/RELEASE/V-17.7-Магістерська_робота_122.docx) ([`V-17.7-CHANGELOG.md`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/MAGISTER/KN/RELEASE/V-17.7-CHANGELOG.md)): **133 вбудовані в текст і таблиці математичні позначення** з підкресленням (`P(G_t)`, `P(S_t)`, `C_trust`, `P(L_0)`, `R_paste`, `T_first_key`, `θ_mastery`, `β_s`, `τ_norm`, `Δt_solve` тощо) переведено у справжні нижні індекси Word (`subscript`) без символу `_`, із збереженням усіх програмних ідентифікаторів та блоків коду.",
+              "subitems": []
+            },
+            {
+              "type": "text",
               "raw_text": "**Реліз магістерської роботи `V-17.6` (`EP-MS`):**",
               "subitems": []
             },

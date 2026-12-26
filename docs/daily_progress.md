@@ -5,6 +5,8 @@
 ## 📅 26 грудня 2026 року
 
 ### ✅ Що зроблено за день:
+- **Реліз магістерської роботи `V-17.7` (`EP-MS`):**
+  - Створено [`MAGISTER/scripts/build_v17_7.py`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/MAGISTER/scripts/build_v17_7.py) і зібрано реліз [`V-17.7-Магістерська_робота_122.docx`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/MAGISTER/KN/RELEASE/V-17.7-Магістерська_робота_122.docx) ([`V-17.7-CHANGELOG.md`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/MAGISTER/KN/RELEASE/V-17.7-CHANGELOG.md)): **133 вбудовані в текст і таблиці математичні позначення** з підкресленням (`P(G_t)`, `P(S_t)`, `C_trust`, `P(L_0)`, `R_paste`, `T_first_key`, `θ_mastery`, `β_s`, `τ_norm`, `Δt_solve` тощо) переведено у справжні нижні індекси Word (`subscript`) без символу `_`, із збереженням усіх програмних ідентифікаторів та блоків коду.
 - **Реліз магістерської роботи `V-17.6` (`EP-MS`):**
   - Створено [`MAGISTER/scripts/build_v17_6.py`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/MAGISTER/scripts/build_v17_6.py) і зібрано реліз [`V-17.6-Магістерська_робота_122.docx`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/MAGISTER/KN/RELEASE/V-17.6-Магістерська_робота_122.docx) ([`V-17.6-CHANGELOG.md`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/MAGISTER/KN/RELEASE/V-17.6-CHANGELOG.md)): переведено **всі 31 текстову математичну формулу** у нативний формат редактора формул Word (`OMML / <m:oMath>`, Cambria Math 14 pt, усього `54` `<m:oMath>`), стандартизовано `5` наявних `<m:oMath>`, усунено артефакти (`≤ft(`, `mid`, `quad`, `barC_trust`, `parallel`, розірвану `(2.17)`) та виставлено єдину дворівневу табуляцію (`CENTER @ 8.5 см`, `RIGHT @ 17.0 см`, `LEFT`) для всіх `39` нумерованих виразів.
 - **Реліз магістерської роботи `V-17.5` (`EP-MS`):**

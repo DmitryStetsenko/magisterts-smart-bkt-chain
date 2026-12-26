@@ -30,6 +30,13 @@
   5. *Build Next.js Documentation Site* (`npm run build:docs`) — збірка статичного експорту (`output: "export"`, `trailingSlash: true`, `basePath: "/magisterts-smart-bkt-chain"`).
   6. *Upload Artifact & Deploy Pages* (`actions/upload-pages-artifact@v3` + `actions/deploy-pages@v4`).
 
+### 0.1.7.154 Реліз магістерської роботи V-17.7: переведення вбудованих індексів у нижні індекси Word (`EP-MS`)
+- **Епік:** `EP-MS`.
+- **Файли:** [`MAGISTER/scripts/build_v17_7.py`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/MAGISTER/scripts/build_v17_7.py), [`V-17.7-Магістерська_робота_122.docx`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/MAGISTER/KN/RELEASE/V-17.7-Магістерська_робота_122.docx), [`V-17.7-CHANGELOG.md`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/MAGISTER/KN/RELEASE/V-17.7-CHANGELOG.md).
+- **Зміни:** 133 вбудовані в текст і таблиці математичні позначення з `_` (`P(G_t)`, `P(S_t)`, `C_trust`, `R_paste`, `T_first_key`, `θ_mastery` тощо) переведено у справжні нижні індекси Word (`w:vertAlign w:val="subscript"`); програмні ідентифікатори та лістинги коду не зачеплено.
+
+---
+
 ### 0.1.7.153 Реліз магістерської роботи V-17.6: переведення всіх формул у нативний OMML та єдина табуляція (`EP-MS`)
 - **Епік:** `EP-MS`.
 - **Файли:** [`MAGISTER/scripts/build_v17_6.py`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/MAGISTER/scripts/build_v17_6.py), [`V-17.6-Магістерська_робота_122.docx`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/MAGISTER/KN/RELEASE/V-17.6-Магістерська_робота_122.docx), [`V-17.6-CHANGELOG.md`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/MAGISTER/KN/RELEASE/V-17.6-CHANGELOG.md).
