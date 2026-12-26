@@ -458,7 +458,8 @@ def create_master_thesis_doc(spec_path: str, output_path: str):
         p.paragraph_format.space_before = Pt(24)
         p.paragraph_format.space_after = Pt(12)
         p.paragraph_format.line_spacing = 1.5
-        run = p.add_run(f"{number}. {clean_inline_math(text)}")
+        heading_str = f"{number}. {clean_inline_math(text)}" if number else clean_inline_math(text)
+        run = p.add_run(heading_str)
         run.bold = True
         run.font.name = 'Times New Roman'
         run.font.size = Pt(14)
@@ -604,7 +605,9 @@ def create_master_thesis_doc(spec_path: str, output_path: str):
                 p_sub.paragraph_format.first_line_indent = Mm(6.25)
                 p_sub.paragraph_format.space_before = Pt(0)
                 p_sub.paragraph_format.space_after = Pt(0)
-                p_sub.add_run(f"{sub.get('number')} {sub.get('title')}")
+                s_num = sub.get('number', '')
+                s_title = sub.get('title', '')
+                p_sub.add_run(f"{s_num} {s_title}" if s_num else s_title)
 
     # ==================== 3. ОСНОВНА ЧАСТИНА ====================
     def process_content_blocks(content_str):

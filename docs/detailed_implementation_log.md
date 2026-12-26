@@ -5988,3 +5988,6 @@ eferenceAnswer, критерії options.keywords (microtask|мікротаск|
   - Створено `MAGISTER/INFORMATICA/generate_figures.py` (Pillow, 300 DPI) та згенеровано `figures/fig_b1_skill_dag.png` (онтологічний граф пререквізитів) і `figures/fig_b2_experiment_chart.png` (порівняльна гістограма КГ vs ЕГ на констатувальному й контрольному етапах).
   - Додано `render_figure()` у `MAGISTER/scripts/generate_docx.py` для тегів `[Рисунок: path | caption]`, `get_appendix_b()` у `intro_conclusions.py` та посилання у `section_3.py` і `section_5.py`.
   - Перезібрано `thesis_spec.json` і `Магістерська_робота_014.docx` (`inline_shapes = 2`, `ДОДАТОК Б` у ЗМІСТі).
+- **Реліз `V-1.5` (`014 Інформатика` — висновки до розділів `Heading 2` та ЗМІСТ):**
+  - У `MAGISTER/INFORMATICA/sections/section_1.py`–`section_5.py` висновки кожного розділу винесено в окремі елементи `subsections` (`number: ""`, `title: "Висновки до розділу X"`) по 2 зв'язні абзаци.
+  - У `MAGISTER/scripts/generate_docx.py` оновлено `add_subchapter_heading()` та генерацію `ЗМІСТ` для коректної обробки ненумерованих підрозділів (`Heading 2`).

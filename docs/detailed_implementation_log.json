@@ -20667,6 +20667,21 @@
           "type": "text",
           "raw_text": "Перезібрано `thesis_spec.json` і `Магістерська_робота_014.docx` (`inline_shapes = 2`, `ДОДАТОК Б` у ЗМІСТі).",
           "subitems": []
+        },
+        {
+          "type": "text",
+          "raw_text": "**Реліз `V-1.5` (`014 Інформатика` — висновки до розділів `Heading 2` та ЗМІСТ):**",
+          "subitems": []
+        },
+        {
+          "type": "text",
+          "raw_text": "У `MAGISTER/INFORMATICA/sections/section_1.py`–`section_5.py` висновки кожного розділу винесено в окремі елементи `subsections` (`number: \"\"`, `title: \"Висновки до розділу X\"`) по 2 зв'язні абзаци.",
+          "subitems": []
+        },
+        {
+          "type": "text",
+          "raw_text": "У `MAGISTER/scripts/generate_docx.py` оновлено `add_subchapter_heading()` та генерацію `ЗМІСТ` для коректної обробки ненумерованих підрозділів (`Heading 2`).",
+          "subitems": []
         }
       ],
       "subsections": []
