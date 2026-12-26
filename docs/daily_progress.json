@@ -19086,6 +19086,11 @@
               "type": "text",
               "raw_text": "Перезібрано `MAGISTER/INFORMATICA/thesis_spec.json` та `MAGISTER/INFORMATICA/Магістерська_робота_014.docx` (293 абзаци, 6 таблиць, 42 джерела).",
               "subitems": []
+            },
+            {
+              "type": "text",
+              "raw_text": "Створено папку релізів `MAGISTER/INFORMATICA/RELEASE/` із базовим релізом `V-1.0` та релізом `V-1.1`: переведено всі 12 формул у нативний формат Word OMML (`<m:oMath>`, Cambria Math 14pt) і 35 інлайнових математичних індексів у справжні підрядкові індекси Word (`MAGISTER/scripts/omml_utils.py`, `generate_docx.py`).",
+              "subitems": []
             }
           ]
         }

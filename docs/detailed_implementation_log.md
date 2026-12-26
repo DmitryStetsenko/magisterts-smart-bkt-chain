@@ -5974,3 +5974,6 @@ eferenceAnswer, критерії options.keywords (microtask|мікротаск|
 - **Верифікація:**
   - Виконано `python MAGISTER/scripts/build_full_spec.py --profile info` та `python MAGISTER/scripts/generate_docx.py --profile info`.
   - Підтверджено наявність у `Магістерська_робота_014.docx` 293 абзаців, 6 таблиць, 5 висновків до розділів, джерел `[41]`–`[42]` та `ДОДАТКУ А` у ЗМІСТі та тексті.
+- **Версійність релізів та OMML-формули для `014` (`MAGISTER/INFORMATICA/RELEASE/`, `MAGISTER/scripts/omml_utils.py`, `generate_docx.py`):**
+  - Створено каталог `MAGISTER/INFORMATICA/RELEASE/` із релізами `V-1.0-Магістерська_робота_014.docx` та `V-1.1-Магістерська_робота_014.docx` (з відповідними `CHANGELOG.md`).
+  - Реалізовано модуль `omml_utils.py` (`latex_to_omml`, `add_formatted_runs`) та інтегровано його в `generate_docx.py`: усі 12 формул (`(2.1)`–`(2.3)`, `(3.1)`–`(3.4)`, `(5.1)`–`(5.5)`) генеруються як `<m:oMath>` у шрифті `Cambria Math 14pt`, а 35 інлайнових індексів (`L_0`, `L_t`, `χ²_емп`, `t_емп`, `O_{1i}` тощо) — як справжні підрядкові індекси Word (`subscript=True`).

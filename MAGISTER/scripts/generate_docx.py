@@ -25,6 +25,7 @@ from docx.enum.text import WD_ALIGN_PARAGRAPH, WD_TAB_ALIGNMENT
 from docx.enum.table import WD_TABLE_ALIGNMENT, WD_ALIGN_VERTICAL
 from docx.oxml import OxmlElement, parse_xml
 from docx.oxml.ns import qn, nsdecls
+from omml_utils import latex_to_omml, add_formatted_runs
 
 def clean_inline_math(text: str) -> str:
     """Очищує будь-який параграф від сирого LaTeX та замінює на чисті типографічні математичні символи"""
@@ -83,8 +84,8 @@ def clean_inline_math(text: str) -> str:
     for r_from, r_to in replacements:
         t = t.replace(r_from, r_to)
         
-    # Очищуємо зайві фігурні дужки у нижніх індексах на зразок _{min} -> _min
-    t = re.sub(r'\{([^{}]+)\}', r'\1', t)
+    # Очищуємо зайві фігурні дужки, окрім підрядкових індексів _{...}
+    t = re.sub(r'(?<!_)\{([^{}]+)\}', r'\1', t)
     # Очищення від подвійних зворотних слешів
     t = t.replace('\\', '')
     return t
@@ -134,13 +135,12 @@ def set_table_borders(table):
 
 def render_formula(doc, raw_formula_text):
     """
-    Рендерить математичну формулу згідно з академічним стандартом ДСТУ:
+    Рендерить математичну формулу згідно з академічним стандартом ДСТУ у нативному форматі Word OMML (<m:oMath>):
     - Формула по центру сторінки (85 мм)
     - Номер формули (наприклад, (1.1)) праворуч (170 мм)
-    - Курсив для математичних змінних, прямий шрифт для чисел і дужок
     """
     clean = re.sub(r'^\[Формула:\s*', '', raw_formula_text.strip()).rstrip(']')
-    
+
     # Витягуємо номер формули з кінця рядка (наприклад, | (1.1))
     m = re.search(r'\|\s*(\(\d+\.\d+\))\s*$', clean)
     if m:
@@ -149,9 +149,6 @@ def render_formula(doc, raw_formula_text):
     else:
         num_str = ""
         formula_body = clean.strip()
-
-    # Очищуємо формулу через загальний конвертер математичних символів
-    formula_body = clean_inline_math(formula_body)
 
     # Очищення від випадкових керівних символів
     formula_body = re.sub(r'[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]', '', formula_body)
@@ -169,12 +166,10 @@ def render_formula(doc, raw_formula_text):
     tab_stops.add_tab_stop(Mm(85), WD_TAB_ALIGNMENT.CENTER)
     tab_stops.add_tab_stop(Mm(170), WD_TAB_ALIGNMENT.RIGHT)
 
-    # Табуляція до центру
+    # Табуляція до центру та вставка нативного <m:oMath>
     p.add_run('\t')
-    run_f = p.add_run(formula_body)
-    run_f.font.name = 'Times New Roman'
-    run_f.font.size = Pt(13)
-    run_f.italic = True
+    omath = latex_to_omml(formula_body, size_pt=14)
+    p._p.append(omath)
 
     # Табуляція до правого краю та номер формули
     if num_str:
@@ -452,9 +447,7 @@ def create_master_thesis_doc(spec_path: str, output_path: str):
         p.paragraph_format.line_spacing = 1.5
         p.paragraph_format.space_after = Pt(0)
         p.paragraph_format.space_before = Pt(0)
-        run = p.add_run(clean_inline_math(text))
-        run.font.name = 'Times New Roman'
-        run.font.size = Pt(14)
+        add_formatted_runs(p, clean_inline_math(text), font_name='Times New Roman', size_pt=14)
 
     # ==================== 1. ТИТУЛЬНА СТОРІНКА ПНПУ (ДОДАТОК А) ====================
     p_hdr = doc.add_paragraph()
