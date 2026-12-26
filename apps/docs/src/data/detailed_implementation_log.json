@@ -20697,6 +20697,16 @@
           "type": "text",
           "raw_text": "Перенесено `Рисунок 3.1` у `section_3.py` (`3.1`) та `Рисунок 5.1` у `section_5.py` (`5.3`), видалено `get_appendix_b()` з `intro_conclusions.py` і `generate_full_text.py`.",
           "subitems": []
+        },
+        {
+          "type": "text",
+          "raw_text": "**Реліз `V-1.7` (`014 Інформатика` — уточнення Вступу та згадка Додатку А):**",
+          "subitems": []
+        },
+        {
+          "type": "text",
+          "raw_text": "У `MAGISTER/scripts/build_full_spec_info.py` та `MAGISTER/INFORMATICA/sections/intro_conclusions.py` нейтралізовано «Практичне значення» та «Апробацію результатів дослідження», а в «Структурі та обсязі роботи» додано явну згадку про Додаток А (декларування ШІ) та точні кількості (`42` джерела, `6` таблиць, `2` рисунки, `2` лістинги).",
+          "subitems": []
         }
       ],
       "subsections": []
