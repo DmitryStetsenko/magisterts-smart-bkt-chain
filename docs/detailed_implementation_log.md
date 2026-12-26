@@ -30,6 +30,13 @@
   5. *Build Next.js Documentation Site* (`npm run build:docs`) — збірка статичного експорту (`output: "export"`, `trailingSlash: true`, `basePath: "/magisterts-smart-bkt-chain"`).
   6. *Upload Artifact & Deploy Pages* (`actions/upload-pages-artifact@v3` + `actions/deploy-pages@v4`).
 
+### 0.1.7.153 Реліз магістерської роботи V-17.6: переведення всіх формул у нативний OMML та єдина табуляція (`EP-MS`)
+- **Епік:** `EP-MS`.
+- **Файли:** [`MAGISTER/scripts/build_v17_6.py`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/MAGISTER/scripts/build_v17_6.py), [`V-17.6-Магістерська_робота_122.docx`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/MAGISTER/KN/RELEASE/V-17.6-Магістерська_робота_122.docx), [`V-17.6-CHANGELOG.md`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/MAGISTER/KN/RELEASE/V-17.6-CHANGELOG.md).
+- **Зміни:** конвертовано 31 текстову формулу в `<m:oMath>` (Cambria Math 14 pt, `<m:f>`, `<m:sSub>`, `<m:sSup>`, `<m:nary>`, `<m:rad>`, `<m:bar>`), стандартизовано 5 наявних `<m:oMath>`, усунено `≤ft(`, `mid`, `quad`, `barC_trust`, `parallel` та об’єднано `(2.17)`, виставлено `tab_stops=[('CENTER', 8.5), ('RIGHT', 17.0)]` і `LEFT` для всіх 39 нумерованих виразів (`Bad formula formatting/artifacts: []`).
+
+---
+
 ### 0.1.7.152 Реліз магістерської роботи V-17.5: додано Висновки до розділу 1 у зв’язному стилі (`EP-MS`)
 - **Епік:** `EP-MS`.
 - **Файли:** [`MAGISTER/scripts/build_v17_5.py`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/MAGISTER/scripts/build_v17_5.py), [`V-17.5-Магістерська_робота_122.docx`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/MAGISTER/KN/RELEASE/V-17.5-Магістерська_робота_122.docx), [`V-17.5-CHANGELOG.md`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/MAGISTER/KN/RELEASE/V-17.5-CHANGELOG.md).

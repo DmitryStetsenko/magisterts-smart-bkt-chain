@@ -5,6 +5,8 @@
 ## 📅 26 грудня 2026 року
 
 ### ✅ Що зроблено за день:
+- **Реліз магістерської роботи `V-17.6` (`EP-MS`):**
+  - Створено [`MAGISTER/scripts/build_v17_6.py`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/MAGISTER/scripts/build_v17_6.py) і зібрано реліз [`V-17.6-Магістерська_робота_122.docx`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/MAGISTER/KN/RELEASE/V-17.6-Магістерська_робота_122.docx) ([`V-17.6-CHANGELOG.md`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/MAGISTER/KN/RELEASE/V-17.6-CHANGELOG.md)): переведено **всі 31 текстову математичну формулу** у нативний формат редактора формул Word (`OMML / <m:oMath>`, Cambria Math 14 pt, усього `54` `<m:oMath>`), стандартизовано `5` наявних `<m:oMath>`, усунено артефакти (`≤ft(`, `mid`, `quad`, `barC_trust`, `parallel`, розірвану `(2.17)`) та виставлено єдину дворівневу табуляцію (`CENTER @ 8.5 см`, `RIGHT @ 17.0 см`, `LEFT`) для всіх `39` нумерованих виразів.
 - **Реліз магістерської роботи `V-17.5` (`EP-MS`):**
   - Створено [`MAGISTER/scripts/build_v17_5.py`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/MAGISTER/scripts/build_v17_5.py) і зібрано реліз [`V-17.5-Магістерська_робота_122.docx`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/MAGISTER/KN/RELEASE/V-17.5-Магістерська_робота_122.docx) ([`V-17.5-CHANGELOG.md`](file:///d:/PROJECTS/MAGISTERS/SMART-BKT-CHAIN/MAGISTER/KN/RELEASE/V-17.5-CHANGELOG.md)): додано **`Висновки до розділу 1`** (4 зв’язні абзаци без нумерованого списку за стандартом `THESIS_RULES.md`) та оновлено `ЗМІСТ` (`line_spacing=1.22`); усі 4 розділи тепер мають уніфіковані висновки, заморожений фрагмент (`276/276`) без змін.
 
