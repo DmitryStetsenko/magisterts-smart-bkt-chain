@@ -8224,3 +8224,4 @@ pm run build:student без жодних помилок TypeScript чи Turbopac
 - Доповнено Розділ 6 `MAGISTER/THESIS_RULES.md` правилом нумерації сторінок (`different_first_page_header_footer = True`, `w:start="1"`, `PAGE` у правому верхньому колонтитулі) та нативного поля `TOC` у ЗМІСТі за еталоном `V-18.0`.
 - Додано до Розділу 6.5 `MAGISTER/THESIS_RULES.md` вимогу щодо прямої кореляції формулювань завдань дослідження у Вступі та пунктів розділу «Висновки».
 - Посилено Розділ 6.4 `MAGISTER/THESIS_RULES.md`: зафіксовано обов'язковість нативного автоматичного поля Word `TOC` для ЗМІСТу із забороною статичного ручного списку.
+- Зафіксовано `V-18.0-Магістерська_робота_122.docx` як **фінальну затверджену версію (FROZEN)** магістерської роботи `F3 / 122 Комп’ютерні науки` у `MAGISTER/KN/RELEASE/V-18.0-CHANGELOG.md`, `MAGISTER/KN/README.md` та `MAGISTER/DUAL_THESIS_WORKFLOW.md`.

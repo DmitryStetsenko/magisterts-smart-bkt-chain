@@ -19151,6 +19151,11 @@
               "type": "text",
               "raw_text": "Посилено Розділ 6.4 `MAGISTER/THESIS_RULES.md`: зафіксовано обов'язковість нативного автоматичного поля Word `TOC` для ЗМІСТу із забороною статичного ручного списку.",
               "subitems": []
+            },
+            {
+              "type": "text",
+              "raw_text": "Зафіксовано `V-18.0-Магістерська_робота_122.docx` як **фінальну затверджену версію (FROZEN)** магістерської роботи `F3 / 122 Комп’ютерні науки` у `MAGISTER/KN/RELEASE/V-18.0-CHANGELOG.md`, `MAGISTER/KN/README.md` та `MAGISTER/DUAL_THESIS_WORKFLOW.md`.",
+              "subitems": []
             }
           ]
         }

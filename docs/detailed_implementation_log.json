@@ -20772,6 +20772,21 @@
           "type": "text",
           "raw_text": "Явно зафіксовано вимогу формувати `ЗМІСТ` виключно через нативне автоматичне поле Word `TOC` (`TOC \\o \"1-3\" \\h \\z \\u`) із забороною ручного статичного переліку.",
           "subitems": []
+        },
+        {
+          "type": "text",
+          "raw_text": "**Фіксація фінального релізу КН `V-18.0` (`FROZEN`):**",
+          "subitems": []
+        },
+        {
+          "type": "text",
+          "raw_text": "Створено `MAGISTER/KN/RELEASE/V-18.0-CHANGELOG.md` зі статусом **ФІНАЛЬНА ЗАТВЕРДЖЕНА ВЕРСІЯ (FROZEN)**.",
+          "subitems": []
+        },
+        {
+          "type": "text",
+          "raw_text": "Оновлено `MAGISTER/KN/README.md` та `MAGISTER/DUAL_THESIS_WORKFLOW.md` із посиланням на фінальний реліз `V-18.0-Магістерська_робота_122.docx`.",
+          "subitems": []
         }
       ],
       "subsections": []
